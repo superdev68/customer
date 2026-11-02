@@ -25,6 +25,7 @@ const en: { [key: string]: string } = {
   language: "Language: ",
   fa: "فارسی - Fa",
   en: "English - En",
+  vi: "Tiếng Việt - Vi",
   theme: "Theme: ",
   dark: "Dark",
   light: "Light",
@@ -175,7 +176,6 @@ const en: { [key: string]: string } = {
   processor: "CPU",
   ram: "RAM",
   screen: "Screen",
-
   resolution: "Resolution",
   display_type: "Display Type",
   viewing_angle: "Viewing Angle",
