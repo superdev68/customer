@@ -38,11 +38,11 @@ const CarouselBoxCard: React.FC<Props> = ({ product }) => {
             ) : null}
           </div>
           <p className="truncate">{product?.name}</p>
-          <ProductPrice
+          {/* <ProductPrice
             price={product.price}
             discount={product.discount}
             isInSlider={true}
-          />
+          /> */}
         </a>
       </Link>
     </div>

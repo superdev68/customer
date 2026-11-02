@@ -98,10 +98,10 @@ const CartItem: React.FC<Props> = ({ product }) => {
         </div>
         <div className="flex flex-col flex-grow font-normal rtl:mr-1 lrt:ml-1">
           <p>{t.totalAmount}</p>
-          <ProductPrice
+          {/* <ProductPrice
             price={product.price * counter!}
             discount={product.discount}
-          />
+          /> */}
         </div>
       </div>
     </div>

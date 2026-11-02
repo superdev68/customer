@@ -1,9 +1,8 @@
 import React from "react";
-import { useExchangeRateGBPToIRR } from "../../hooks/useExchangeRateGBPToIRR";
 import { useLanguage } from "../../hooks/useLanguage";
 import { calculateDiscountPercentage } from "../../utilities/calculateDiscountPercentage";
-import { changeNumbersFormatEnToFa } from "../../utilities/changeNumbersFormatEnToFa";
-import { gbpCurrencyFormat } from "../../utilities/currencyFormat";
+import { changeNumbersFormatEnToVi } from "../../utilities/changeNumbersFormatEnToVi";
+import { vndCurrencyFormat } from "../../utilities/currencyFormat";
 
 interface Props {
   price: number;
@@ -18,11 +17,11 @@ const ProductPrice: React.FC<Props> = ({
   isInSlider,
 }) => {
   const { t, locale } = useLanguage();
-  const irPrice = useExchangeRateGBPToIRR(price);
+  const irPrice = 10000;
   const discountPrice = discount
     ? calculateDiscountPercentage(price, discount)
     : 0;
-  const irDiscountPrice = useExchangeRateGBPToIRR(discountPrice);
+  const irDiscountPrice = 10;
 
   //style base on component position
   const textMainPriceSize = isLargeSize
@@ -37,39 +36,25 @@ const ProductPrice: React.FC<Props> = ({
   return (
     <div>
       <div
-        className={`flex rtl:justify-end rtl:self-end ltr:self-start text-left mt-2`}
+        className={`flex rtl:justify-end rtl:self-end ltr:self-start text-left`}
         style={{ justifyContent }}
       >
         {discount ? (
           <div className="flex items-end flex-wrap" style={{ flexDirection }}>
             <span className="flex flex-col">
-              <del
-                className={`text-rose-800 dark:text-rose-200 md:text-sm ${textDiscountPriceSize}`}
-              >
-                <sup className="mr-1">{locale === "en" ? "£" : ""}</sup>
-                <sub className="ml-1 text-[10px]">
-                  {locale === "fa" ? "تومان" : ""}
-                </sub>
-                {locale === "en" ? gbpCurrencyFormat(price) : irPrice}
-              </del>
               <ins
                 className={`font-bold self-end no-underline mt-1 ${textMainPriceSize}`}
               >
-                <sup className="mr-1">{locale === "en" ? "£" : ""}</sup>
-                <sub className="ml-1 text-[10px]">
-                  {locale === "fa" ? "تومان" : ""}
-                </sub>
-                {locale === "en"
-                  ? gbpCurrencyFormat(discountPrice)
+                {locale === "vi"
+                  ? vndCurrencyFormat(discountPrice)
                   : irDiscountPrice}
               </ins>
             </span>
             <span
               className="text-green-800 dark:text-green-200 ml-1 text-[12px] inline-block"
               style={{ direction: "ltr" }}
-            >{`(-%${
-              locale === "en" ? discount : changeNumbersFormatEnToFa(discount!)
-            })`}</span>
+            >{`(-%${locale === "en" ? discount : changeNumbersFormatEnToVi(discount!)
+              })`}</span>
           </div>
         ) : (
           <div>
@@ -79,13 +64,9 @@ const ProductPrice: React.FC<Props> = ({
               className={`flex items-center ${textMainPriceSize} font-bold no-underline`}
               style={{ flexDirection }}
             >
-              <sup className="mr-1 rtl:block">{locale === "en" ? "£" : ""}</sup>
               <span>
-                {locale === "en" ? gbpCurrencyFormat(price) : irPrice}
+                {locale === "vi" ? vndCurrencyFormat(price) : irPrice}
               </span>
-              <sub className="ml-1 text-[10px]">
-                {locale === "fa" ? "تومان" : ""}
-              </sub>
             </div>
           </div>
         )}

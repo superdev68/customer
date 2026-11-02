@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 import { useLanguage } from "../../hooks/useLanguage";
 import { ICartRootState } from "../../lib/types/cart";
 import ProductPrice from "../UI/ProductPrice";
-import { changeNumbersFormatEnToFa } from "../../utilities/changeNumbersFormatEnToFa";
+import { changeNumbersFormatEnToVi } from "../../utilities/changeNumbersFormatEnToVi";
 
 const OrderSummaryBox = () => {
   const { t, locale } = useLanguage();
@@ -28,14 +28,14 @@ const OrderSummaryBox = () => {
               <p className="rtl:ml-1 ltr:mr-1 font-bold">
                 {locale === "en"
                   ? totalQuantity
-                  : changeNumbersFormatEnToFa(totalQuantity)}
+                  : changeNumbersFormatEnToVi(totalQuantity)}
               </p>
             </div>
             <div className="flex flex-wrap items-baseline justify-between flex-grow md:my-4">
               <p className="text-sm sm:text-base text-palette-mute md:text-palette-base">
                 {t.totalAmount}
               </p>
-              <ProductPrice price={totalAmount} />
+              {/* <ProductPrice price={totalAmount} /> */}
             </div>
           </div>
           <Link href="/">

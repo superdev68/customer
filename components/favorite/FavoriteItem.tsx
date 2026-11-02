@@ -60,7 +60,7 @@ const FavoriteItem: React.FC<Props> = ({ product }) => {
           </div>
           <div className="flex flex-col justify-between flex-grow">
             <p>{product?.name}</p>
-            <ProductPrice price={product.price} discount={product.discount} />
+            {/* <ProductPrice price={product.price} discount={product.discount} /> */}
           </div>
         </a>
       </Link>
