@@ -162,7 +162,7 @@ const vi: { [key: string]: string } = {
   yourEmail: "Vui lòng nhập email của bạn",
   register: "Đăng ký",
   copyRight:
-    "© 2022 ZiShop. Bảo lưu mọi quyền - Được thiết kế và phát triển với ",
+    "Bảo lưu mọi quyền - Được thiết kế và phát triển với",
   sort: "Sắp xếp theo: ",
   all: "Tất cả",
   newestProducts: "Mới nhất",

@@ -45,7 +45,6 @@ module.exports = {
         },
       },
       fontFamily: {
-        farsi: "'iranyekan', 'IRANSans', 'Tahoma'",
         english: "'Poppins', 'Roboto', 'sans-serif'",
       },
       keyframes: {

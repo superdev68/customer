@@ -21,7 +21,7 @@
     --color-text-base: 66, 71, 80; /* #424750*/
     --color-text-muted: 107, 114, 128; /*#6b7280*/
     --color-text-side: 255, 231, 231; /*#fff*/
-    --font-family: iranyekan, "IRANSans", "Tahoma";
+    --font-family: "BeVietnamPro", sans-serif;
   }
 
   .dark {
@@ -41,7 +41,7 @@
   }
 
   html[dir="ltr"] {
-    --font-family: "Poppins", "Roboto", "sans-serif";
+    --font-family: "BeVietnamPro", "Poppins", "Roboto", "sans-serif";
   }
 }
 
@@ -63,84 +63,132 @@ a {
   box-sizing: border-box;
 }
 
+/* Be Vietnam Pro - Normal */
 @font-face {
-  font-family: iranyekan;
-  font-style: normal;
-  font-weight: bold;
-  src: url("/fonts/woff/iranyekanwebbold.woff") format("woff"),
-    /* FF3.6+, IE9, Chrome6+, Saf5.1+*/ url("/fonts/ttf/iranyekanwebbold.ttf")
-      format("truetype");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: iranyekan;
-  font-style: normal;
+  font-family: "BeVietnamPro";
   font-weight: 100;
-  src: url("/fonts/woff/iranyekanwebthin.woff") format("woff"),
-    /* FF3.6+, IE9, Chrome6+, Saf5.1+*/ url("/fonts/ttf/iranyekanwebthin.ttf")
-      format("truetype");
-  font-display: swap;
+  font-style: normal;
+  src: url("/fonts/Be_Vietnam_Pro/BeVietnamPro-Thin.ttf") format("truetype");
 }
 
 @font-face {
-  font-family: iranyekan;
+  font-family: "BeVietnamPro";
+  font-weight: 200;
   font-style: normal;
+  src: url("/fonts/Be_Vietnam_Pro/BeVietnamPro-ExtraLight.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "BeVietnamPro";
   font-weight: 300;
-  src: url("/fonts/woff/iranyekanweblight.woff") format("woff"),
-    /* FF3.6+, IE9, Chrome6+, Saf5.1+*/ url("/fonts/ttf/iranyekanweblight.ttf")
-      format("truetype");
-  font-display: swap;
+  font-style: normal;
+  src: url("/fonts/Be_Vietnam_Pro/BeVietnamPro-Light.ttf") format("truetype");
 }
 
 @font-face {
-  font-family: iranyekan;
+  font-family: "BeVietnamPro";
+  font-weight: 400;
   font-style: normal;
-  font-weight: normal;
-  src: url("/fonts/woff/iranyekanwebregular.woff") format("woff"),
-    /* FF3.6+, IE9, Chrome6+, Saf5.1+*/
-      url("/fonts/ttf/iranyekanwebregular.ttf") format("truetype");
-  font-display: swap;
+  src: url("/fonts/Be_Vietnam_Pro/BeVietnamPro-Regular.ttf") format("truetype");
 }
 
 @font-face {
-  font-family: iranyekan;
-  font-style: normal;
+  font-family: "BeVietnamPro";
   font-weight: 500;
-  src: url("/fonts/woff/iranyekanwebmedium.woff") format("woff"),
-    /* FF3.6+, IE9, Chrome6+, Saf5.1+*/ url("/fonts/ttf/iranyekanwebmedium.ttf")
-      format("truetype");
-  font-display: swap;
+  font-style: normal;
+  src: url("/fonts/Be_Vietnam_Pro/BeVietnamPro-Medium.ttf") format("truetype");
 }
 
 @font-face {
-  font-family: iranyekan;
+  font-family: "BeVietnamPro";
+  font-weight: 600;
   font-style: normal;
+  src: url("/fonts/Be_Vietnam_Pro/BeVietnamPro-SemiBold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "BeVietnamPro";
+  font-weight: 700;
+  font-style: normal;
+  src: url("/fonts/Be_Vietnam_Pro/BeVietnamPro-Bold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "BeVietnamPro";
   font-weight: 800;
-  src: url("/fonts/woff/iranyekanwebextrabold.woff") format("woff"),
-    /* FF3.6+, IE9, Chrome6+, Saf5.1+*/
-      url("/fonts/ttf/iranyekanwebextrabold.ttf") format("truetype");
-  font-display: swap;
+  font-style: normal;
+  src: url("/fonts/Be_Vietnam_Pro/BeVietnamPro-ExtraBold.ttf") format("truetype");
 }
 
 @font-face {
-  font-family: iranyekan;
-  font-style: normal;
-  font-weight: 850;
-  src: url("/fonts/woff/iranyekanwebblack.woff") format("woff"),
-    /* FF3.6+, IE9, Chrome6+, Saf5.1+*/ url("/fonts/ttf/iranyekanwebblack.ttf")
-      format("truetype");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: iranyekan;
-  font-style: normal;
+  font-family: "BeVietnamPro";
   font-weight: 900;
-  src: url("/fonts/woff/iranyekanwebextrablack.woff") format("woff"),
-    /* FF3.6+, IE9, Chrome6+, Saf5.1+*/
-      url("/fonts/ttf/iranyekanwebextrablack.ttf") format("truetype");
-  font-display: swap;
+  font-style: normal;
+  src: url("/fonts/Be_Vietnam_Pro/BeVietnamPro-Black.ttf") format("truetype");
+}
+
+/* Be Vietnam Pro - Italic */
+@font-face {
+  font-family: "BeVietnamPro";
+  font-weight: 100;
+  font-style: italic;
+  src: url("/fonts/Be_Vietnam_Pro/BeVietnamPro-ThinItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "BeVietnamPro";
+  font-weight: 200;
+  font-style: italic;
+  src: url("/fonts/Be_Vietnam_Pro/BeVietnamPro-ExtraLightItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "BeVietnamPro";
+  font-weight: 300;
+  font-style: italic;
+  src: url("/fonts/Be_Vietnam_Pro/BeVietnamPro-LightItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "BeVietnamPro";
+  font-weight: 400;
+  font-style: italic;
+  src: url("/fonts/Be_Vietnam_Pro/BeVietnamPro-Italic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "BeVietnamPro";
+  font-weight: 500;
+  font-style: italic;
+  src: url("/fonts/Be_Vietnam_Pro/BeVietnamPro-MediumItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "BeVietnamPro";
+  font-weight: 600;
+  font-style: italic;
+  src: url("/fonts/Be_Vietnam_Pro/BeVietnamPro-SemiBoldItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "BeVietnamPro";
+  font-weight: 700;
+  font-style: italic;
+  src: url("/fonts/Be_Vietnam_Pro/BeVietnamPro-BoldItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "BeVietnamPro";
+  font-weight: 800;
+  font-style: italic;
+  src: url("/fonts/Be_Vietnam_Pro/BeVietnamPro-ExtraBoldItalic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "BeVietnamPro";
+  font-weight: 900;
+  font-style: italic;
+  src: url("/fonts/Be_Vietnam_Pro/BeVietnamPro-BlackItalic.ttf") format("truetype");
 }
 
 .slick-dots li button::before {

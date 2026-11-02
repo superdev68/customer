@@ -4,10 +4,9 @@ import { useSelector, useDispatch } from "react-redux";
 import { cartUiActions } from "../../store/cartUI-slice";
 import { useLanguage } from "../../hooks/useLanguage";
 import { ICartRootState } from "../../lib/types/cart";
-import { changeNumbersFormatEnToFa } from "../../utilities/changeNumbersFormatEnToFa";
-import { gbpCurrencyFormat } from "../../utilities/currencyFormat";
+import { changeNumbersFormatEnToVi } from "../../utilities/changeNumbersFormatEnToVi";
+import { vndCurrencyFormat } from "../../utilities/currencyFormat";
 import CartItem from "./CartItem";
-import { useExchangeRateGBPToIRR } from "../../hooks/useExchangeRateGBPToIRR";
 import { IUserInfoRootState } from "../../lib/types/user";
 
 const CartBox = () => {
@@ -32,7 +31,7 @@ const CartBox = () => {
     dispatch(cartUiActions.toggleCartBox(false));
   }
 
-  const irPrice = useExchangeRateGBPToIRR(cartTotalAmount);
+  const irPrice = 1000;
 
   return (
     <div className="hidden lg:flex flex-col absolute top-full rtl:left-0 ltr:right-0 min-h-[15rem] max-h-[25rem] w-[20rem] bg-palette-card z-[110] shadow-md rounded-lg overflow-auto">
@@ -41,7 +40,7 @@ const CartBox = () => {
           <span>
             {locale === "en"
               ? cartItemQuantity
-              : changeNumbersFormatEnToFa(cartItemQuantity)}{" "}
+              : changeNumbersFormatEnToVi(cartItemQuantity)}{" "}
             {t.product}
           </span>
           <span onClick={onCloseCartBoxHandler}>
@@ -69,9 +68,9 @@ const CartBox = () => {
             <div className="flex flex-col flex-grow ltr:mr-2 rtl:ml-2">
               <p className="text-sm">{t.payableAmount}</p>
               <p className="self-end text-sm font-bold">
-                {locale === "en"
-                  ? `£ ${gbpCurrencyFormat(cartTotalAmount)}`
-                  : `تومان ${irPrice}`}
+                {locale === "vi"
+                  ? `VND ${vndCurrencyFormat(cartTotalAmount)}`
+                  : `đ ${irPrice}`}
               </p>
             </div>
             {!userInfo ? (
