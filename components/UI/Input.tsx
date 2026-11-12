@@ -1,5 +1,6 @@
 import React, { useImperativeHandle, useRef, useState } from "react";
 import { useLanguage } from "../../hooks/useLanguage";
+import { HiOutlineEye, HiOutlineEyeOff } from "react-icons/hi";
 
 interface Props {
   id: string;
@@ -23,6 +24,7 @@ interface IImperativeHandler {
 const Input = React.forwardRef<IImperativeHandler, Props>((props, ref) => {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [value, setValue] = useState(props.value || "");
+  const [showPassword, setShowPassword] = useState(false);
 
   function inputChangeHandler(e: React.FormEvent<HTMLInputElement>) {
     setValue(e.currentTarget.value);
@@ -40,6 +42,9 @@ const Input = React.forwardRef<IImperativeHandler, Props>((props, ref) => {
     };
   });
   const { t } = useLanguage();
+  const isPassword = props.type === "password";
+  const inputType = isPassword ? (showPassword ? "text" : "password") : props.type;
+
   return (
     <div className="relative mb-8">
       <label
@@ -56,16 +61,34 @@ const Input = React.forwardRef<IImperativeHandler, Props>((props, ref) => {
         id={props.id}
         minLength={props.minLength}
         maxLength={props.maxLength}
-        type={props.type}
+        type={inputType}
         placeholder={t[`${props.placeholder}`]}
         value={value}
         readOnly={props.readonly || false}
         onChange={inputChangeHandler}
         autoComplete={props.autocomplete || "off"}
-        className="w-full py-4 px-6 border-[1px] border-gainsboro bg-palette-card outline-none rounded-lg shadow-md"
+        className={`w-full py-4 px-6 ${
+          isPassword ? "ltr:pr-12 rtl:pl-12" : ""
+        } border-[1px] border-gainsboro bg-palette-card outline-none rounded-lg shadow-md ${
+          props.classes || ""
+        }`}
         title={props.title || ""}
         required={props.required || false}
       />
+      {isPassword && (
+        <button
+          type="button"
+          onClick={() => setShowPassword((prev) => !prev)}
+          className="absolute top-1/2 -translate-y-1/2 ltr:right-4 rtl:left-4 text-palette-mute hover:text-palette-base p-1 focus:outline-none"
+          aria-label={showPassword ? "Hide password" : "Show password"}
+        >
+          {showPassword ? (
+            <HiOutlineEyeOff className="w-5 h-5" />
+          ) : (
+            <HiOutlineEye className="w-5 h-5" />
+          )}
+        </button>
+      )}
     </div>
   );
 });

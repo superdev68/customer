@@ -17,7 +17,7 @@ const UserAccountBox: React.FC<Props> = ({ onClose }) => {
   const dispatch = useDispatch();
 
   const userInfo = useSelector(
-    (state: IUserInfoRootState) => state.userInfo.userInformation
+    (state: IUserInfoRootState) => state.userInfo.userInformation,
   );
 
   function onLogoutClickHandler() {
@@ -26,11 +26,9 @@ const UserAccountBox: React.FC<Props> = ({ onClose }) => {
     onClose();
   }
 
-  const initialLetter = (
-    userInfo?.name?.[0] ||
-    userInfo?.email?.[0] ||
-    "U"
-  ).toUpperCase();
+  const initialLetter = (userInfo?.name || userInfo?.email)
+    ?.slice(0, 1)
+    .toUpperCase();
 
   return (
     <div>

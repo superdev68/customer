@@ -1,6 +1,17 @@
-const getError = (err: any): string => {
+export interface CustomError {
+  response?: {
+    data?: {
+      message?: string;
+    };
+  };
+  message?: string;
+}
+
+const getError = (err: CustomError): string => {
   const message =
-    err?.response?.data?.message || err?.message || "An unexpected error occurred";
+    err?.response?.data?.message ||
+    err?.message ||
+    "An unexpected error occurred";
 
   if (typeof message === "string") {
     if (message.includes("Invalid email or password")) {

@@ -5,7 +5,7 @@ import jsCookie from "js-cookie";
 import EnteringBox from "../components/entering/EnteringBox";
 import { IUser, IUserInfoRootState } from "../lib/types/user";
 import { userInfoActions } from "../store/user-slice";
-import { getError } from "../utilities/error";
+import { getError, CustomError } from "../utilities/error";
 import { useEffect, useState } from "react";
 import { loginUser } from "../services/api";
 import { toast } from "react-toastify";
@@ -51,8 +51,8 @@ const Login: NextPage = () => {
       jsCookie.set("userInfo", JSON.stringify(formattedUser));
       toast.success(t.loginSuccess || "Đăng nhập thành công!");
       router.push((redirect as string) || "/");
-    } catch (err: any) {
-      const errorText = getError(err);
+    } catch (err) {
+      const errorText = getError(err as CustomError);
       setErrorMessage(errorText);
       console.error("Login failed:", errorText);
     }

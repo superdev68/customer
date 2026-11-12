@@ -2,7 +2,7 @@ import type { NextPage } from "next";
 import { useSelector } from "react-redux";
 import EnteringBox from "../components/entering/EnteringBox";
 import { IUser, IUserInfoRootState } from "../lib/types/user";
-import { getError } from "../utilities/error";
+import { getError, CustomError } from "../utilities/error";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { registerUser } from "../services/api";
@@ -38,8 +38,8 @@ const SignUp: NextPage = () => {
       toast.success(t.signUpSuccess || "Đăng ký thành công! Vui lòng đăng nhập.");
       const nextPath = redirect ? `/login?redirect=${redirect}` : "/login";
       router.push(nextPath);
-    } catch (err: any) {
-      const errorText = getError(err);
+    } catch (err) {
+      const errorText = getError(err as CustomError);
       setErrorMessage(errorText);
       console.error("Registration failed:", errorText);
     }
