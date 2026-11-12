@@ -1,9 +1,11 @@
 export interface IUser {
-  _id?: any;
+  _id?: string | number;
+  id?: number | string;
   name?: string;
   password?: string;
   email: string;
   isAdmin?: boolean;
+  role?: string;
   token?: string;
 }
 
