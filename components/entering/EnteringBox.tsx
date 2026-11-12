@@ -117,7 +117,7 @@ const EnteringBox: React.FC<Props> = ({
             <span className="text-sm text-palette-mute">
               {title === "login" ? t.doHaveAnAccount : t.alreadyHaveAnAccount}
             </span>
-            <span className="text-cyan-500">{t[`${linkHref}`]}</span>
+            <span className="text-cyan-600 underline">{t[`${linkHref}`]}</span>
           </a>
         </Link>
       </div>
