@@ -3,7 +3,7 @@
 const nextConfig = {
   reactStrictMode: true,
   i18n: {
-    locales: ["vi", "en", "fa"],
+    locales: ["vi", "en"],
     defaultLocale: "vi",
     localeDetection: false,
   },
