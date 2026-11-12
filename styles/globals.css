@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --color-primary: 167, 27, 74; /* #A71B4A*/
+    --color-primary: 29, 191, 175; /* #1dbfaf*/
     --color-secondary: 74, 76, 90; /* #4a4c5a*/
 
     --color-bg: 243, 244, 245; /* #f3f4f5*/
@@ -225,7 +225,7 @@ a {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #a71b4a;
+  background-color: #8b8b8b;
   border-radius: 100vw;
 }
 
