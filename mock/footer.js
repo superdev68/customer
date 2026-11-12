@@ -13,14 +13,14 @@ export const footerContent = [
         text: "contactUs",
         href: "/blank",
       },
-      {
-        text: "saleInZishop",
-        href: "/blank",
-      },
-      {
-        text: "careerOpportunities",
-        href: "/blank",
-      },
+      // {
+      //   text: "saleInZishop",
+      //   href: "/blank",
+      // },
+      // {
+      //   text: "careerOpportunities",
+      //   href: "/blank",
+      // },
     ],
   },
   {

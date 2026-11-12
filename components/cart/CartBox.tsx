@@ -14,17 +14,17 @@ const CartBox = () => {
   const dispatch = useDispatch();
 
   const cartItemQuantity = useSelector(
-    (state: ICartRootState) => state.cart.totalQuantity
+    (state: ICartRootState) => state.cart.totalQuantity,
   );
 
   const cartTotalAmount = useSelector(
-    (state: ICartRootState) => state.cart.totalAmount
+    (state: ICartRootState) => state.cart.totalAmount,
   );
 
   const cartItems = useSelector((state: ICartRootState) => state.cart.items);
 
   const userInfo = useSelector(
-    (state: IUserInfoRootState) => state.userInfo.userInformation
+    (state: IUserInfoRootState) => state.userInfo.userInformation,
   );
 
   function onCloseCartBoxHandler() {
@@ -67,7 +67,7 @@ const CartBox = () => {
           <div className="flex items-center sticky bottom-0 left-0 right-0 bg-palette-card font-normal py-3 px-4">
             <div className="flex flex-col flex-grow ltr:mr-2 rtl:ml-2">
               <p className="text-sm">{t.payableAmount}</p>
-              <p className="self-end text-sm font-bold">
+              <p className=" self-start text-sm font-bold">
                 {locale === "vi"
                   ? `VND ${vndCurrencyFormat(cartTotalAmount)}`
                   : `đ ${irPrice}`}
@@ -76,7 +76,7 @@ const CartBox = () => {
             {!userInfo ? (
               <div onClick={onCloseCartBoxHandler}>
                 <Link href={"/login"}>
-                  <a className="py-2 px-3 bg-palette-primary text-[12px] text-palette-side rounded-lg">
+                  <a className=" w-full text-center py-2 px-5 block  bg-palette-primary text-[12px] text-palette-side rounded-lg">
                     {t.loginAndOrder}
                   </a>
                 </Link>
@@ -84,7 +84,7 @@ const CartBox = () => {
             ) : (
               <div onClick={onCloseCartBoxHandler}>
                 <Link href={"/cart"}>
-                  <a className="py-2 px-10 bg-palette-primary text-[12px] text-palette-side rounded-lg">
+                  <a className=" w-full text-center py-2.5 block  px-5 bg-palette-primary text-[12px] text-palette-side rounded-lg">
                     {t.order}
                   </a>
                 </Link>
