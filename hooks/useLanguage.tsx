@@ -1,11 +1,9 @@
 import { useRouter } from "next/router";
 import en from "../locales/en";
-import fa from "../locales/fa";
 import vi from "../locales/vi";
 
 const translations = {
   en,
-  fa,
   vi
 }
 
