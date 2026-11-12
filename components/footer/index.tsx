@@ -2,7 +2,6 @@ import React from "react";
 import { useLanguage } from "../../hooks/useLanguage";
 import FooterColumns from "./footerContent/FooterColumns";
 import SocialPart from "./footerContent/SocialPart";
-import { BsFillSuitHeartFill } from "react-icons/bs";
 
 const Footer = () => {
   const { t, locale } = useLanguage();
@@ -18,17 +17,6 @@ const Footer = () => {
       <div className="border-t-[1px] border-slate-500/30 text-center text-xs md:text-sm py-4">
         <div>
           {t.copyRight}
-          <BsFillSuitHeartFill
-            style={{
-              color: "#ee384e",
-              margin: "0 0.3rem 0 0.3rem",
-              fontSize: "1rem",
-              display: "inline",
-            }}
-          />
-        </div>
-        <div className="py-1">
-          {t.cafeDX}
         </div>
       </div>
     </footer>

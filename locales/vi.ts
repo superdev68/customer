@@ -162,7 +162,7 @@ const vi: { [key: string]: string } = {
   yourEmail: "Vui lòng nhập email của bạn",
   register: "Đăng ký",
   copyRight:
-    "Bảo lưu mọi quyền - Được thiết kế và phát triển với",
+    "Bảo lưu mọi quyền - Được thiết kế và phát triển với HHD",
   sort: "Sắp xếp theo: ",
   all: "Tất cả",
   newestProducts: "Mới nhất",
@@ -234,10 +234,10 @@ const vi: { [key: string]: string } = {
   Invalid_email_or_password: "Email hoặc mật khẩu không chính xác",
   Email_already_exists: "Email đã tồn tại",
   aboutLongText:
-    "Giao diện cửa hàng ZShop được xây dựng nhằm tổng hợp và củng cố kiến thức Front-end của tôi, sử dụng các công nghệ như Next.js, TypeScript, React, Tailwind CSS,... như một dự án portfolio. Tôi xin gửi lời cảm ơn đến CafeDX và kỹ sư Seyed Mehdi Hasanpour vì sự hỗ trợ của họ.",
-  aboutEnjoy: "Hy vọng bạn sẽ thích thú khi khám phá và sử dụng giao diện này.",
-  myName: "beautybliss-toml",
-  cafeDX: "Công việc là để cải thiện cuộc sống, không phải điều ngược lại.",
+    "Website bán hàng điện tử được xây dựng nhằm mang đến nền tảng mua sắm trực tuyến tiện lợi, hiện đại và dễ sử dụng. Website tập trung cung cấp đa dạng các sản phẩm công nghệ như điện thoại, laptop, máy tính bảng, tai nghe, đồng hồ thông minh và các phụ kiện điện tử.",
+  aboutLongTextSecond: "Người dùng có thể dễ dàng khám phá sản phẩm, tìm kiếm theo tên, lọc theo danh mục, tham khảo thông tin chi tiết, so sánh giá và thêm sản phẩm vào giỏ hàng.",
+  aboutEnjoy: "Hy vọng bạn sẽ có những trải nghiệm thú vị khi khám phá và sử dụng website!",
+  cafeDX: "Bên cạnh việc giới thiệu và kinh doanh sản phẩm, website còn hướng đến việc tối ưu trải nghiệm mua sắm trên nhiều thiết bị, đảm bảo tốc độ tải trang, khả năng tương tác và tính thân thiện với người dùng.",
   productAddedToCartMsg: "Sản phẩm đã được thêm vào giỏ hàng thành công",
   signUpSuccess: "Đăng ký thành công! Vui lòng đăng nhập.",
   loginSuccess: "Đăng nhập thành công!",
