@@ -261,3 +261,14 @@ select:-webkit-autofill:focus {
   color: #b9b9b9;
   font-size: 14px;
 }
+
+/* Ẩn nút hiển thị con mắt mật khẩu mặc định của trình duyệt */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+input::-webkit-credentials-auto-fill-button {
+  visibility: hidden;
+  display: none !important;
+}
