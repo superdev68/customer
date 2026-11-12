@@ -239,6 +239,8 @@ const vi: { [key: string]: string } = {
   myName: "beautybliss-toml",
   cafeDX: "Công việc là để cải thiện cuộc sống, không phải điều ngược lại.",
   productAddedToCartMsg: "Sản phẩm đã được thêm vào giỏ hàng thành công",
+  signUpSuccess: "Đăng ký thành công! Vui lòng đăng nhập.",
+  loginSuccess: "Đăng nhập thành công!",
 };
 
 export default vi;

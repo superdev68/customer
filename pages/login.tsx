@@ -8,10 +8,13 @@ import { userInfoActions } from "../store/user-slice";
 import { getError } from "../utilities/error";
 import { useEffect, useState } from "react";
 import { loginUser } from "../services/api";
+import { toast } from "react-toastify";
+import { useLanguage } from "../hooks/useLanguage";
 
 const Login: NextPage = () => {
   const dispatch = useDispatch();
   const router = useRouter();
+  const { t } = useLanguage();
   const [errorMessage, setErrorMessage] = useState("");
   const { redirect } = router.query;
 
@@ -37,11 +40,16 @@ const Login: NextPage = () => {
       const formattedUser: IUser = {
         ...data,
         _id: data._id || data.id,
+        id: data.id || data._id,
+        name: data.name,
+        email: data.email,
+        role: data.role,
         isAdmin: data.isAdmin ?? (data.role === "ADMIN"),
       };
 
       dispatch(userInfoActions.userLogin(formattedUser));
       jsCookie.set("userInfo", JSON.stringify(formattedUser));
+      toast.success(t.loginSuccess || "Đăng nhập thành công!");
       router.push((redirect as string) || "/");
     } catch (err: any) {
       const errorText = getError(err);

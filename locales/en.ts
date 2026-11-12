@@ -238,5 +238,7 @@ const en: { [key: string]: string } = {
   myName: "beautybliss-toml",
   cafeDX: "Work is meant to improve life, not the opposite.",
   productAddedToCartMsg: "Product added to cart successfully",
+  signUpSuccess: "Registration successful! Please log in.",
+  loginSuccess: "Login successful!",
 };
 export default en;

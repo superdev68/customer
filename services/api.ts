@@ -1,12 +1,13 @@
 import axios from "axios";
 import { IUser } from "../lib/types/user";
 
-const rawBaseUrl =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "https://admin.banmacbook.com/api";
+const rawBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "";
 
 export const API_BASE_URL = rawBaseUrl.endsWith("/api")
   ? rawBaseUrl
-  : `${rawBaseUrl.replace(/\/+$/, "")}/api`;
+  : rawBaseUrl
+    ? `${rawBaseUrl.replace(/\/+$/, "")}/api`
+    : "";
 
 const api = axios.create({
   baseURL: API_BASE_URL,

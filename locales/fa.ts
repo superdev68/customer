@@ -236,5 +236,7 @@ const fa: { [key: string]: string } = {
   myName: "زهرا میرزایی",
   cafeDX: "کار برای بهبود زندگی است نه برعکس.",
   productAddedToCartMsg: "محصول با موفقیت به سبد خرید اضافه شد",
+  signUpSuccess: "ثبت‌نام با موفقیت انجام شد! لطفاً وارد شوید.",
+  loginSuccess: "با موفقیت وارد شدید!",
 };
 export default fa;

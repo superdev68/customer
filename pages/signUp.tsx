@@ -1,17 +1,17 @@
 import type { NextPage } from "next";
-import { useDispatch, useSelector } from "react-redux";
-import { userInfoActions } from "../store/user-slice";
-import jsCookie from "js-cookie";
+import { useSelector } from "react-redux";
 import EnteringBox from "../components/entering/EnteringBox";
 import { IUser, IUserInfoRootState } from "../lib/types/user";
 import { getError } from "../utilities/error";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { registerUser } from "../services/api";
+import { toast } from "react-toastify";
+import { useLanguage } from "../hooks/useLanguage";
 
 const SignUp: NextPage = () => {
-  const dispatch = useDispatch();
   const router = useRouter();
+  const { t } = useLanguage();
   const [errorMessage, setErrorMessage] = useState("");
   const { redirect } = router.query;
 
@@ -29,21 +29,15 @@ const SignUp: NextPage = () => {
     const { name, email, password } = user;
     try {
       setErrorMessage("");
-      const data = await registerUser({
+      await registerUser({
         name: name || "",
         email,
         password: password || "",
       });
 
-      const formattedUser: IUser = {
-        ...data,
-        _id: data._id || data.id,
-        isAdmin: data.isAdmin ?? (data.role === "ADMIN"),
-      };
-
-      dispatch(userInfoActions.userLogin(formattedUser));
-      jsCookie.set("userInfo", JSON.stringify(formattedUser));
-      router.push((redirect as string) || "/");
+      toast.success(t.signUpSuccess || "Đăng ký thành công! Vui lòng đăng nhập.");
+      const nextPath = redirect ? `/login?redirect=${redirect}` : "/login";
+      router.push(nextPath);
     } catch (err: any) {
       const errorText = getError(err);
       setErrorMessage(errorText);
