@@ -13,14 +13,6 @@ export const footerContent = [
         text: "contactUs",
         href: "/blank",
       },
-      {
-        text: "saleInZishop",
-        href: "/blank",
-      },
-      {
-        text: "careerOpportunities",
-        href: "/blank",
-      },
     ],
   },
   {
@@ -28,10 +20,6 @@ export const footerContent = [
     subtitles: [
       {
         text: "commonQuestions",
-        href: "/blank",
-      },
-      {
-        text: "returnProcedures",
         href: "/blank",
       },
       {
