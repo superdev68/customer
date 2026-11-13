@@ -1,6 +1,6 @@
 
 const vi: { [key: string]: string } = {
-  mainPage: "Trang chủ ZiShop",
+  mainPage: "Trang chủ ZShop",
   search: "Tìm kiếm",
   login: "Đăng nhập",
   logout: "Đăng xuất",
@@ -143,7 +143,7 @@ const vi: { [key: string]: string } = {
   romanoDescription:
     "Bộ sofa Romano sở hữu vẻ đẹp ấn tượng, góp phần làm tăng thêm sự sang trọng cho không gian sống của bạn.",
   popularBrands: "Thương hiệu nổi bật",
-  zishopMap: "Bản đồ ZiShop",
+  zshopMap: "Bản đồ ZShop",
   aboutUs: "Về chúng tôi",
   contactUs: "Liên hệ",
   customerServices: "Dịch vụ khách hàng",

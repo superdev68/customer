@@ -44,7 +44,7 @@ const SocialPart = () => {
             placeholder={t.yourEmail}
           />
           <button
-            className="outline-none py-3 px-4 w-full sm:w-auto mt-2 sm:mt-0 rounded-lg sm:rounded-none md:w-auto bg-palette-primary text-palette-side tracking-wider min-w-25 rtl:sm:rounded-tl-lg rtl:sm:rounded-bl-lg ltr:sm:rounded-tr-lg ltr:sm:rounded-br-lg h-12 flex flex-1 items-center justify-center"
+            className="outline-none py-3 px-4 w-full sm:w-auto mt-2 sm:mt-0 rounded-lg sm:rounded-none md:w-auto bg-palette-primary text-palette-side tracking-wider min-w-30 rtl:sm:rounded-tl-lg rtl:sm:rounded-bl-lg ltr:sm:rounded-tr-lg ltr:sm:rounded-br-lg h-12 flex flex-1 items-center justify-center"
             type="button"
           >
             {t.register}

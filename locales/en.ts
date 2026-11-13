@@ -1,5 +1,5 @@
 const en: { [key: string]: string } = {
-  mainPage: "ZiShop Main Page",
+  mainPage: "ZShop Main Page",
   search: "Search",
   login: "Login",
   logout: "Logout",
@@ -142,7 +142,7 @@ const en: { [key: string]: string } = {
   romanoDescription:
     "Romano sofa has an impressive beauty and can multiply the charm of your home decoration.",
   popularBrands: "Popular Brands",
-  zishopMap: "Zishop Map",
+  zshopMap: "Zshop Map",
   aboutUs: "About Us",
   contactUs: "Contact Us",
   customerServices: "Customer Services",
