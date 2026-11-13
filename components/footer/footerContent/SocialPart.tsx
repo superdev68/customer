@@ -9,7 +9,7 @@ const SocialPart = () => {
   return (
     <div className="mt-8 rtl:md:mt-0 ltr:xl:mt-0 rtl:lg:mr-12 ltr:xl:ml-12  ltr:2xl:ml-48">
       <div>
-        <h2 className="text-md sm:text-lg">{t.beWithUs}</h2>
+        <h2 className="text-md sm:text-md">{t.beWithUs}</h2>
         <div className="flex mt-3">
           {socialMedia.map((SocialItem) => {
             return (
@@ -31,7 +31,7 @@ const SocialPart = () => {
         </div>
       </div>
       <div className="mt-6">
-        <h2 className="text-md sm:text-lg">{t.emailRegister}</h2>
+        <h2 className="text-md sm:text-md">{t.emailRegister}</h2>
         <form
           className="flex items-center flex-wrap sm:flex-nowrap mt-4 "
           onSubmit={(e) => {
@@ -44,7 +44,7 @@ const SocialPart = () => {
             placeholder={t.yourEmail}
           />
           <button
-            className="outline-none py-3 px-4 w-full sm:w-auto mt-2 sm:mt-0 rounded-lg sm:rounded-none md:w-auto bg-palette-primary text-palette-side rtl:sm:rounded-tl-lg rtl:sm:rounded-bl-lg ltr:sm:rounded-tr-lg ltr:sm:rounded-br-lg h-12 flex items-center justify-center"
+            className="outline-none py-3 px-4 w-full sm:w-auto mt-2 sm:mt-0 rounded-lg sm:rounded-none md:w-auto bg-palette-primary text-palette-side tracking-wider min-w-25 rtl:sm:rounded-tl-lg rtl:sm:rounded-bl-lg ltr:sm:rounded-tr-lg ltr:sm:rounded-br-lg h-12 flex flex-1 items-center justify-center"
             type="button"
           >
             {t.register}

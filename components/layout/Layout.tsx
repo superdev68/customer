@@ -27,7 +27,7 @@ const Layout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
           autoClose={2000}
           hideProgressBar={true}
           rtl={locale === "vi"}
-          position={locale === "vi" ? "top-left" : "top-right"}
+          position={"top-right"}
         />
       </ThemeProvider>
     </Provider>

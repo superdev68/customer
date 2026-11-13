@@ -160,8 +160,7 @@ const en: { [key: string]: string } = {
   emailRegister: "Stay up to date with the latest discounts by emailing us",
   yourEmail: "Please Enter Your Email",
   register: "Register",
-  copyRight:
-    "All rights reserved - Designed and Developed with HHD",
+  copyRight: "All rights reserved - Designed and Developed with HHD",
   sort: "Sort based on: ",
   all: "All",
   newestProducts: "Newest",
@@ -232,12 +231,49 @@ const en: { [key: string]: string } = {
   signUp: "Sign Up",
   Invalid_email_or_password: "Invalid email or password",
   Email_already_exists: "Email already exists",
-  aboutLongText: "The electronics e-commerce website is designed to provide a convenient, modern, and user-friendly online shopping experience. It offers a wide range of technology products, including smartphones, laptops, tablets, headphones, smartwatches, and various electronic accessories.",
-  aboutLongTextSecond: "Users can easily explore products, search by name, filter by category, view detailed product information, compare prices, and add items to their shopping cart.",
+  aboutLongText:
+    "The electronics e-commerce website is designed to provide a convenient, modern, and user-friendly online shopping experience. It offers a wide range of technology products, including smartphones, laptops, tablets, headphones, smartwatches, and various electronic accessories.",
+  aboutLongTextSecond:
+    "Users can easily explore products, search by name, filter by category, view detailed product information, compare prices, and add items to their shopping cart.",
   aboutEnjoy: "We hope you enjoy exploring and using this website!",
-  cafeDX: "In addition to showcasing and selling products, the website focuses on optimizing the shopping experience across multiple devices, ensuring fast loading speeds, smooth interactions, and a user-friendly interface.",
+  cafeDX:
+    "In addition to showcasing and selling products, the website focuses on optimizing the shopping experience across multiple devices, ensuring fast loading speeds, smooth interactions, and a user-friendly interface.",
   productAddedToCartMsg: "Product added to cart successfully",
   signUpSuccess: "Registration successful! Please log in.",
   loginSuccess: "Login successful!",
+  // FAQ
+  faqTitle: "Most Asked Questions",
+  faqDescription:
+    "We're here to help you and solve your doubts. Find answers to the most common questions below.",
+  faqQuestion1: "How do I place an order on the website?",
+  faqAnswer1:
+    "Simply choose your favorite products, add them to your shopping cart, click checkout, and fill in your shipping information to complete your order.",
+  faqQuestion2: "What payment methods does the website accept?",
+  faqAnswer2:
+    "We support various payment methods, including Cash on Delivery (COD), bank transfers, and e-wallets.",
+  faqQuestion3: "How can I check my order status?",
+  faqAnswer3:
+    "After successfully placing an order, log in to your account and select My Orders to track your order status and shipping progress.",
+  faqQuestion4: "How long does delivery take?",
+  faqAnswer4:
+    "Delivery usually takes 2–5 business days, depending on your delivery location and the shipping carrier.",
+  faqQuestion5: "Can I cancel or change my order?",
+  faqAnswer5:
+    "You can request to cancel or change your order before it is handed over to the shipping carrier. Please contact customer service for assistance.",
+  faqQuestion6: "What is your return and refund policy?",
+  faqAnswer6:
+    "We support product returns and exchanges according to our store policy. Products must meet the return conditions and include a receipt or order information.",
+  faqQuestion7: "What should I do if I receive a defective or damaged product?",
+  faqAnswer7:
+    "If your product is defective or damaged, please take photos and contact customer service. We will review your case and assist with a replacement or refund according to our policy.",
+  faqQuestion8: "Does the website offer free shipping?",
+  faqAnswer8:
+    "We regularly offer free shipping promotions for orders that meet the minimum purchase value or other promotional conditions.",
+  faqQuestion9: "How do I use a discount code?",
+  faqAnswer9:
+    "At checkout, enter your discount code in the Promotion Code field and click Apply. The system will automatically calculate and deduct the discount if the code is valid.",
+  faqQuestion10: "Is my personal and payment information secure?",
+  faqAnswer10:
+    "We prioritize protecting customer information through appropriate security measures. Personal information and payment data are processed according to the website's privacy policy.",
 };
 export default en;
