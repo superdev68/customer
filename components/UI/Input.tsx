@@ -67,7 +67,7 @@ const Input = React.forwardRef<IImperativeHandler, Props>((props, ref) => {
         readOnly={props.readonly || false}
         onChange={inputChangeHandler}
         autoComplete={props.autocomplete || "off"}
-        className={`w-full py-4 px-6 ${
+        className={`w-full py-4 px-6 focus:outline-none focus:border-palette-primary ${
           isPassword ? "ltr:pr-12 rtl:pl-12" : ""
         } border-[1px] border-gainsboro bg-palette-card outline-none rounded-lg shadow-md ${
           props.classes || ""

@@ -11,7 +11,7 @@ export const footerContent = [
       },
       {
         text: "contactUs",
-        href: "/blank",
+        href: "/contact",
       },
     ],
   },
