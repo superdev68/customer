@@ -275,6 +275,7 @@ const en: { [key: string]: string } = {
   faqQuestion10: "Is my personal and payment information secure?",
   faqAnswer10:
     "We prioritize protecting customer information through appropriate security measures. Personal information and payment data are processed according to the website's privacy policy.",
+
   // Privacy
   "privacyLabel": "PRIVACY POLICY",
   "privacyTitle": "Privacy Policy",
@@ -352,5 +353,29 @@ const en: { [key: string]: string } = {
   "privacySection10Title": "Changes to This Privacy Policy",
   "privacySection10Desc": "We reserve the right to update and revise this privacy policy to reflect changes in our business operations, systems, and applicable laws.",
   "privacySection10Desc2": "All changes will be published on our website. Customers are encouraged to review this page regularly for the latest updates.",
+
+
+  // Contact page
+  contactTitle: "Contact Us",
+  contactDescription:
+    "Banmackbook always listens and welcomes all your feedback. Please reach out to us by filling in the form below. We will get back to you as soon as possible.",
+  contactAddress: "No. 8, Alley 355/82 Xuan Dinh, Bac Tu Liem, Hanoi",
+  contactFullName: "Full Name",
+  contactEmail: "Email",
+  contactPhone: "Phone",
+  contactMessage: "Message",
+  contactNamePlaceholder: "Enter your full name...",
+  contactEmailPlaceholder: "Enter your email...",
+  contactPhonePlaceholder: "Enter your phone number...",
+  contactMessagePlaceholder: "Enter your contact message...",
+  contactSend: "Send",
+  contactSending: "Sending...",
+  contactFillAllFields: "Please fill in all fields.",
+  contactInvalidEmail: "Invalid email address. Please check again.",
+  contactInvalidPhone: "Invalid phone number (must be 9 to 12 digits).",
+  contactSuccessToast: "Contact information sent successfully! We will get back to you soon.",
+  contactErrorToast: "An error occurred while sending your contact. Please try again later.",
+  contactMapTitle: "Map of 355/82 Xuan Dinh, Hanoi",
+
 };
 export default en;

@@ -286,6 +286,7 @@ const vi: { [key: string]: string } = {
   faqQuestion10: "Thông tin cá nhân và thanh toán của tôi có được bảo mật không?",
   faqAnswer10:
     "Chúng tôi luôn ưu tiên bảo vệ thông tin khách hàng bằng các biện pháp bảo mật phù hợp. Thông tin cá nhân và dữ liệu thanh toán được xử lý theo chính sách bảo mật của website.",
+
   // Privacy
   "privacyLabel": "CHÍNH SÁCH",
   "privacyTitle": "Chính sách bảo mật",
@@ -363,6 +364,30 @@ const vi: { [key: string]: string } = {
   "privacySection10Title": "Thay đổi chính sách bảo mật",
   "privacySection10Desc": "Chúng tôi có quyền cập nhật và điều chỉnh nội dung chính sách bảo mật nhằm phù hợp với hoạt động kinh doanh, sự thay đổi của hệ thống và các quy định pháp luật hiện hành.",
   "privacySection10Desc2": "Mọi thay đổi sẽ được công bố trên website. Khách hàng nên thường xuyên theo dõi trang này để cập nhật những nội dung mới nhất.",
+
+
+  // Contact page
+  contactTitle: "Liên hệ",
+  contactDescription:
+    "Banmackbook luôn lắng nghe và tiếp nhận mọi ý kiến đóng góp của bạn. Hãy liên hệ với chúng mình bằng cách điền thông tin vào form dưới đây. Chúng mình sẽ phản hồi bạn trong thời gian sớm nhất.",
+  contactAddress: "Số 8, ngõ 355/82 Xuân Đỉnh, Bắc Từ Liêm, Hà Nội",
+  contactFullName: "Họ và tên",
+  contactEmail: "Email",
+  contactPhone: "Điện thoại",
+  contactMessage: "Nội dung",
+  contactNamePlaceholder: "Nhập tên đầy đủ...",
+  contactEmailPlaceholder: "Nhập email...",
+  contactPhonePlaceholder: "Nhập số điện thoại...",
+  contactMessagePlaceholder: "Nhập nội dung liên hệ...",
+  contactSend: "Gửi đi",
+  contactSending: "Đang gửi...",
+  contactFillAllFields: "Vui lòng điền đầy đủ tất cả các trường.",
+  contactInvalidEmail: "Email không hợp lệ. Vui lòng kiểm tra lại.",
+  contactInvalidPhone: "Số điện thoại không hợp lệ (cần từ 9 đến 12 chữ số).",
+  contactSuccessToast: "Gửi thông tin liên hệ thành công! Chúng mình sẽ phản hồi bạn sớm nhất.",
+  contactErrorToast: "Có lỗi xảy ra khi gửi liên hệ. Vui lòng thử lại sau.",
+  contactMapTitle: "Bản đồ 355/82 Xuân Đỉnh, Hà Nội",
+
 };
 
 export default vi;
