@@ -1,11 +1,10 @@
+import { IoLocationOutline } from "react-icons/io5";
 
 const ZaloOfficialCard = () => {
   return (
     <div className="min-h-screen bg-[#e9edf1] p-4 md:p-6">
       <div className="mx-auto max-w-[1140px] rounded-xl bg-white px-6 py-10 shadow-sm md:px-12 md:py-12">
-
         <div className="grid grid-cols-1 gap-8 md:grid-cols-[1fr_300px]">
-
           {/* LEFT CONTENT */}
           <div>
             {/* Header */}
@@ -15,9 +14,7 @@ const ZaloOfficialCard = () => {
                 <span className="text-[30px] font-bold tracking-tight">
                   Zalo
                 </span>
-                <span className="text-[9px]">
-                  Official Account
-                </span>
+                <span className="text-[9px]">Official Account</span>
               </div>
 
               {/* Account information */}
@@ -33,9 +30,7 @@ const ZaloOfficialCard = () => {
                   /> */}
                 </div>
 
-                <p className="mt-2 text-[17px] text-[#183653]">
-                  BanMacBook
-                </p>
+                <p className="mt-2 text-[17px] text-[#183653]">BanMacBook</p>
 
                 <button
                   type="button"
@@ -54,6 +49,12 @@ const ZaloOfficialCard = () => {
 
               {/* Address */}
               <div className="flex items-start gap-4">
+                <IoLocationOutline
+                  size={24}
+                  strokeWidth={1.5}
+                  className="mt-0.5 shrink-0 text-slate-500"
+                />
+
                 {/* <MapPin
                   size={24}
                   strokeWidth={1.5}
@@ -85,10 +86,9 @@ const ZaloOfficialCard = () => {
             {/* Description */}
             <div className="mt-8 border-t border-slate-200 pt-7">
               <p className="text-[17px] leading-[30px] text-[#34516f]">
-                Zalo Official Account (Zalo OA) là tài khoản
-                chính thức của Doanh Nghiệp, Media và Cơ quan
-                nhà nước với mục đích kết nối và mang lại giá
-                trị với người dùng Zalo.
+                Zalo Official Account (Zalo OA) là tài khoản chính thức của
+                Doanh Nghiệp, Media và Cơ quan nhà nước với mục đích kết nối và
+                mang lại giá trị với người dùng Zalo.
               </p>
             </div>
           </div>
@@ -103,11 +103,9 @@ const ZaloOfficialCard = () => {
             </div>
 
             <p className="mt-3 max-w-[260px] text-center text-[15px] leading-6 text-[#34516f]">
-              Mở Zalo, bấm quét QR để quét và
-              xem trên điện thoại
+              Mở Zalo, bấm quét QR để quét và xem trên điện thoại
             </p>
           </div>
-
         </div>
       </div>
     </div>
