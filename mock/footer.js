@@ -20,7 +20,7 @@ export const footerContent = [
     subtitles: [
       {
         text: "commonQuestions",
-        href: "/blank",
+        href: "/faq",
       },
       {
         text: "privacy",
@@ -29,22 +29,39 @@ export const footerContent = [
     ],
   },
   {
-    title: "shoppingGuide",
+    title: "products",
     subtitles: [
       {
-        text: "howToPlaceAnOrder",
-        href: "/blank",
+        text: "dinhthinhhr",
+        href: "https://dinhthinhhr.com",
       },
       {
-        text: "orderSubmissionProcedure",
-        href: "/blank",
+        text: "vieclamxanhgw",
+        href: "https://vieclamxanhgw.com.vn/",
       },
       {
-        text: "paymentMethods",
-        href: "/blank",
+        text: "shipf",
+        href: "https://play.google.com/store/apps/details?id=com.n.shipf&hl=en-US",
       },
     ],
   },
+  // {
+  //   title: "shoppingGuide",
+  //   subtitles: [
+  //     {
+  //       text: "howToPlaceAnOrder",
+  //       href: "/blank",
+  //     },
+  //     {
+  //       text: "orderSubmissionProcedure",
+  //       href: "/blank",
+  //     },
+  //     {
+  //       text: "paymentMethods",
+  //       href: "/blank",
+  //     },
+  //   ],
+  // },
 ];
 
 export const socialMedia = [

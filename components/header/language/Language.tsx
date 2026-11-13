@@ -8,7 +8,6 @@ import LanguageItem from "./LanguageItem";
 const LANGUAGES = [
   { code: "vi", label: "Vi", dir: "ltr" },
   { code: "en", label: "En", dir: "ltr" },
-  { code: "fa", label: "Fa", dir: "ltr" },
 ];
 
 const Language = () => {
@@ -29,15 +28,13 @@ const Language = () => {
       <div className="md:hidden">
         <h3>{t.language}</h3>
         <div className={`ltr:ml-2 rtl:mr-2 mt-2 z-10`}>
-          {
-            LANGUAGES.map((language) => (
-              <LanguageItem
-                key={language.code}
-                language={language.code}
-                onCloseBox={() => dispatch(settingBoxActions.closeSettingBox())}
-              />
-            ))
-          }
+          {LANGUAGES.map((language) => (
+            <LanguageItem
+              key={language.code}
+              language={language.code}
+              onCloseBox={() => dispatch(settingBoxActions.closeSettingBox())}
+            />
+          ))}
         </div>
       </div>
 
@@ -46,7 +43,8 @@ const Language = () => {
         onClick={() => setOpenLang((prevState) => !prevState)}
       >
         <p className="mx-[0.3rem] text-sm font-bold font-english">
-          {LANGUAGES.find((language) => language.code === locale)?.label ?? "En"}
+          {LANGUAGES.find((language) => language.code === locale)?.label ??
+            "En"}
         </p>
         <MdLanguage style={{ fontSize: "1.3rem" }} />
       </div>

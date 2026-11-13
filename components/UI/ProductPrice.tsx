@@ -30,7 +30,7 @@ const ProductPrice: React.FC<Props> = ({
   const textDiscountPriceSize = isLargeSize
     ? "text-md md:text-xl"
     : "text-[12px] md:text-md";
-  const justifyContent = isInSlider && locale === "fa" ? "flex-start" : "";
+  const justifyContent = isInSlider && locale === "vi" ? "flex-start" : "";
   const flexDirection = isInSlider || locale === "en" ? "row" : "row-reverse";
 
   return (
