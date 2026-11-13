@@ -134,6 +134,13 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
             <div className="flex flex-col gap-4">
               {/* Name */}
               <div>
+                 <label
+                  htmlFor="email"
+                  className="block text-sm font-bold mb-1.5"
+                >
+                  Họ và tên
+                </label>
+
                 <input
                   type="text"
                   id="name"
