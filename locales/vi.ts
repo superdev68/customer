@@ -148,7 +148,7 @@ const vi: { [key: string]: string } = {
   contactUs: "Liên hệ",
   customerServices: "Dịch vụ khách hàng",
   products: "Sản phẩm",
-  dinhthinhhr: "Đình Thịnh HR",
+  dinhthinhhr: "Đỉnh Thịnh HR",
   vieclamxanhgw: "Việc làm xanh",
   shipf: "Shipf",
   commonQuestions: "Câu hỏi thường gặp",
@@ -241,6 +241,51 @@ const vi: { [key: string]: string } = {
   productAddedToCartMsg: "Sản phẩm đã được thêm vào giỏ hàng thành công",
   signUpSuccess: "Đăng ký thành công! Vui lòng đăng nhập.",
   loginSuccess: "Đăng nhập thành công!",
+
+  // FAQ
+  faqTitle: "Câu hỏi thường gặp",
+  faqDescription:
+    "Chúng tôi luôn sẵn sàng hỗ trợ và giải đáp mọi thắc mắc của bạn. Hãy tìm câu trả lời cho những câu hỏi thường gặp dưới đây.",
+
+  faqQuestion1: "Làm thế nào để đặt hàng trên website?",
+  faqAnswer1:
+    "Bạn chỉ cần lựa chọn sản phẩm yêu thích, thêm vào giỏ hàng, nhấn thanh toán và điền đầy đủ thông tin nhận hàng để hoàn tất đơn đặt hàng.",
+
+  faqQuestion2: "Website chấp nhận những phương thức thanh toán nào?",
+  faqAnswer2:
+    "Chúng tôi hỗ trợ nhiều phương thức thanh toán như tiền mặt khi nhận hàng (COD), chuyển khoản ngân hàng và ví điện tử.",
+
+  faqQuestion3: "Làm thế nào để kiểm tra tình trạng đơn hàng?",
+  faqAnswer3:
+    "Sau khi đặt hàng thành công, bạn có thể đăng nhập vào tài khoản, chọn mục Đơn hàng của tôi để theo dõi trạng thái và quá trình vận chuyển.",
+
+  faqQuestion4: "Thời gian giao hàng mất bao lâu?",
+  faqAnswer4:
+    "Thời gian giao hàng thông thường từ 2–5 ngày làm việc, tùy thuộc vào khu vực nhận hàng và đơn vị vận chuyển.",
+
+  faqQuestion5: "Tôi có thể hủy hoặc thay đổi đơn hàng không?",
+  faqAnswer5:
+    "Bạn có thể yêu cầu hủy hoặc thay đổi đơn hàng khi đơn hàng chưa được bàn giao cho đơn vị vận chuyển. Vui lòng liên hệ bộ phận chăm sóc khách hàng để được hỗ trợ.",
+
+  faqQuestion6: "Chính sách đổi trả và hoàn tiền như thế nào?",
+  faqAnswer6:
+    "Chúng tôi hỗ trợ đổi trả sản phẩm theo chính sách của cửa hàng. Sản phẩm cần đáp ứng đầy đủ điều kiện đổi trả và có hóa đơn hoặc thông tin đơn hàng.",
+
+  faqQuestion7: "Tôi phải làm gì khi nhận được sản phẩm bị lỗi hoặc hư hỏng?",
+  faqAnswer7:
+    "Nếu sản phẩm bị lỗi hoặc hư hỏng, bạn hãy chụp ảnh sản phẩm và liên hệ với bộ phận chăm sóc khách hàng. Chúng tôi sẽ kiểm tra và hỗ trợ đổi sản phẩm hoặc hoàn tiền theo chính sách.",
+
+  faqQuestion8: "Website có hỗ trợ miễn phí vận chuyển không?",
+  faqAnswer8:
+    "Chúng tôi thường xuyên triển khai các chương trình miễn phí vận chuyển cho đơn hàng đạt giá trị tối thiểu hoặc đáp ứng các điều kiện của chương trình khuyến mãi.",
+
+  faqQuestion9: "Làm thế nào để sử dụng mã giảm giá?",
+  faqAnswer9:
+    "Tại bước thanh toán, bạn nhập mã giảm giá vào ô Mã khuyến mãi và nhấn Áp dụng. Hệ thống sẽ tự động tính toán và trừ số tiền được giảm nếu mã hợp lệ.",
+
+  faqQuestion10: "Thông tin cá nhân và thanh toán của tôi có được bảo mật không?",
+  faqAnswer10:
+    "Chúng tôi luôn ưu tiên bảo vệ thông tin khách hàng bằng các biện pháp bảo mật phù hợp. Thông tin cá nhân và dữ liệu thanh toán được xử lý theo chính sách bảo mật của website.",
 };
 
 export default vi;

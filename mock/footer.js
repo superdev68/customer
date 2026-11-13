@@ -20,7 +20,7 @@ export const footerContent = [
     subtitles: [
       {
         text: "commonQuestions",
-        href: "/blank",
+        href: "/faq",
       },
       {
         text: "privacy",
