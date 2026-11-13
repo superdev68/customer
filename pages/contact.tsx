@@ -1,47 +1,98 @@
-import React, { useRef } from "react";
+import React, { useState } from "react";
+import { toast } from "react-toastify";
+import { submitContact } from "../services/api";
+import { IContactPayload } from "../lib/types/contact";
+import { getError } from "../utilities/error";
 
 interface Props {
-  submitHandler: (contact: IContact) => void;
+  submitHandler?: (contact: IContactPayload) => void | Promise<void>;
   errorMessage?: string;
 }
 
-interface IContact {
-  name: string;
-  email: string;
-  phone: string;
-  message: string;
-}
+const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError = "" }) => {
+  const [formData, setFormData] = useState<IContactPayload>({
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState(externalError);
+  const [successMessage, setSuccessMessage] = useState("");
 
-const Contact: React.FC<Props> = ({ submitHandler, errorMessage = "" }) => {
-  const nameRef = useRef<HTMLInputElement | null>(null);
-  const emailRef = useRef<HTMLInputElement | null>(null);
-  const phoneRef = useRef<HTMLInputElement | null>(null);
-  const messageRef = useRef<HTMLTextAreaElement | null>(null);
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { id, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [id]: value,
+    }));
+    if (errorMessage) setErrorMessage("");
+    if (successMessage) setSuccessMessage("");
+  };
 
-  function onSubmitHandler(e: React.FormEvent<HTMLFormElement>) {
+  const onSubmitHandler = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (
-      nameRef.current?.value &&
-      emailRef.current?.value &&
-      phoneRef.current?.value &&
-      messageRef.current?.value
-    ) {
-      const contact: IContact = {
-        name: nameRef.current.value,
-        email: emailRef.current.value,
-        phone: phoneRef.current.value,
-        message: messageRef.current.value,
-      };
+    const { name, email, phone, message } = formData;
 
-      submitHandler(contact);
-
-      nameRef.current.value = "";
-      emailRef.current.value = "";
-      phoneRef.current.value = "";
-      messageRef.current.value = "";
+    if (!name.trim() || !email.trim() || !phone.trim() || !message.trim()) {
+      setErrorMessage("Vui lòng điền đầy đủ tất cả các trường.");
+      return;
     }
-  }
+
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email.trim())) {
+      setErrorMessage("Email không hợp lệ. Vui lòng kiểm tra lại.");
+      return;
+    }
+
+    // Validate phone number (ít nhất 9 ký tự số)
+    const phoneClean = phone.replace(/[\s.-]/g, "");
+    if (!/^\d{9,12}$/.test(phoneClean)) {
+      setErrorMessage("Số điện thoại không hợp lệ (cần từ 9 đến 12 chữ số).");
+      return;
+    }
+
+    try {
+      setIsSubmitting(true);
+      setErrorMessage("");
+      setSuccessMessage("");
+
+      if (submitHandler) {
+        await submitHandler({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          message: message.trim(),
+        });
+      } else {
+        await submitContact({
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          message: message.trim(),
+        });
+      }
+
+      toast.success("Gửi thông tin liên hệ thành công! Chúng mình sẽ phản hồi bạn sớm nhất.");
+      setSuccessMessage("Cảm ơn bạn! Thông tin liên hệ đã được lưu thành công.");
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        message: "",
+      });
+    } catch (err) {
+      const errorText = getError(err);
+      setErrorMessage(errorText || "Có lỗi xảy ra khi gửi liên hệ. Vui lòng thử lại sau.");
+      toast.error(errorText || "Có lỗi xảy ra, vui lòng thử lại.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <div className="w-full px-5 py-4">
@@ -84,12 +135,14 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage = "" }) => {
               {/* Name */}
               <div>
                 <input
-                  ref={nameRef}
                   type="text"
                   id="name"
+                  value={formData.name}
+                  onChange={handleChange}
                   placeholder="Nhập tên đầy đủ..."
                   required
-                  className="w-full h-12 py-2 px-3 border-2 border-gray-200 rounded-lg text-sm focus:outline-none focus:border-palette-primary"
+                  disabled={isSubmitting}
+                  className="w-full h-12 py-2 px-3 border-2 border-gray-200 rounded-lg text-sm focus:outline-none focus:border-palette-primary disabled:bg-gray-100"
                 />
               </div>
 
@@ -102,12 +155,14 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage = "" }) => {
                 </label>
 
                 <input
-                  ref={emailRef}
                   type="email"
                   id="email"
+                  value={formData.email}
+                  onChange={handleChange}
                   placeholder="Nhập email..."
                   required
-                  className="w-full h-12 py-2 px-3 border-2 border-gray-200 rounded-lg text-sm focus:outline-none focus:border-palette-primary"
+                  disabled={isSubmitting}
+                  className="w-full h-12 py-2 px-3 border-2 border-gray-200 rounded-lg text-sm focus:outline-none focus:border-palette-primary disabled:bg-gray-100"
                 />
               </div>
 
@@ -120,12 +175,14 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage = "" }) => {
                 </label>
 
                 <input
-                  ref={phoneRef}
                   type="tel"
                   id="phone"
+                  value={formData.phone}
+                  onChange={handleChange}
                   placeholder="Nhập số điện thoại..."
                   required
-                  className="w-full h-12 py-2 px-3 border-2 border-gray-200 rounded-lg text-sm focus:outline-none focus:border-palette-primary"
+                  disabled={isSubmitting}
+                  className="w-full h-12 py-2 px-3 border-2 border-gray-200 rounded-lg text-sm focus:outline-none focus:border-palette-primary disabled:bg-gray-100"
                 />
               </div>
 
@@ -138,28 +195,63 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage = "" }) => {
                 </label>
 
                 <textarea
-                  ref={messageRef}
                   id="message"
                   rows={3}
+                  value={formData.message}
+                  onChange={handleChange}
                   placeholder="Nhập nội dung liên hệ..."
                   required
-                  className="w-full px-3 py-3 border-2 border-gray-200 rounded-lg text-sm resize-none focus:outline-none focus:border-palette-primary"
+                  disabled={isSubmitting}
+                  className="w-full px-3 py-3 border-2 border-gray-200 rounded-lg text-sm resize-none focus:outline-none focus:border-palette-primary disabled:bg-gray-100"
                 />
               </div>
             </div>
 
             {errorMessage && (
-              <span className="text-rose-600 block mt-3 text-sm">
+              <div className="mt-3 p-3 text-sm text-rose-600 bg-rose-50 border border-rose-200 rounded-lg">
                 {errorMessage}
-              </span>
+              </div>
+            )}
+
+            {successMessage && (
+              <div className="mt-3 p-3 text-sm text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg">
+                {successMessage}
+              </div>
             )}
 
             <div className="flex justify-end mt-6">
               <button
                 type="submit"
-                className="bg-[#1dbfaf] hover:bg-[#1dbfaf] text-white font-bold text-sm px-10 py-3 rounded-full shadow-lg transition duration-200"
+                disabled={isSubmitting}
+                className="bg-[#1dbfaf] hover:bg-[#17a597] text-white font-bold text-sm px-10 py-3 rounded-full shadow-lg transition duration-200 disabled:opacity-60 flex items-center gap-2"
               >
-                Gửi đi
+                {isSubmitting ? (
+                  <>
+                    <svg
+                      className="animate-spin h-4 w-4 text-white"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      />
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8v8H4z"
+                      />
+                    </svg>
+                    <span>Đang gửi...</span>
+                  </>
+                ) : (
+                  "Gửi đi"
+                )}
               </button>
             </div>
           </form>
