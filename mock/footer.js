@@ -24,7 +24,7 @@ export const footerContent = [
       },
       {
         text: "privacy",
-        href: "/blank",
+        href: "/privacy",
       },
     ],
   },
