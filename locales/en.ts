@@ -23,7 +23,6 @@ const en: { [key: string]: string } = {
   bestSells: "The Best-Sells",
   mainMenu: "Main Menu",
   language: "Language: ",
-  fa: "فارسی - Fa",
   en: "English - En",
   vi: "Tiếng Việt - Vi",
   theme: "Theme: ",

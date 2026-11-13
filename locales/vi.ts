@@ -24,7 +24,6 @@ const vi: { [key: string]: string } = {
   bestSells: "Sản phẩm bán chạy nhất",
   mainMenu: "Menu chính",
   language: "Ngôn ngữ: ",
-  fa: "Tiếng Ba Tư - Fa",
   en: "Tiếng Anh - En",
   vi: "Tiếng Việt - Vi",
   theme: "Giao diện: ",
