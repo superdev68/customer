@@ -23,7 +23,7 @@ const About: NextPage = () => {
               color: "#1dbfaf",
             }}
           />
-            <span className="leading-8 md:text-justify">{t.cafeDX}</span>
+          <span className="leading-8 md:text-justify">{t.cafeDX}</span>
           <StartQuot
             style={{
               display: "inline",
