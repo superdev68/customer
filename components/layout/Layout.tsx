@@ -15,7 +15,7 @@ const Layout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
     <Provider store={store}>
       <ThemeProvider enableSystem={true} attribute="class">
         <Head>
-          <title>ZiShop</title>
+          <title>ZShop</title>
         </Head>
         <div className="flex flex-col min-h-[100vh]">
           <NextNProgress height={7} />
@@ -26,8 +26,8 @@ const Layout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
         <ToastContainer
           autoClose={2000}
           hideProgressBar={true}
-          rtl={locale === "fa"}
-          position={locale === "fa" ? "top-left" : "top-right"}
+          rtl={false}
+          position={"top-right"}
         />
       </ThemeProvider>
     </Provider>

@@ -1,5 +1,5 @@
 const en: { [key: string]: string } = {
-  mainPage: "ZiShop Main Page",
+  mainPage: "ZShop Main Page",
   search: "Search",
   login: "Login",
   logout: "Logout",
@@ -23,7 +23,6 @@ const en: { [key: string]: string } = {
   bestSells: "The Best-Sells",
   mainMenu: "Main Menu",
   language: "Language: ",
-  fa: "فارسی - Fa",
   en: "English - En",
   vi: "Tiếng Việt - Vi",
   theme: "Theme: ",
@@ -143,14 +142,15 @@ const en: { [key: string]: string } = {
   romanoDescription:
     "Romano sofa has an impressive beauty and can multiply the charm of your home decoration.",
   popularBrands: "Popular Brands",
-  zishopMap: "Zishop Map",
+  zshopMap: "Zshop Map",
   aboutUs: "About Us",
   contactUs: "Contact Us",
-  saleInZishop: "Sale In Zishop",
-  careerOpportunities: "Career Opportunities",
   customerServices: "Customer Services",
+  products: "Products",
+  dinhthinhhr: "dinhthinhhr",
+  vieclamxanhgw: "vieclamxanhgw",
+  shipf: "Shipf",
   commonQuestions: "Common Questions",
-  returnProcedures: "Return Procedures",
   privacy: "Privacy",
   shoppingGuide: "Shopping Guide",
   howToPlaceAnOrder: "How To Place An Order?",
@@ -160,8 +160,7 @@ const en: { [key: string]: string } = {
   emailRegister: "Stay up to date with the latest discounts by emailing us",
   yourEmail: "Please Enter Your Email",
   register: "Register",
-  copyRight:
-    "All rights reserved - Designed and Developed with",
+  copyRight: "All rights reserved - Designed and Developed with HHD",
   sort: "Sort based on: ",
   all: "All",
   newestProducts: "Newest",
@@ -233,12 +232,150 @@ const en: { [key: string]: string } = {
   Invalid_email_or_password: "Invalid email or password",
   Email_already_exists: "Email already exists",
   aboutLongText:
-    "The ZShop store template was written to consolidate my front-end knowledge, using technologies such as Nextjs, Typescript, React, Tailwindcss, etc. as a portfolio. I would like to thank CafeDX and engineer Seyed Mehdi Hasanpour for his support.",
-  aboutEnjoy: "I hope you enjoy watching and working with this template.",
-  myName: "beautybliss-toml",
-  cafeDX: "Work is meant to improve life, not the opposite.",
+    "The electronics e-commerce website is designed to provide a convenient, modern, and user-friendly online shopping experience. It offers a wide range of technology products, including smartphones, laptops, tablets, headphones, smartwatches, and various electronic accessories.",
+  aboutLongTextSecond:
+    "Users can easily explore products, search by name, filter by category, view detailed product information, compare prices, and add items to their shopping cart.",
+  aboutEnjoy: "We hope you enjoy exploring and using this website!",
+  cafeDX:
+    "In addition to showcasing and selling products, the website focuses on optimizing the shopping experience across multiple devices, ensuring fast loading speeds, smooth interactions, and a user-friendly interface.",
   productAddedToCartMsg: "Product added to cart successfully",
   signUpSuccess: "Registration successful! Please log in.",
   loginSuccess: "Login successful!",
+  // FAQ
+  faqTitle: "Most Asked Questions",
+  faqDescription:
+    "We're here to help you and solve your doubts. Find answers to the most common questions below.",
+  faqQuestion1: "How do I place an order on the website?",
+  faqAnswer1:
+    "Simply choose your favorite products, add them to your shopping cart, click checkout, and fill in your shipping information to complete your order.",
+  faqQuestion2: "What payment methods does the website accept?",
+  faqAnswer2:
+    "We support various payment methods, including Cash on Delivery (COD), bank transfers, and e-wallets.",
+  faqQuestion3: "How can I check my order status?",
+  faqAnswer3:
+    "After successfully placing an order, log in to your account and select My Orders to track your order status and shipping progress.",
+  faqQuestion4: "How long does delivery take?",
+  faqAnswer4:
+    "Delivery usually takes 2–5 business days, depending on your delivery location and the shipping carrier.",
+  faqQuestion5: "Can I cancel or change my order?",
+  faqAnswer5:
+    "You can request to cancel or change your order before it is handed over to the shipping carrier. Please contact customer service for assistance.",
+  faqQuestion6: "What is your return and refund policy?",
+  faqAnswer6:
+    "We support product returns and exchanges according to our store policy. Products must meet the return conditions and include a receipt or order information.",
+  faqQuestion7: "What should I do if I receive a defective or damaged product?",
+  faqAnswer7:
+    "If your product is defective or damaged, please take photos and contact customer service. We will review your case and assist with a replacement or refund according to our policy.",
+  faqQuestion8: "Does the website offer free shipping?",
+  faqAnswer8:
+    "We regularly offer free shipping promotions for orders that meet the minimum purchase value or other promotional conditions.",
+  faqQuestion9: "How do I use a discount code?",
+  faqAnswer9:
+    "At checkout, enter your discount code in the Promotion Code field and click Apply. The system will automatically calculate and deduct the discount if the code is valid.",
+  faqQuestion10: "Is my personal and payment information secure?",
+  faqAnswer10:
+    "We prioritize protecting customer information through appropriate security measures. Personal information and payment data are processed according to the website's privacy policy.",
+
+  // Privacy
+  "privacyLabel": "PRIVACY POLICY",
+  "privacyTitle": "Privacy Policy",
+  "privacyDescription": "We respect your privacy and are committed to protecting your personal information.",
+  "privacyIntroduction": "This policy explains how we collect, use, store, and protect customer information when browsing our website, creating an account, and shopping at BanMacBook.",
+  "privacyContents": "Policy Contents",
+  "privacySection1Title": "Information We Collect",
+  "privacySection1Desc": "When you use our website or place an order, we may collect the following necessary information:",
+  "privacySection1Item1": "Personal information: Full name, phone number, email address, and shipping address.",
+  "privacySection1Item2": "Order information: Purchased products, quantities, order value, transaction history, and payment status.",
+  "privacySection1Item3": "Account information: Username, profile details, and data required to manage your customer account.",
+  "privacySection1Item4": "Access information: IP address, browser type, device information, and cookie data.",
+
+  "privacySection2Title": "How We Use Your Information",
+  "privacySection2Desc": "Customer information is used for the following purposes:",
+  "privacySection2Item1": "Order processing: Confirming orders, preparing products, delivering purchases, and providing shopping support.",
+  "privacySection2Item2": "Customer support: Answering questions, receiving feedback, and handling warranty and return requests.",
+  "privacySection2Item3": "Account management: Supporting login, updating information, and protecting customer accounts.",
+  "privacySection2Item4": "Service improvement: Analyzing shopping needs to optimize our website, features, and product quality.",
+  "privacySection2Item5": "Promotional notifications and compliance with applicable laws when legally required.",
+
+  "privacySection3Title": "Customer Information Protection",
+  "privacySection3Desc": "We apply appropriate technical and administrative measures to reduce the risk of unauthorized access, data loss, or misuse of personal information.",
+  "privacySection3Item1": "Account security: Passwords are not stored as directly readable plain text.",
+  "privacySection3Item2": "Secure connection: Our website uses HTTPS to encrypt data transmitted between your browser and our system.",
+  "privacySection3Item3": "Access control: Only authorized personnel can access customer information for work purposes.",
+  "privacySection3Item4": "Transaction protection: Payment information is processed according to the payment method selected by the customer.",
+  "privacySection3Item5": "Data backup: We apply appropriate data backup and recovery measures.",
+
+  "privacySection4Title": "Sharing Information with Third Parties",
+  "privacySection4Desc": "We do not sell or arbitrarily share customer personal information with third parties.",
+  "privacySection4Desc2": "In certain necessary circumstances, information may be shared with:",
+  "privacySection4Item1": "Shipping providers: Names, phone numbers, and delivery addresses to deliver MacBooks and accessories.",
+  "privacySection4Item2": "Payment providers: To process transactions using the payment method selected by the customer.",
+  "privacySection4Item3": "Technology service providers: To operate the website, store data, and maintain our systems.",
+  "privacySection4Item4": "Government authorities: When required by a lawful request under applicable laws.",
+
+  "privacySection5Title": "Cookies and Tracking Technologies",
+  "privacySection5Desc": "Our website may use cookies and similar technologies to:",
+  "privacySection5Item1": "Remember login information and session status.",
+  "privacySection5Item2": "Save products added to the shopping cart.",
+  "privacySection5Item3": "Remember display preferences and shopping settings.",
+  "privacySection5Item4": "Analyze website traffic to improve performance.",
+
+  "privacySection6Title": "Your Rights Regarding Personal Information",
+  "privacySection6Desc": "Customers have the right to control their personal information, including:",
+  "privacySection6Item1": "Request access to and review stored personal information.",
+  "privacySection6Item2": "Request corrections to inaccurate or incomplete information.",
+  "privacySection6Item3": "Request deletion of personal information where permitted by applicable law.",
+  "privacySection6Item4": "Withdraw consent to the use of information for marketing purposes.",
+  "privacySection6Item5": "Request restrictions on or object to certain data processing activities as permitted by law.",
+  "privacySection6Item6": "Submit complaints if personal information is used for unauthorized purposes.",
+
+  "privacySection7Title": "Data Retention",
+  "privacySection7Desc": "Customer personal information is stored for as long as necessary to fulfill the purposes described in this policy.",
+  "privacySection7Desc2": "Order, payment, warranty, and accounting information may be retained for periods required by law or as necessary to resolve related obligations.",
+  "privacySection7Desc3": "When information is no longer needed, it will be deleted, anonymized, or otherwise processed in accordance with applicable laws.",
+
+  "privacySection8Title": "Information Security Incident Response",
+  "privacySection8Desc": "If an incident involving personal data occurs, such as unauthorized access, data leakage, or data loss, we will:",
+  "privacySection8Item1": "Promptly investigate the cause and assess the scope of the incident.",
+  "privacySection8Item2": "Take measures to prevent, resolve, and minimize potential damage.",
+  "privacySection8Item3": "Notify competent authorities and affected customers in accordance with applicable legal requirements.",
+  "privacySection8Item4": "Document the incident and implement measures to reduce the risk of recurrence.",
+
+  "privacySection9Title": "Customer Security Responsibilities",
+  "privacySection9Desc": "To protect their accounts and personal information, we recommend that customers:",
+  "privacySection9Item1": "Use strong passwords and avoid reusing passwords across different websites.",
+  "privacySection9Item2": "Never share login credentials or verification codes with anyone.",
+  "privacySection9Item3": "Only log in and make transactions through our official website.",
+  "privacySection9Item4": "Carefully review order details, delivery addresses, and payment information before confirmation.",
+  "privacySection9Item5": "Log out after using public or shared devices.",
+  "privacySection9Item6": "Notify us immediately if suspicious activity involving an account or order is detected.",
+
+  "privacySection10Title": "Changes to This Privacy Policy",
+  "privacySection10Desc": "We reserve the right to update and revise this privacy policy to reflect changes in our business operations, systems, and applicable laws.",
+  "privacySection10Desc2": "All changes will be published on our website. Customers are encouraged to review this page regularly for the latest updates.",
+
+
+  // Contact page
+  contactTitle: "Contact Us",
+  contactDescription:
+    "Banmackbook always listens and welcomes all your feedback. Please reach out to us by filling in the form below. We will get back to you as soon as possible.",
+  contactAddress: "No. 8, Alley 355/82 Xuan Dinh, Bac Tu Liem, Hanoi",
+  contactFullName: "Full Name",
+  contactEmail: "Email",
+  contactPhone: "Phone",
+  contactMessage: "Message",
+  contactNamePlaceholder: "Enter your full name...",
+  contactEmailPlaceholder: "Enter your email...",
+  contactPhonePlaceholder: "Enter your phone number...",
+  contactMessagePlaceholder: "Enter your contact message...",
+  contactSend: "Send",
+  contactSending: "Sending...",
+  contactFillAllFields: "Please fill in all fields.",
+  contactInvalidEmail: "Invalid email address. Please check again.",
+  contactInvalidPhone: "Invalid phone number (must be 9 to 12 digits).",
+  contactSuccessToast: "Contact information sent successfully! We will get back to you soon.",
+  contactErrorToast: "An error occurred while sending your contact. Please try again later.",
+  contactMapTitle: "Map of 355/82 Xuan Dinh, Hanoi",
+
 };
 export default en;

@@ -1,6 +1,6 @@
 
 const vi: { [key: string]: string } = {
-  mainPage: "Trang chủ ZiShop",
+  mainPage: "Trang chủ ZShop",
   search: "Tìm kiếm",
   login: "Đăng nhập",
   logout: "Đăng xuất",
@@ -24,7 +24,6 @@ const vi: { [key: string]: string } = {
   bestSells: "Sản phẩm bán chạy nhất",
   mainMenu: "Menu chính",
   language: "Ngôn ngữ: ",
-  fa: "Tiếng Ba Tư - Fa",
   en: "Tiếng Anh - En",
   vi: "Tiếng Việt - Vi",
   theme: "Giao diện: ",
@@ -144,14 +143,15 @@ const vi: { [key: string]: string } = {
   romanoDescription:
     "Bộ sofa Romano sở hữu vẻ đẹp ấn tượng, góp phần làm tăng thêm sự sang trọng cho không gian sống của bạn.",
   popularBrands: "Thương hiệu nổi bật",
-  zishopMap: "Bản đồ ZiShop",
+  zshopMap: "Bản đồ ZShop",
   aboutUs: "Về chúng tôi",
   contactUs: "Liên hệ",
-  saleInZishop: "Bán hàng trên ZiShop",
-  careerOpportunities: "Cơ hội nghề nghiệp",
   customerServices: "Dịch vụ khách hàng",
+  products: "Sản phẩm",
+  dinhthinhhr: "Đỉnh Thịnh HR",
+  vieclamxanhgw: "Việc làm xanh",
+  shipf: "Shipf",
   commonQuestions: "Câu hỏi thường gặp",
-  returnProcedures: "Chính sách đổi trả",
   privacy: "Chính sách bảo mật",
   shoppingGuide: "Hướng dẫn mua hàng",
   howToPlaceAnOrder: "Làm thế nào để đặt hàng?",
@@ -162,7 +162,7 @@ const vi: { [key: string]: string } = {
   yourEmail: "Vui lòng nhập email của bạn",
   register: "Đăng ký",
   copyRight:
-    "Bảo lưu mọi quyền - Được thiết kế và phát triển với",
+    "Bảo lưu mọi quyền - Được thiết kế và phát triển với HHD",
   sort: "Sắp xếp theo: ",
   all: "Tất cả",
   newestProducts: "Mới nhất",
@@ -234,13 +234,160 @@ const vi: { [key: string]: string } = {
   Invalid_email_or_password: "Email hoặc mật khẩu không chính xác",
   Email_already_exists: "Email đã tồn tại",
   aboutLongText:
-    "Giao diện cửa hàng ZShop được xây dựng nhằm tổng hợp và củng cố kiến thức Front-end của tôi, sử dụng các công nghệ như Next.js, TypeScript, React, Tailwind CSS,... như một dự án portfolio. Tôi xin gửi lời cảm ơn đến CafeDX và kỹ sư Seyed Mehdi Hasanpour vì sự hỗ trợ của họ.",
-  aboutEnjoy: "Hy vọng bạn sẽ thích thú khi khám phá và sử dụng giao diện này.",
-  myName: "beautybliss-toml",
-  cafeDX: "Công việc là để cải thiện cuộc sống, không phải điều ngược lại.",
+    "Website bán hàng điện tử được xây dựng nhằm mang đến nền tảng mua sắm trực tuyến tiện lợi, hiện đại và dễ sử dụng. Website tập trung cung cấp đa dạng các sản phẩm công nghệ như điện thoại, laptop, máy tính bảng, tai nghe, đồng hồ thông minh và các phụ kiện điện tử.",
+  aboutLongTextSecond: "Người dùng có thể dễ dàng khám phá sản phẩm, tìm kiếm theo tên, lọc theo danh mục, tham khảo thông tin chi tiết, so sánh giá và thêm sản phẩm vào giỏ hàng.",
+  aboutEnjoy: "Hy vọng bạn sẽ có những trải nghiệm thú vị khi khám phá và sử dụng website!",
+  cafeDX: "Bên cạnh việc giới thiệu và kinh doanh sản phẩm, website còn hướng đến việc tối ưu trải nghiệm mua sắm trên nhiều thiết bị, đảm bảo tốc độ tải trang, khả năng tương tác và tính thân thiện với người dùng.",
   productAddedToCartMsg: "Sản phẩm đã được thêm vào giỏ hàng thành công",
   signUpSuccess: "Đăng ký thành công! Vui lòng đăng nhập.",
   loginSuccess: "Đăng nhập thành công!",
+
+  // FAQ
+  faqTitle: "Câu hỏi thường gặp",
+  faqDescription:
+    "Chúng tôi luôn sẵn sàng hỗ trợ và giải đáp mọi thắc mắc của bạn. Hãy tìm câu trả lời cho những câu hỏi thường gặp dưới đây.",
+
+  faqQuestion1: "Làm thế nào để đặt hàng trên website?",
+  faqAnswer1:
+    "Bạn chỉ cần lựa chọn sản phẩm yêu thích, thêm vào giỏ hàng, nhấn thanh toán và điền đầy đủ thông tin nhận hàng để hoàn tất đơn đặt hàng.",
+
+  faqQuestion2: "Website chấp nhận những phương thức thanh toán nào?",
+  faqAnswer2:
+    "Chúng tôi hỗ trợ nhiều phương thức thanh toán như tiền mặt khi nhận hàng (COD), chuyển khoản ngân hàng và ví điện tử.",
+
+  faqQuestion3: "Làm thế nào để kiểm tra tình trạng đơn hàng?",
+  faqAnswer3:
+    "Sau khi đặt hàng thành công, bạn có thể đăng nhập vào tài khoản, chọn mục Đơn hàng của tôi để theo dõi trạng thái và quá trình vận chuyển.",
+
+  faqQuestion4: "Thời gian giao hàng mất bao lâu?",
+  faqAnswer4:
+    "Thời gian giao hàng thông thường từ 2–5 ngày làm việc, tùy thuộc vào khu vực nhận hàng và đơn vị vận chuyển.",
+
+  faqQuestion5: "Tôi có thể hủy hoặc thay đổi đơn hàng không?",
+  faqAnswer5:
+    "Bạn có thể yêu cầu hủy hoặc thay đổi đơn hàng khi đơn hàng chưa được bàn giao cho đơn vị vận chuyển. Vui lòng liên hệ bộ phận chăm sóc khách hàng để được hỗ trợ.",
+
+  faqQuestion6: "Chính sách đổi trả và hoàn tiền như thế nào?",
+  faqAnswer6:
+    "Chúng tôi hỗ trợ đổi trả sản phẩm theo chính sách của cửa hàng. Sản phẩm cần đáp ứng đầy đủ điều kiện đổi trả và có hóa đơn hoặc thông tin đơn hàng.",
+
+  faqQuestion7: "Tôi phải làm gì khi nhận được sản phẩm bị lỗi hoặc hư hỏng?",
+  faqAnswer7:
+    "Nếu sản phẩm bị lỗi hoặc hư hỏng, bạn hãy chụp ảnh sản phẩm và liên hệ với bộ phận chăm sóc khách hàng. Chúng tôi sẽ kiểm tra và hỗ trợ đổi sản phẩm hoặc hoàn tiền theo chính sách.",
+
+  faqQuestion8: "Website có hỗ trợ miễn phí vận chuyển không?",
+  faqAnswer8:
+    "Chúng tôi thường xuyên triển khai các chương trình miễn phí vận chuyển cho đơn hàng đạt giá trị tối thiểu hoặc đáp ứng các điều kiện của chương trình khuyến mãi.",
+
+  faqQuestion9: "Làm thế nào để sử dụng mã giảm giá?",
+  faqAnswer9:
+    "Tại bước thanh toán, bạn nhập mã giảm giá vào ô Mã khuyến mãi và nhấn Áp dụng. Hệ thống sẽ tự động tính toán và trừ số tiền được giảm nếu mã hợp lệ.",
+
+  faqQuestion10: "Thông tin cá nhân và thanh toán của tôi có được bảo mật không?",
+  faqAnswer10:
+    "Chúng tôi luôn ưu tiên bảo vệ thông tin khách hàng bằng các biện pháp bảo mật phù hợp. Thông tin cá nhân và dữ liệu thanh toán được xử lý theo chính sách bảo mật của website.",
+
+  // Privacy
+  "privacyLabel": "CHÍNH SÁCH",
+  "privacyTitle": "Chính sách bảo mật",
+  "privacyDescription": "Chúng tôi luôn tôn trọng quyền riêng tư và cam kết bảo vệ thông tin cá nhân của khách hàng.",
+  "privacyIntroduction": "Chính sách này giải thích cách chúng tôi thu thập, sử dụng, lưu trữ và bảo vệ thông tin của khách hàng trong quá trình truy cập website, đăng ký tài khoản và mua sắm tại BanMacBook.",
+  "privacyContents": "Nội dung chính sách",
+  "privacySection1Title": "Thông tin chúng tôi thu thập",
+  "privacySection1Desc": "Khi khách hàng sử dụng website hoặc đặt mua sản phẩm, chúng tôi có thể thu thập các thông tin cần thiết bao gồm:",
+  "privacySection1Item1": "Thông tin cá nhân: Họ tên, số điện thoại, địa chỉ email và địa chỉ nhận hàng.",
+  "privacySection1Item2": "Thông tin đơn hàng: Sản phẩm đã mua, số lượng, giá trị đơn hàng, lịch sử giao dịch và trạng thái thanh toán.",
+  "privacySection1Item3": "Thông tin tài khoản: Tên đăng nhập, thông tin hồ sơ và dữ liệu cần thiết để quản lý tài khoản khách hàng.",
+  "privacySection1Item4": "Thông tin truy cập: Địa chỉ IP, loại trình duyệt, thiết bị truy cập và dữ liệu cookie.",
+
+  "privacySection2Title": "Mục đích sử dụng thông tin",
+  "privacySection2Desc": "Thông tin khách hàng được sử dụng cho các mục đích sau:",
+  "privacySection2Item1": "Xử lý đơn hàng: Xác nhận đơn hàng, chuẩn bị sản phẩm, giao hàng và hỗ trợ khách hàng.",
+  "privacySection2Item2": "Chăm sóc khách hàng: Giải đáp thắc mắc, tiếp nhận phản hồi và xử lý yêu cầu bảo hành, đổi trả.",
+  "privacySection2Item3": "Quản lý tài khoản: Hỗ trợ đăng nhập, cập nhật thông tin và bảo vệ tài khoản.",
+  "privacySection2Item4": "Cải thiện dịch vụ: Phân tích nhu cầu mua sắm để tối ưu giao diện, tính năng và chất lượng sản phẩm.",
+  "privacySection2Item5": "Thông báo khuyến mãi và tuân thủ pháp luật khi có yêu cầu hợp pháp.",
+
+  "privacySection3Title": "Biện pháp bảo vệ thông tin khách hàng",
+  "privacySection3Desc": "Chúng tôi áp dụng các biện pháp kỹ thuật và quản lý phù hợp nhằm hạn chế nguy cơ truy cập trái phép, thất thoát hoặc sử dụng sai mục đích thông tin cá nhân.",
+  "privacySection3Item1": "Bảo mật tài khoản: Mật khẩu không được lưu trữ dưới dạng văn bản thuần có thể đọc trực tiếp.",
+  "privacySection3Item2": "Kết nối an toàn: Website sử dụng giao thức HTTPS để mã hóa dữ liệu truyền tải.",
+  "privacySection3Item3": "Kiểm soát truy cập: Chỉ nhân sự được phân quyền mới có thể tiếp cận thông tin khách hàng.",
+  "privacySection3Item4": "Bảo vệ giao dịch: Thông tin thanh toán được xử lý theo phương thức khách hàng lựa chọn.",
+  "privacySection3Item5": "Sao lưu dữ liệu: Áp dụng biện pháp sao lưu và phục hồi dữ liệu phù hợp.",
+
+  "privacySection4Title": "Chia sẻ thông tin với bên thứ ba",
+  "privacySection4Desc": "Chúng tôi không mua bán hoặc tùy tiện chia sẻ thông tin cá nhân của khách hàng cho bên thứ ba.",
+  "privacySection4Desc2": "Trong một số trường hợp cần thiết, thông tin có thể được cung cấp cho:",
+  "privacySection4Item1": "Đơn vị vận chuyển: Họ tên, số điện thoại và địa chỉ nhận hàng để giao sản phẩm MacBook và phụ kiện.",
+  "privacySection4Item2": "Đơn vị thanh toán: Hỗ trợ xử lý giao dịch theo phương thức thanh toán khách hàng lựa chọn.",
+  "privacySection4Item3": "Đơn vị cung cấp dịch vụ công nghệ: Hỗ trợ vận hành website, lưu trữ dữ liệu và duy trì hệ thống.",
+  "privacySection4Item4": "Cơ quan nhà nước: Khi có yêu cầu hợp pháp theo quy định pháp luật.",
+
+  "privacySection5Title": "Cookie và công nghệ theo dõi",
+  "privacySection5Desc": "Website có thể sử dụng cookie và các công nghệ tương tự để:",
+  "privacySection5Item1": "Ghi nhớ thông tin đăng nhập và trạng thái phiên làm việc.",
+  "privacySection5Item2": "Lưu giữ sản phẩm khách hàng đã thêm vào giỏ hàng.",
+  "privacySection5Item3": "Ghi nhớ tùy chọn hiển thị và trải nghiệm mua sắm.",
+  "privacySection5Item4": "Phân tích lưu lượng truy cập để cải thiện hiệu suất website.",
+
+  "privacySection6Title": "Quyền của khách hàng đối với thông tin cá nhân",
+  "privacySection6Desc": "Khách hàng có quyền kiểm soát thông tin cá nhân của mình, bao gồm:",
+  "privacySection6Item1": "Yêu cầu xem và kiểm tra thông tin cá nhân đang được lưu trữ.",
+  "privacySection6Item2": "Yêu cầu chỉnh sửa thông tin không chính xác hoặc chưa đầy đủ.",
+  "privacySection6Item3": "Yêu cầu xóa thông tin cá nhân khi đáp ứng điều kiện pháp luật.",
+  "privacySection6Item4": "Rút lại sự đồng ý đối với việc sử dụng thông tin cho mục đích tiếp thị.",
+  "privacySection6Item5": "Yêu cầu hạn chế hoặc phản đối một số hoạt động xử lý dữ liệu theo quy định pháp luật.",
+  "privacySection6Item6": "Gửi phản ánh nếu phát hiện thông tin cá nhân bị sử dụng không đúng mục đích.",
+
+  "privacySection7Title": "Thời gian lưu trữ thông tin",
+  "privacySection7Desc": "Thông tin cá nhân của khách hàng được lưu trữ trong khoảng thời gian cần thiết để thực hiện các mục đích đã nêu trong chính sách này.",
+  "privacySection7Desc2": "Thông tin liên quan đến đơn hàng, thanh toán, bảo hành và kế toán có thể được lưu giữ theo thời hạn pháp luật quy định hoặc trong thời gian cần thiết để giải quyết các nghĩa vụ phát sinh.",
+  "privacySection7Desc3": "Khi không còn cần thiết, thông tin sẽ được xóa, ẩn danh hoặc xử lý theo quy định pháp luật hiện hành.",
+
+  "privacySection8Title": "Xử lý sự cố an toàn thông tin",
+  "privacySection8Desc": "Trong trường hợp xảy ra sự cố liên quan đến dữ liệu cá nhân như truy cập trái phép, rò rỉ hoặc mất dữ liệu, chúng tôi sẽ:",
+  "privacySection8Item1": "Nhanh chóng kiểm tra, xác định nguyên nhân và phạm vi ảnh hưởng của sự cố.",
+  "privacySection8Item2": "Thực hiện các biện pháp ngăn chặn, khắc phục và hạn chế thiệt hại.",
+  "privacySection8Item3": "Thông báo cho cơ quan có thẩm quyền và khách hàng bị ảnh hưởng theo quy định pháp luật.",
+  "privacySection8Item4": "Lưu trữ hồ sơ sự cố và triển khai biện pháp hạn chế nguy cơ tái diễn.",
+
+  "privacySection9Title": "Trách nhiệm của khách hàng trong việc bảo mật",
+  "privacySection9Desc": "Để bảo vệ tài khoản và thông tin cá nhân, chúng tôi khuyến nghị khách hàng:",
+  "privacySection9Item1": "Sử dụng mật khẩu có độ bảo mật cao và không dùng chung mật khẩu với website khác.",
+  "privacySection9Item2": "Không chia sẻ thông tin đăng nhập hoặc mã xác thực cho bất kỳ ai.",
+  "privacySection9Item3": "Chỉ đăng nhập và thực hiện giao dịch tại website chính thức của cửa hàng.",
+  "privacySection9Item4": "Kiểm tra kỹ thông tin đơn hàng, địa chỉ nhận hàng và thanh toán trước khi xác nhận.",
+  "privacySection9Item5": "Đăng xuất tài khoản sau khi sử dụng thiết bị công cộng.",
+  "privacySection9Item6": "Thông báo ngay cho chúng tôi nếu phát hiện dấu hiệu bất thường liên quan đến tài khoản hoặc đơn hàng.",
+
+  "privacySection10Title": "Thay đổi chính sách bảo mật",
+  "privacySection10Desc": "Chúng tôi có quyền cập nhật và điều chỉnh nội dung chính sách bảo mật nhằm phù hợp với hoạt động kinh doanh, sự thay đổi của hệ thống và các quy định pháp luật hiện hành.",
+  "privacySection10Desc2": "Mọi thay đổi sẽ được công bố trên website. Khách hàng nên thường xuyên theo dõi trang này để cập nhật những nội dung mới nhất.",
+
+
+  // Contact page
+  contactTitle: "Liên hệ",
+  contactDescription:
+    "Banmackbook luôn lắng nghe và tiếp nhận mọi ý kiến đóng góp của bạn. Hãy liên hệ với chúng mình bằng cách điền thông tin vào form dưới đây. Chúng mình sẽ phản hồi bạn trong thời gian sớm nhất.",
+  contactAddress: "Số 8, ngõ 355/82 Xuân Đỉnh, Bắc Từ Liêm, Hà Nội",
+  contactFullName: "Họ và tên",
+  contactEmail: "Email",
+  contactPhone: "Điện thoại",
+  contactMessage: "Nội dung",
+  contactNamePlaceholder: "Nhập tên đầy đủ...",
+  contactEmailPlaceholder: "Nhập email...",
+  contactPhonePlaceholder: "Nhập số điện thoại...",
+  contactMessagePlaceholder: "Nhập nội dung liên hệ...",
+  contactSend: "Gửi đi",
+  contactSending: "Đang gửi...",
+  contactFillAllFields: "Vui lòng điền đầy đủ tất cả các trường.",
+  contactInvalidEmail: "Email không hợp lệ. Vui lòng kiểm tra lại.",
+  contactInvalidPhone: "Số điện thoại không hợp lệ (cần từ 9 đến 12 chữ số).",
+  contactSuccessToast: "Gửi thông tin liên hệ thành công! Chúng mình sẽ phản hồi bạn sớm nhất.",
+  contactErrorToast: "Có lỗi xảy ra khi gửi liên hệ. Vui lòng thử lại sau.",
+  contactMapTitle: "Bản đồ 355/82 Xuân Đỉnh, Hà Nội",
+
 };
 
 export default vi;

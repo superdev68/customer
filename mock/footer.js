@@ -3,7 +3,7 @@ import { AiFillInstagram } from "react-icons/ai";
 
 export const footerContent = [
   {
-    title: "zishopMap",
+    title: "zshopMap",
     subtitles: [
       {
         text: "aboutUs",
@@ -11,16 +11,8 @@ export const footerContent = [
       },
       {
         text: "contactUs",
-        href: "/blank",
+        href: "/contact",
       },
-      // {
-      //   text: "saleInZishop",
-      //   href: "/blank",
-      // },
-      // {
-      //   text: "careerOpportunities",
-      //   href: "/blank",
-      // },
     ],
   },
   {
@@ -28,35 +20,48 @@ export const footerContent = [
     subtitles: [
       {
         text: "commonQuestions",
-        href: "/blank",
-      },
-      {
-        text: "returnProcedures",
-        href: "/blank",
+        href: "/faq",
       },
       {
         text: "privacy",
-        href: "/blank",
+        href: "/privacy",
       },
     ],
   },
   {
-    title: "shoppingGuide",
+    title: "products",
     subtitles: [
       {
-        text: "howToPlaceAnOrder",
-        href: "/blank",
+        text: "dinhthinhhr",
+        href: "https://dinhthinhhr.com",
       },
       {
-        text: "orderSubmissionProcedure",
-        href: "/blank",
+        text: "vieclamxanhgw",
+        href: "https://vieclamxanhgw.com.vn/",
       },
       {
-        text: "paymentMethods",
-        href: "/blank",
+        text: "shipf",
+        href: "https://play.google.com/store/apps/details?id=com.n.shipf&hl=en-US",
       },
     ],
   },
+  // {
+  //   title: "shoppingGuide",
+  //   subtitles: [
+  //     {
+  //       text: "howToPlaceAnOrder",
+  //       href: "/blank",
+  //     },
+  //     {
+  //       text: "orderSubmissionProcedure",
+  //       href: "/blank",
+  //     },
+  //     {
+  //       text: "paymentMethods",
+  //       href: "/blank",
+  //     },
+  //   ],
+  // },
 ];
 
 export const socialMedia = [
