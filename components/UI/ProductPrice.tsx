@@ -17,11 +17,9 @@ const ProductPrice: React.FC<Props> = ({
   isInSlider,
 }) => {
   const { t, locale } = useLanguage();
-  const irPrice = 10000;
   const discountPrice = discount
     ? calculateDiscountPercentage(price, discount)
     : 0;
-  const irDiscountPrice = 10;
 
   //style base on component position
   const textMainPriceSize = isLargeSize
@@ -30,31 +28,34 @@ const ProductPrice: React.FC<Props> = ({
   const textDiscountPriceSize = isLargeSize
     ? "text-md md:text-xl"
     : "text-[12px] md:text-md";
-  const justifyContent = isInSlider && locale === "vi" ? "flex-start" : "";
-  const flexDirection = isInSlider || locale === "en" ? "row" : "row-reverse";
+  const flexDirection = isInSlider || locale === "en" ? "row" : "row";
 
   return (
     <div>
       <div
-        className={`flex rtl:justify-end rtl:self-end ltr:self-start text-left`}
-        style={{ justifyContent }}
+        className={`flex rtl:justify-end rtl:self-end ltr:self-start text-left mt-2`}
+        // style={{ justifyContent }}
       >
         {discount ? (
           <div className="flex items-end flex-wrap" style={{ flexDirection }}>
             <span className="flex flex-col">
+              <del
+                className={`text-[#1dbfaf] dark:text-rose-200 md:text-sm ${textDiscountPriceSize}`}
+              >
+                {vndCurrencyFormat(price)}
+              </del>
               <ins
                 className={`font-bold self-end no-underline mt-1 ${textMainPriceSize}`}
               >
-                {locale === "vi"
-                  ? vndCurrencyFormat(discountPrice)
-                  : irDiscountPrice}
+                {vndCurrencyFormat(discountPrice)}
               </ins>
             </span>
             <span
               className="text-green-800 dark:text-green-200 ml-1 text-[12px] inline-block"
               style={{ direction: "ltr" }}
-            >{`(-%${locale === "en" ? discount : changeNumbersFormatEnToVi(discount!)
-              })`}</span>
+            >{`(-%${
+              locale === "en" ? discount : changeNumbersFormatEnToVi(discount!)
+            })`}</span>
           </div>
         ) : (
           <div>
@@ -64,9 +65,7 @@ const ProductPrice: React.FC<Props> = ({
               className={`flex items-center ${textMainPriceSize} font-bold no-underline`}
               style={{ flexDirection }}
             >
-              <span>
-                {locale === "vi" ? vndCurrencyFormat(price) : irPrice}
-              </span>
+              <span>{vndCurrencyFormat(price)}</span>
             </div>
           </div>
         )}

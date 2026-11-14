@@ -28,6 +28,28 @@ export const footerContent = [
       },
     ],
   },
+  // check
+  {
+    title: "domain",
+    subtitles: [
+      {
+        text: "matbao",
+        href: "https://www.matbao.net/",
+      },
+      {
+        text: "tenten",
+        href: "https://tenten.vn",
+      },
+      {
+        text: "nhanhoa",
+        href: "https://nhanhoa.com/",
+      },
+      {
+        text: "pavietnam",
+        href: "https://www.pavietnam.vn/",
+      },
+    ],
+  },
   {
     title: "products",
     subtitles: [
