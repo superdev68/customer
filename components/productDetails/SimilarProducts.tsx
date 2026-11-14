@@ -8,7 +8,7 @@ interface Props {
 }
 const SimilarProducts: React.FC<Props> = ({ products }) => {
   return (
-    <div>
+    <div className="w-full overflow-x-hidden">
       <CarouselBox title="similarProducts" full={true}>
         {products.map((product) => (
           <CarouselBoxCard key={product.slug.current} product={product} />

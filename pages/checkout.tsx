@@ -211,6 +211,11 @@ const Checkout: NextPage = () => {
           )}
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center mt-6">
+            <Link href="/orders">
+              <a className="border border-palette-primary text-palette-primary px-6 py-3 rounded-lg font-medium hover:bg-palette-primary/10 transition-colors">
+                {t.orders || "Xem đơn hàng của tôi"}
+              </a>  
+            </Link>
             <Link href="/">
               <a className="bg-palette-primary text-palette-side px-6 py-3 rounded-lg font-medium hover:bg-opacity-90 transition-colors">
                 {t.continueShopping || "Tiếp tục mua sắm"}

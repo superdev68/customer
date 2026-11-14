@@ -1,6 +1,7 @@
 import axios from "axios";
 import { IUser } from "../lib/types/user";
 import { IContact, IContactPayload } from "../lib/types/contact";
+import { IOrderFilterParams, IOrdersPaginatedResponse } from "../lib/types/order";
 
 const rawBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8181/api";
 
@@ -65,6 +66,85 @@ export interface CreateOrderPayload {
 export const createOrder = async (orderData: CreateOrderPayload): Promise<any> => {
   const response = await api.post("/orders", orderData);
   return response.data;
+};
+
+export const getOrdersV2 = async (
+  params: IOrderFilterParams
+): Promise<IOrdersPaginatedResponse> => {
+  const size = params.size ?? 10;
+  const page = typeof params.page === "number" && params.page >= 0 ? params.page : 0;
+
+  const queryParams: Record<string, string | number> = {
+    size,
+    page,
+  };
+
+  if (params.emails && params.emails.trim()) {
+    queryParams.emails = params.emails.trim();
+  }
+  if (params.search && params.search.trim()) {
+    queryParams.search = params.search.trim();
+  }
+  const statusFilter =
+    params.statuses && params.statuses.trim() && params.statuses !== "ALL"
+      ? params.statuses.trim().toUpperCase()
+      : "";
+
+  if (statusFilter) {
+    queryParams.statuses = statusFilter;
+  }
+
+  try {
+    const response = await api.get<IOrdersPaginatedResponse>("/orders/v2", {
+      params: queryParams,
+    });
+    return response.data;
+  } catch (err: any) {
+    // Nếu backend báo lỗi convert enum OrderStatus (400 Bad Request),
+    // tự động gọi lại không kèm statuses và lọc phía client để không bị văng lỗi
+    const errMsg = String(
+      err?.response?.data?.message || err?.response?.data?.error || err?.message || ""
+    );
+    if (
+      statusFilter &&
+      (err?.response?.status === 400 ||
+        errMsg.includes("OrderStatus") ||
+        errMsg.includes("statuses"))
+    ) {
+      const fallbackParams: Record<string, string | number> = {
+        size: 100,
+        page: 0,
+      };
+      if (queryParams.emails) fallbackParams.emails = queryParams.emails;
+      if (queryParams.search) fallbackParams.search = queryParams.search;
+
+      const fallbackRes = await api.get<IOrdersPaginatedResponse>("/orders/v2", {
+        params: fallbackParams,
+      });
+      const allContent = fallbackRes.data?.content || [];
+      const filteredContent = allContent.filter(
+        (order) => String(order.status || "").toUpperCase() === statusFilter
+      );
+      const start = page * size;
+      const pagedContent = filteredContent.slice(start, start + size);
+      const totalElements = filteredContent.length;
+      const totalPages = Math.ceil(totalElements / size);
+
+      return {
+        ...fallbackRes.data,
+        content: pagedContent,
+        totalElements,
+        totalPages,
+        number: page,
+        size,
+        numberOfElements: pagedContent.length,
+        first: page === 0,
+        last: page >= Math.max(0, totalPages - 1),
+        empty: pagedContent.length === 0,
+      };
+    }
+    throw err;
+  }
 };
 
 export default api;
