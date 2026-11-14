@@ -388,6 +388,33 @@ const vi: { [key: string]: string } = {
   contactErrorToast: "Có lỗi xảy ra khi gửi liên hệ. Vui lòng thử lại sau.",
   contactMapTitle: "Bản đồ 355/82 Xuân Đỉnh, Hà Nội",
 
+  // Checkout page
+  checkout: "Thanh toán",
+  checkoutSubtitle: "Nhập thông tin giao hàng để hoàn tất đặt hàng.",
+  customerName: "Họ và tên khách hàng",
+  customerNamePlaceholder: "Nhập họ và tên...",
+  checkoutEmail: "Email",
+  checkoutEmailPlaceholder: "Nhập địa chỉ email...",
+  checkoutPhone: "Số điện thoại",
+  checkoutPhonePlaceholder: "Nhập số điện thoại (10 chữ số)...",
+  checkoutAddress: "Địa chỉ nhận hàng",
+  checkoutAddressPlaceholder: "Nhập địa chỉ nhận hàng chi tiết...",
+  paymentNoteTitle: "Thanh toán:",
+  paymentNoteDesc: "Sau khi nhấn Đặt hàng, đơn hàng sẽ được lưu và bạn sẽ được chuyển ngay đến liên kết thanh toán.",
+  placeOrder: "Đặt hàng & Thanh toán",
+  placingOrder: "Đang chuyển đến thanh toán...",
+  yourOrder: "Đơn hàng của bạn",
+  checkoutTotal: "Tổng cộng",
+  pleaseLoginBeforeCheckout: "Vui lòng đăng nhập trước khi thanh toán.",
+  cartIsEmptyNotice: "Giỏ hàng của bạn đang trống.",
+  orderSuccessTitle: "Đặt hàng thành công!",
+  orderSuccessDesc: "Cảm ơn bạn đã mua sắm tại ZShop. Đơn hàng của bạn đã được ghi nhận trên hệ thống.",
+  continueShopping: "Tiếp tục mua sắm",
+  viewCart: "Xem giỏ hàng",
+  backToCart: "Quay lại giỏ hàng",
+  enterValidPhone: "Vui lòng nhập số điện thoại hợp lệ (10 chữ số)",
+  enterValidEmail: "Vui lòng nhập địa chỉ email hợp lệ",
+  fillAllRequiredFields: "Vui lòng điền đầy đủ các thông tin bắt buộc",
 };
 
 export default vi;

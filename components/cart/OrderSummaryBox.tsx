@@ -38,8 +38,8 @@ const OrderSummaryBox = () => {
               {/* <ProductPrice price={totalAmount} /> */}
             </div>
           </div>
-          <Link href="/">
-            <a className="block bg-palette-primary md:mt-8 py-3 rounded-lg text-palette-side text-center shadow-lg">
+          <Link href="/checkout">
+            <a className="block bg-palette-primary md:mt-8 py-3 rounded-lg text-palette-side text-center shadow-lg hover:bg-opacity-90 transition-colors">
               {t.order}
             </a>
           </Link>

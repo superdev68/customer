@@ -43,4 +43,28 @@ export const submitContact = async (data: IContactPayload): Promise<IContact> =>
   return response.data;
 };
 
+export interface OrderItemPayload {
+  productId?: number | string;
+  name?: string;
+  price?: number;
+  quantity: number;
+}
+
+export interface CreateOrderPayload {
+  userId?: number | string;
+  customerName: string;
+  email: string;
+  phone: string;
+  address: string;
+  city?: string;
+  state?: string;
+  pincode?: string;
+  items: OrderItemPayload[];
+}
+
+export const createOrder = async (orderData: CreateOrderPayload): Promise<any> => {
+  const response = await api.post("/orders", orderData);
+  return response.data;
+};
+
 export default api;
