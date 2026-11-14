@@ -35,7 +35,7 @@ const OrderSummaryBox = () => {
               <p className="text-sm sm:text-base text-palette-mute md:text-palette-base">
                 {t.totalAmount}
               </p>
-              {/* <ProductPrice price={totalAmount} /> */}
+              <ProductPrice price={totalAmount} />
             </div>
           </div>
           <Link href="/checkout">

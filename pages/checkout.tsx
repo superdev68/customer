@@ -114,9 +114,8 @@ const Checkout: NextPage = () => {
 
       // Chuẩn hóa danh sách items tương ứng với OrderItemRequest của backend trong core
       const itemsPayload = cartItems.map((item) => {
-        const rawProductId = (item as any).id ?? (item as any)._id;
-        const parsedProductId = Number(rawProductId);
-        const productId = Number.isInteger(parsedProductId) && parsedProductId > 0 ? parsedProductId : 1;
+        const productId = (item as any).id ?? (item as any)._id;
+        
         return {
           productId,
           quantity: item.quantity > 0 ? item.quantity : 1,
