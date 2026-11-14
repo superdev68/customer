@@ -13,7 +13,7 @@ interface Props {
 const ProductDetails: React.FC<Props> = ({ product, products }) => {
   const similarProductsList = products
     .filter(
-      (similarProduct) => similarProduct.slug.current !== product.slug.current
+      (similarProduct) => similarProduct.slug.current !== product.slug.current,
     )
     .slice(0, 10);
 
@@ -25,7 +25,10 @@ const ProductDetails: React.FC<Props> = ({ product, products }) => {
           <ImageSection imgArray={product.image} product={product} />
           <DetailsSection product={product} />
         </div>
-        <div className="border-2 my-8">
+        {/* <div className="border-2 my-8">
+          <Benefits />
+        </div> */}
+        <div className="border border-slate-200 dark:border-slate-800 my-8 rounded-xl">
           <Benefits />
         </div>
         <SimilarProducts products={similarProductsList} />

@@ -18,8 +18,8 @@ const CartItem: React.FC<Props> = ({ product }) => {
   const productQuantity = useSelector(
     (state: ICartRootState) =>
       state.cart.items.find(
-        (item) => item.slug.current === product.slug.current
-      )?.quantity
+        (item) => item.slug.current === product.slug.current,
+      )?.quantity,
   );
   const [counter, setCounter] = useState(productQuantity);
   const dispatch = useDispatch();
@@ -41,7 +41,7 @@ const CartItem: React.FC<Props> = ({ product }) => {
     }
   }
   return (
-    <div className="flex items-center flex-wrap sm:my-4 sm:py-4 px-2 border-b-2">
+    <div className="flex items-center flex-wrap sm:my-4 sm:py-4 px-2 border-b border-gray-200 dark:border-gray-700">
       <div className="lg:w-1/2 sm:min-w-[290px]">
         <Link
           href={`/${product.category[0]}/${product.category[1]}/${product.category[2]}/${product.slug.current}`}
@@ -67,33 +67,70 @@ const CartItem: React.FC<Props> = ({ product }) => {
       </div>
       <div className="flex flex-wrap flex-grow md:items-center mb-4 sm:mb-0">
         <div className="flex-grow my-2 sm:my-0">
-          <div className="flex items-center justify-start lg:justify-center cursor-pointer">
-            <div className="p-2" onClick={() => increment(product)}>
-              <HiOutlinePlusSm style={{ fontSize: "1rem" }} />
-            </div>
+          <div className="flex items-center justify-start lg:justify-center gap-3 sm:gap-4">
+            {/* Increase */}
+            <button
+              type="button"
+              onClick={() => increment(product)}
+              className="
+      flex shrink-0 items-center justify-center
+      w-10 h-10
+      rounded-lg
+      text-gray-700 dark:text-gray-200
+      bg-gray-100 dark:bg-gray-800
+      hover:bg-gray-200 dark:hover:bg-gray-700
+      transition-colors
+    "
+            >
+              <HiOutlinePlusSm className="text-xl" />
+            </button>
+
+            {/* Quantity input */}
             <input
-              className="inline-block w-[65px] rtl:pr-7 ltr:pl-7 py-2 mx-1 border-[1px] border-gray-400"
+              className="
+      box-border w-[70px] h-10 shrink-0
+      text-center
+      text-gray-900 dark:text-gray-100
+      bg-white dark:bg-gray-800
+      border border-gray-300 dark:border-gray-600
+      rounded-lg shadow-sm
+      focus:outline-none
+      focus:ring-2 focus:ring-palette-primary/50
+      focus:border-palette-primary
+      transition-colors duration-200
+    "
               type="number"
               min={1}
               max={10}
               value={counter}
               onChange={onInputNumberChangeHandler}
             />
-            {counter === 1 ? (
-              <div
-                onClick={() => decrement(product.slug.current)}
-                className="p-1"
-              >
-                <HiOutlineTrash style={{ fontSize: "1.3rem", color: "red" }} />
-              </div>
-            ) : (
-              <div
-                onClick={() => decrement(product.slug.current)}
-                className="p-1"
-              >
-                <HiMinusSm style={{ fontSize: "1rem" }} />
-              </div>
-            )}
+
+            {/* Decrease / Remove */}
+            <button
+              type="button"
+              onClick={() => decrement(product.slug.current)}
+              aria-label={
+                counter === 1 ? "Remove product" : "Decrease quantity"
+              }
+              className={`
+      flex shrink-0 items-center justify-center
+      w-10 h-10
+      rounded-lg
+      transition-colors
+      ${
+        counter === 1
+          ? "text-red-500 bg-red-50 dark:bg-red-950/30 hover:bg-red-100 dark:hover:bg-red-950/50"
+          : "text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700"
+      }
+    `}
+            >
+              {counter === 1 ? (
+                <HiOutlineTrash className="text-xl" />
+              ) : (
+                <HiMinusSm className="text-xl" />
+              )}
+            </button>
           </div>
         </div>
         <div className="flex flex-col flex-grow font-normal rtl:mr-1 lrt:ml-1">

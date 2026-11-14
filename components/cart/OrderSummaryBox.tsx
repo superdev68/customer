@@ -9,16 +9,16 @@ import { changeNumbersFormatEnToVi } from "../../utilities/changeNumbersFormatEn
 const OrderSummaryBox = () => {
   const { t, locale } = useLanguage();
   const totalAmount = useSelector(
-    (state: ICartRootState) => state.cart.totalAmount
+    (state: ICartRootState) => state.cart.totalAmount,
   );
   const totalQuantity = useSelector(
-    (state: ICartRootState) => state.cart.totalQuantity
+    (state: ICartRootState) => state.cart.totalQuantity,
   );
 
   return (
     <>
       {totalQuantity > 0 ? (
-        <div className="flex-grow sticky bottom-0 left-0 right-0 md:top-36 shadow-lg bg-palette-card border-2 rounded-lg py-4 xl:py-12 px-4 xl:px-8 -mx-[1rem] md:mx-4 xl:mx-8 mt-2 w-[100vw] md:w-auto  md:min-w-[300px] md:max-w-[400px]">
+        <div className="flex-grow sticky bottom-0 left-0 right-0 md:top-36 shadow-lg bg-palette-card border border-slate-200 dark:border-slate-800 rounded-lg py-4 xl:py-12 px-4 xl:px-8 -mx-[1rem] md:mx-4 xl:mx-8 mt-2 w-[100vw] md:w-auto md:min-w-[300px] md:max-w-[400px]">
           <h3 className="text-md sm:text-lg md:text-xl">{t.orderSummary}</h3>
           <div className="flex flex-col my-1 sm:my-2">
             <div className="flex items-center justify-between md:my-4">

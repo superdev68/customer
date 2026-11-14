@@ -38,7 +38,7 @@ const Breadcrumb = () => {
   }
 
   return (
-    <div className="flex text-[11px] sm:text-sm text-palette-mute dark:text-slate-300 mt-4 md:-mt-4 mb-3 md:my-none overflow-auto whitespace-nowrap">
+    <div className="flex text-[11px] sm:text-sm text-palette-mute dark:text-slate-300 mt-4 md:-mt-4 mb-3 md:my-none whitespace-nowrap cursor-pointer">
       <nav className="flex py-3 px-2 sm:px-5 leading-6">
         <ul className="flex items-center space-x-1 md:space-x-3">
           <li className="cursor-pointer">
@@ -56,7 +56,7 @@ const Breadcrumb = () => {
               <li className="flex items-center" key={breadcrumb.href}>
                 <span>/</span>
                 <Link href={breadcrumb.href}>
-                  <a className="inline-block px-2">
+                  <a className="inline-block px-2 hover:text-[#1dbfaf]">
                     {t[convertBreadcrumb(breadcrumb.breadcrumb)]
                       ? t[convertBreadcrumb(breadcrumb.breadcrumb)]
                       : convertBreadcrumb(breadcrumb.breadcrumb)}
