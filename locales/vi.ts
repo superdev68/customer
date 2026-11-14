@@ -224,8 +224,7 @@ const vi: { [key: string]: string } = {
   similarProducts: "Có thể bạn quan tâm",
   cart: "Giỏ hàng",
   hi: "Xin chào!",
-  loginExplanation:
-    "Ngoài việc đăng ký tài khoản, bạn cũng có thể trải nghiệm giao diện bằng tài khoản dùng thử (Email: test@info.com - Mật khẩu: 123456).",
+  loginExplanation: "Chào mừng bạn đến với hệ thống! Hãy đăng nhập ngay hôm nay để khám phá những tính năng hữu ích!",
   testAccount: "Tài khoản dùng thử",
   userName: "Tên đăng nhập",
   password: "Mật khẩu",

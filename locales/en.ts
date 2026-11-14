@@ -222,8 +222,7 @@ const en: { [key: string]: string } = {
   similarProducts: "You May Be Interested In",
   cart: "Shopping Cart",
   hi: "Hi!",
-  loginExplanation:
-    "Besides registering, you can also test the template with test account information(email: test@info.com - Password: 123456)",
+  loginExplanation: "Welcome to our platform! Log in today to explore useful features and enjoy a seamless experience!",
   testAccount: "test account",
   userName: "User Name",
   password: "Password",

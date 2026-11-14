@@ -39,12 +39,20 @@ const SocialPart = () => {
           }}
         >
           <input
-            className=" w-full py-3 px-4 outline-none rounded-lg sm:rounded-none ltr:sm:rounded-tl-lg ltr:sm:rounded-bl-lg rtl:sm:rounded-tr-lg rtl:sm:rounded-br-lg shadow-md sm:shadow-none focus:shadow-sm"
+            className="w-full h-12 py-3 px-4 outline-none sm:rounded-non ltr:sm:rounded-tl-lg ltr:sm:rounded-bl-lg
+            rtl:sm:rounded-tr-lg rtl:sm:rounded-br-lg
+            shadow-md sm:shadow-none focus:shadow-sm
+            bg-white dark:bg-gray-800
+            text-gray-900 dark:text-gray-100
+            placeholder:text-gray-400 dark:placeholder:text-gray-500
+            border border-gray-200
+            focus:border-[#1dbfaf] dark:border-[#1dbfaf]
+            transition-colors duration-200"
             type="email"
             placeholder={t.yourEmail}
           />
           <button
-            className="outline-none py-3 px-4 w-full sm:w-auto mt-2 sm:mt-0 rounded-lg sm:rounded-none md:w-auto bg-palette-primary text-palette-side tracking-wider min-w-30 rtl:sm:rounded-tl-lg rtl:sm:rounded-bl-lg ltr:sm:rounded-tr-lg ltr:sm:rounded-br-lg h-12 flex flex-1 items-center justify-center"
+            className="outline-none py-3 px-4 w-full sm:w-auto mt-2 sm:mt-0 rounded-lg sm:rounded-none md:w-auto bg-palette-primary text-palette-side tracking-wider min-w-[120px] rtl:sm:rounded-tl-lg rtl:sm:rounded-bl-lg ltr:sm:rounded-tr-lg ltr:sm:rounded-br-lg h-12 flex flex-1 items-center justify-center"
             type="button"
           >
             {t.register}
