@@ -1,13 +1,14 @@
 import axios from "axios";
 import { IUser } from "../lib/types/user";
+import { IContact, IContactPayload } from "../lib/types/contact";
 
-const rawBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "";
+const rawBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8181/api";
 
 export const API_BASE_URL = rawBaseUrl.endsWith("/api")
   ? rawBaseUrl
   : rawBaseUrl
     ? `${rawBaseUrl.replace(/\/+$/, "")}/api`
-    : "";
+    : "http://localhost:8181/api";
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -34,6 +35,11 @@ export const loginUser = async (credentials: LoginPayload): Promise<IUser> => {
 
 export const registerUser = async (data: RegisterPayload): Promise<IUser> => {
   const response = await api.post<IUser>("/users/register", data);
+  return response.data;
+};
+
+export const submitContact = async (data: IContactPayload): Promise<IContact> => {
+  const response = await api.post<IContact>("/contacts", data);
   return response.data;
 };
 

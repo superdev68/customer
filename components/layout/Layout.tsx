@@ -26,7 +26,7 @@ const Layout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
         <ToastContainer
           autoClose={2000}
           hideProgressBar={true}
-          rtl={locale === "vi"}
+          rtl={false}
           position={"top-right"}
         />
       </ThemeProvider>
