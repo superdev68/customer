@@ -414,7 +414,7 @@ const en: { [key: string]: string } = {
   orders: "My Orders",
   "order-history": "Order History",
   orderHistoryTitle: "Order History",
-  orderHistorySubtitle: "View and track all orders placed with your email address",
+  orderHistorySubtitle: "View and track all of your placed orders",
   filterByEmail: "Filter by Email",
   enterEmailToFilter: "Enter order email (e.g. admin@example.com)...",
   searchOrderCode: "Search Order Code",

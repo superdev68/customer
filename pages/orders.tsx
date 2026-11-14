@@ -30,7 +30,7 @@ import { cartActions } from "../store/cart-slice";
 const STATUS_TABS = [
   { key: "ALL", labelKey: "statusAll", defaultLabel: "Tất cả đơn" },
   { key: "PENDING", labelKey: "statusPending", defaultLabel: "Chờ xử lý" },
-  { key: "CONFIRMED", labelKey: "statusConfirmed", defaultLabel: "Đã xác nhận" },
+  { key: "CONFIRMED", labelKey: "statusConfirmed", defaultLabel: "Đã thanh toán" },
   { key: "SHIPPED", labelKey: "statusShipping", defaultLabel: "Đang giao" },
   { key: "DELIVERED", labelKey: "statusDelivered", defaultLabel: "Đã giao" },
   { key: "CANCELLED", labelKey: "statusCancelled", defaultLabel: "Đã hủy" },
@@ -108,13 +108,13 @@ const OrdersPage: NextPage = () => {
     setInitialized(true);
   }, [router.isReady, router.query, user, initialized]);
 
-  // Nếu user vừa đăng nhập sau khi trang đã mount mà chưa có email lọc
+  // Luôn đồng bộ email lọc theo tài khoản đang đăng nhập
   useEffect(() => {
-    if (initialized && user?.email && !appliedEmail && !emailInput) {
+    if (initialized && user?.email && appliedEmail !== user.email) {
       setEmailInput(user.email);
       setAppliedEmail(user.email);
     }
-  }, [initialized, user, appliedEmail, emailInput]);
+  }, [initialized, user, appliedEmail]);
 
   const fetchOrders = useCallback(async () => {
     if (!initialized) return;
@@ -140,8 +140,8 @@ const OrdersPage: NextPage = () => {
       console.error("Failed to fetch orders:", err);
       setError(
         err?.response?.data?.message ||
-          err?.message ||
-          "Không thể tải danh sách đơn hàng. Vui lòng thử lại sau."
+        err?.message ||
+        "Không thể tải danh sách đơn hàng. Vui lòng thử lại sau."
       );
     } finally {
       setLoading(false);
@@ -282,7 +282,7 @@ const OrdersPage: NextPage = () => {
           label:
             normalized === "SHIPPED"
               ? t.statusShipping || "Đang giao"
-              : t.statusConfirmed || "Đã xác nhận",
+              : t.statusConfirmed || "Đã thanh toán",
           bgClass:
             "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-800",
           dotClass: "bg-blue-500",
@@ -348,7 +348,7 @@ const OrdersPage: NextPage = () => {
           </div>
           <p className="text-sm sm:text-base text-palette-mute mt-1">
             {t.orderHistorySubtitle ||
-              "Tra cứu và theo dõi tất cả các đơn hàng đã đặt theo email của bạn"}
+              "Tra cứu và theo dõi tất cả các đơn hàng đã đặt của bạn"}
           </p>
         </div>
 
@@ -372,36 +372,14 @@ const OrdersPage: NextPage = () => {
         )}
       </div>
 
-      {/* Filter Bar (Email + Order Code Search) */}
+      {/* Filter Bar (Order Code Search + Status Filter Tabs) */}
       <div className="bg-palette-card rounded-2xl border border-gray-200/80 dark:border-gray-800 shadow-sm p-4 sm:p-6 mb-6">
         <form
           onSubmit={handleFilterSubmit}
           className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end"
         >
-          {/* Email filter */}
-          <div className="md:col-span-5">
-            <label className="block text-xs sm:text-sm font-semibold text-palette-base mb-1.5">
-              {t.filterByEmail || "Lọc theo Email"}{" "}
-              <span className="text-rose-500">*</span>
-            </label>
-            <div className="relative">
-              <HiOutlineMail className="w-5 h-5 text-palette-mute absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="email"
-                value={emailInput}
-                onChange={(e) => setEmailInput(e.target.value)}
-                placeholder={
-                  t.enterEmailToFilter ||
-                  "Nhập email đặt hàng (VD: admin@example.com)..."
-                }
-                required
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-palette-fill/60 dark:bg-slate-900/60 text-palette-base text-sm focus:outline-none focus:ring-2 focus:ring-palette-primary/40 focus:border-palette-primary transition-all"
-              />
-            </div>
-          </div>
-
           {/* Search Order Code */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-9">
             <label className="block text-xs sm:text-sm font-semibold text-palette-base mb-1.5">
               {t.searchOrderCode || "Tìm mã đơn hàng"}
             </label>
@@ -452,11 +430,10 @@ const OrdersPage: NextPage = () => {
                   key={tab.key}
                   type="button"
                   onClick={() => handleStatusChange(tab.key)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all ${
-                    isActive
+                  className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all ${isActive
                       ? "bg-palette-primary text-palette-side shadow-sm"
                       : "bg-gray-100/80 dark:bg-slate-800 text-palette-mute hover:text-palette-base hover:bg-gray-200/70 dark:hover:bg-slate-700"
-                  }`}
+                    }`}
                 >
                   {t[tab.labelKey] || tab.defaultLabel}
                 </button>
@@ -742,7 +719,7 @@ const OrdersPage: NextPage = () => {
                               >
                                 {truncateText(
                                   product?.name ||
-                                    `Sản phẩm #${product?.id || item.id}`,
+                                  `Sản phẩm #${product?.id || item.id}`,
                                   65
                                 )}
                               </h3>
@@ -955,11 +932,10 @@ const OrdersPage: NextPage = () => {
                     <button
                       type="button"
                       onClick={() => setPage(pageIdx)}
-                      className={`w-9 h-9 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
-                        pageIdx === currentPage
+                      className={`w-9 h-9 rounded-xl text-xs sm:text-sm font-semibold transition-all ${pageIdx === currentPage
                           ? "bg-palette-primary text-palette-side shadow-sm"
                           : "border border-gray-200 dark:border-gray-700 text-palette-base hover:bg-gray-100 dark:hover:bg-slate-800"
-                      }`}
+                        }`}
                     >
                       {pageIdx + 1}
                     </button>
