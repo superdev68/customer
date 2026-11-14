@@ -6,6 +6,10 @@ export const footerContent = [
     title: "zshopMap",
     subtitles: [
       {
+        text: "homePage",
+        href: "/",
+      },
+      {
         text: "aboutUs",
         href: "/about",
       },

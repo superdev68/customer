@@ -143,6 +143,7 @@ const en: { [key: string]: string } = {
     "Romano sofa has an impressive beauty and can multiply the charm of your home decoration.",
   popularBrands: "Popular Brands",
   zshopMap: "Zshop Map",
+  homePage: "Home",
   aboutUs: "About Us",
   contactUs: "Contact Us",
   customerServices: "Customer Services",

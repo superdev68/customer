@@ -143,7 +143,8 @@ const vi: { [key: string]: string } = {
   romanoDescription:
     "Bộ sofa Romano sở hữu vẻ đẹp ấn tượng, góp phần làm tăng thêm sự sang trọng cho không gian sống của bạn.",
   popularBrands: "Thương hiệu nổi bật",
-  zshopMap: "Bản đồ ZShop",
+  zshopMap: "ZShop",
+  homePage: "Trang chủ",
   aboutUs: "Về chúng tôi",
   contactUs: "Liên hệ",
   customerServices: "Dịch vụ khách hàng",

@@ -18,6 +18,7 @@ const Banners = dynamic(() => import("../components/banners"), { ssr: false });
 
 import { IProduct } from "../lib/types/products";
 import { newestProductsFn } from "../utilities/sortByTimeStamp";
+import ScrollReveal from "../components/animations/ScrollReveal";
 
 const Home: NextPage<{ products: IProduct[] }> = ({ products }) => {
   const dispatch = useDispatch();
@@ -35,12 +36,30 @@ const Home: NextPage<{ products: IProduct[] }> = ({ products }) => {
   return (
     <div>
       <Carousel />
-      <Benefits />
-      <Offers />
-      <Category />
-      <Newest />
-      <Banners />
-      <Brands />
+
+      <ScrollReveal>
+        <Benefits />
+      </ScrollReveal>
+
+      <ScrollReveal delay={0.1}>
+        <Offers />
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <Category />
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <Newest />
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <Banners />
+      </ScrollReveal>
+
+      <ScrollReveal>
+        <Brands />
+      </ScrollReveal>
     </div>
   );
 };
