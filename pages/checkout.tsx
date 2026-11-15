@@ -21,13 +21,11 @@ const Checkout: NextPage = () => {
   const { t, locale } = useLanguage();
 
   const user = useSelector(
-    (state: IUserInfoRootState) => state.userInfo.userInformation
+    (state: IUserInfoRootState) => state.userInfo.userInformation,
   );
-  const cartItems = useSelector(
-    (state: ICartRootState) => state.cart.items
-  );
+  const cartItems = useSelector((state: ICartRootState) => state.cart.items);
   const totalAmount = useSelector(
-    (state: ICartRootState) => state.cart.totalAmount
+    (state: ICartRootState) => state.cart.totalAmount,
   );
 
   const [form, setForm] = useState({
@@ -40,7 +38,9 @@ const Checkout: NextPage = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [orderSuccess, setOrderSuccess] = useState(false);
-  const [createdOrderId, setCreatedOrderId] = useState<string | number | null>(null);
+  const [createdOrderId, setCreatedOrderId] = useState<string | number | null>(
+    null,
+  );
 
   useEffect(() => {
     if (user) {
@@ -53,14 +53,14 @@ const Checkout: NextPage = () => {
   }, [user]);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
     if (error) setError("");
   };
 
-  const getItemPrice = (item: typeof cartItems[0]) => {
+  const getItemPrice = (item: (typeof cartItems)[0]) => {
     return item.discount
       ? calculateDiscountPercentage(item.price, item.discount)
       : item.price;
@@ -70,7 +70,7 @@ const Checkout: NextPage = () => {
     totalAmount ||
     cartItems.reduce(
       (sum, item) => sum + getItemPrice(item) * item.quantity,
-      0
+      0,
     );
 
   const formatPrice = (price: number) => {
@@ -87,8 +87,16 @@ const Checkout: NextPage = () => {
     e.preventDefault();
     setError("");
 
-    if (!form.customerName.trim() || !form.email.trim() || !form.phone.trim() || !form.address.trim()) {
-      setError(t.fillAllRequiredFields || "Vui lòng điền đầy đủ các thông tin bắt buộc.");
+    if (
+      !form.customerName.trim() ||
+      !form.email.trim() ||
+      !form.phone.trim() ||
+      !form.address.trim()
+    ) {
+      setError(
+        t.fillAllRequiredFields ||
+          "Vui lòng điền đầy đủ các thông tin bắt buộc.",
+      );
       return;
     }
 
@@ -100,22 +108,24 @@ const Checkout: NextPage = () => {
 
     const cleanPhone = form.phone.replace(/[\s.-]/g, "");
     if (!/^\d{9,12}$/.test(cleanPhone)) {
-      setError(t.enterValidPhone || "Vui lòng nhập số điện thoại hợp lệ (10 chữ số).");
+      setError(
+        t.enterValidPhone || "Vui lòng nhập số điện thoại hợp lệ (10 chữ số).",
+      );
       return;
     }
-
 
     setLoading(true);
     try {
       // Chuẩn hóa userId: lấy từ tài khoản đã đăng nhập
       const rawUserId = user?.id ?? user?._id;
       const parsedUserId = Number(rawUserId);
-      const userId = Number.isInteger(parsedUserId) && parsedUserId > 0 ? parsedUserId : 1;
+      const userId =
+        Number.isInteger(parsedUserId) && parsedUserId > 0 ? parsedUserId : 1;
 
       // Chuẩn hóa danh sách items tương ứng với OrderItemRequest của backend trong core
       const itemsPayload = cartItems.map((item) => {
         const productId = (item as any).id ?? (item as any)._id;
-        
+
         return {
           productId,
           quantity: item.quantity > 0 ? item.quantity : 1,
@@ -142,7 +152,10 @@ const Checkout: NextPage = () => {
         response = await createOrder(orderPayload);
         // console.log("Backend order API response:", response);
       } catch (apiErr) {
-        console.warn("Backend order API warning, proceeding to payment link:", apiErr);
+        console.warn(
+          "Backend order API warning, proceeding to payment link:",
+          apiErr,
+        );
       }
 
       // Lưu lại thông tin đơn hàng vào localStorage phòng khi cần tra cứu
@@ -157,7 +170,7 @@ const Checkout: NextPage = () => {
             items: cartItems,
             totalAmount: calculatedTotal,
             createdAt: new Date().toISOString(),
-          })
+          }),
         );
       }
 
@@ -192,20 +205,36 @@ const Checkout: NextPage = () => {
           {createdOrderId && (
             <div className="bg-palette-side/5 border border-palette-base/10 rounded-xl p-4 my-5 text-left text-sm space-y-2">
               <div className="flex justify-between border-b border-palette-base/10 pb-2">
-                <span className="text-palette-mute">{t.order || "Mã đơn hàng"}:</span>
-                <span className="font-bold text-palette-base">#{createdOrderId}</span>
+                <span className="text-palette-mute">
+                  {t.order || "Mã đơn hàng"}:
+                </span>
+                <span className="font-bold text-palette-base">
+                  #{createdOrderId}
+                </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-palette-mute">{t.customerName || "Khách hàng"}:</span>
-                <span className="font-medium text-palette-base">{form.customerName}</span>
+                <span className="text-palette-mute">
+                  {t.customerName || "Khách hàng"}:
+                </span>
+                <span className="font-medium text-palette-base">
+                  {form.customerName}
+                </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-palette-mute">{t.checkoutPhone || "Số điện thoại"}:</span>
-                <span className="font-medium text-palette-base">{form.phone}</span>
+                <span className="text-palette-mute">
+                  {t.checkoutPhone || "Số điện thoại"}:
+                </span>
+                <span className="font-medium text-palette-base">
+                  {form.phone}
+                </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-palette-mute">{t.checkoutAddress || "Địa chỉ"}:</span>
-                <span className="font-medium text-palette-base text-right max-w-[240px] truncate">{form.address}</span>
+                <span className="text-palette-mute">
+                  {t.checkoutAddress || "Địa chỉ"}:
+                </span>
+                <span className="font-medium text-palette-base text-right max-w-[240px] truncate">
+                  {form.address}
+                </span>
               </div>
             </div>
           )}
@@ -214,7 +243,7 @@ const Checkout: NextPage = () => {
             <Link href="/orders">
               <a className="border border-palette-primary text-palette-primary px-6 py-3 rounded-lg font-medium hover:bg-palette-primary/10 transition-colors">
                 {t.orders || "Xem đơn hàng của tôi"}
-              </a>  
+              </a>
             </Link>
             <Link href="/">
               <a className="bg-palette-primary text-palette-side px-6 py-3 rounded-lg font-medium hover:bg-opacity-90 transition-colors">
@@ -237,10 +266,12 @@ const Checkout: NextPage = () => {
             ℹ
           </div>
           <h2 className="text-xl font-bold text-palette-base mb-3">
-            {t.pleaseLoginBeforeCheckout || "Vui lòng đăng nhập trước khi thanh toán."}
+            {t.pleaseLoginBeforeCheckout ||
+              "Vui lòng đăng nhập trước khi thanh toán."}
           </h2>
           <p className="text-palette-mute mb-6 text-sm">
-            {t.loginAndOrder || "Đăng nhập để lưu đơn hàng và theo dõi tình trạng giao hàng nhanh chóng."}
+            {t.loginAndOrder ||
+              "Đăng nhập để lưu đơn hàng và theo dõi tình trạng giao hàng nhanh chóng."}
           </p>
           <div className="flex justify-center gap-4">
             <Link href="/login?redirect=/checkout">
@@ -272,7 +303,8 @@ const Checkout: NextPage = () => {
             {t.cartIsEmptyNotice || "Giỏ hàng của bạn đang trống."}
           </h2>
           <p className="text-palette-mute mb-6 text-sm">
-            {t.noProduct || "Hãy chọn cho mình các sản phẩm ưng ý trước khi thực hiện thanh toán nhé."}
+            {t.noProduct ||
+              "Hãy chọn cho mình các sản phẩm ưng ý trước khi thực hiện thanh toán nhé."}
           </p>
           <Link href="/">
             <a className="inline-block bg-palette-primary text-palette-side px-6 py-2.5 rounded-lg font-medium hover:bg-opacity-90 transition-colors">
@@ -364,9 +396,7 @@ const Checkout: NextPage = () => {
                   onChange={handleChange}
                   pattern="[0-9]{9,12}"
                   title="Nhập số điện thoại từ 9 đến 12 chữ số"
-                  placeholder={
-                    t.checkoutPhonePlaceholder || "0912345678"
-                  }
+                  placeholder={t.checkoutPhonePlaceholder || "0912345678"}
                   required
                   className="w-full px-4 py-2.5 rounded-lg border border-palette-base/20 bg-palette-card text-palette-base focus:outline-none focus:ring-2 focus:ring-palette-primary/50 focus:border-palette-primary text-sm transition-all"
                 />
@@ -403,39 +433,41 @@ const Checkout: NextPage = () => {
             </div>
 
             <div className="mt-7 pt-5 border-t border-palette-base/10">
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full bg-palette-primary hover:bg-opacity-90 text-palette-side py-3.5 rounded-lg font-bold text-base shadow-lg transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-              >
-                {loading ? (
-                  <>
-                    <svg
-                      className="animate-spin h-5 w-5 text-white"
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                    >
-                      <circle
-                        className="opacity-25"
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        strokeWidth="4"
-                      ></circle>
-                      <path
-                        className="opacity-75"
-                        fill="currentColor"
-                        d="M4 12a8 8 0 018-8v8H4z"
-                      ></path>
-                    </svg>
-                    <span>{t.placingOrder || "Placing Order..."}</span>
-                  </>
-                ) : (
-                  <span>{t.placeOrder || "Place Order"}</span>
-                )}
-              </button>
+              {false && (
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full bg-palette-primary hover:bg-opacity-90 text-palette-side py-3.5 rounded-lg font-bold text-base shadow-lg transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                >
+                  {loading ? (
+                    <>
+                      <svg
+                        className="animate-spin h-5 w-5 text-white"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        ></circle>
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8v8H4z"
+                        ></path>
+                      </svg>
+                      <span>{t.placingOrder || "Placing Order..."}</span>
+                    </>
+                  ) : (
+                    <span>{t.placeOrder || "Place Order"}</span>
+                  )}
+                </button>
+              )}
             </div>
           </form>
         </div>
@@ -499,4 +531,3 @@ const Checkout: NextPage = () => {
 };
 
 export default Checkout;
-

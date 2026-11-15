@@ -40,7 +40,7 @@
     --color-text-side: 255, 231, 231; /*#fff*/
   }
 
-  html[dir="ltr"] {
+  html {
     --font-family: "BeVietnamPro", "Poppins", "Roboto", "sans-serif";
   }
 }
