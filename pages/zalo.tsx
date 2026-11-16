@@ -44,7 +44,7 @@ const ZaloOfficialCard = () => {
             {/* Detail information */}
             <div className="mt-11">
               <h2 className="mb-5 text-2xl font-medium text-[#071c38]">
-                Thông Tin Chi Tiết
+                Thông tin chi tiết
               </h2>
 
               {/* Address */}
