@@ -433,41 +433,39 @@ const Checkout: NextPage = () => {
             </div>
 
             <div className="mt-7 pt-5 border-t border-palette-base/10">
-              {false && (
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full bg-palette-primary hover:bg-opacity-90 text-palette-side py-3.5 rounded-lg font-bold text-base shadow-lg transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                >
-                  {loading ? (
-                    <>
-                      <svg
-                        className="animate-spin h-5 w-5 text-white"
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                      >
-                        <circle
-                          className="opacity-25"
-                          cx="12"
-                          cy="12"
-                          r="10"
-                          stroke="currentColor"
-                          strokeWidth="4"
-                        ></circle>
-                        <path
-                          className="opacity-75"
-                          fill="currentColor"
-                          d="M4 12a8 8 0 018-8v8H4z"
-                        ></path>
-                      </svg>
-                      <span>{t.placingOrder || "Placing Order..."}</span>
-                    </>
-                  ) : (
-                    <span>{t.placeOrder || "Place Order"}</span>
-                  )}
-                </button>
-              )}
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-palette-primary hover:bg-opacity-90 text-palette-side py-3.5 rounded-lg font-bold text-base shadow-lg transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              >
+                {loading ? (
+                  <>
+                    <svg
+                      className="animate-spin h-5 w-5 text-white"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      ></circle>
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8v8H4z"
+                      ></path>
+                    </svg>
+                    <span>{t.placingOrder || "Placing Order..."}</span>
+                  </>
+                ) : (
+                  <span>{t.placeOrder || "Place Order"}</span>
+                )}
+              </button>
             </div>
           </form>
         </div>
