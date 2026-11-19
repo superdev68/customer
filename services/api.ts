@@ -12,6 +12,19 @@ export const API_BASE_URL = rawBaseUrl.endsWith("/api")
     ? `${rawBaseUrl.replace(/\/+$/, "")}/api`
     : "http://localhost:8181/api";
 
+// Origin của backend (VD: http://localhost:8181) để hiển thị file trong thư mục public của backend
+export const BACKEND_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, "");
+
+// Xử lý ảnh lưu ở backend (cả dạng /public/..., /images/... và /uploads/...)
+export const resolveImageUrl = (url?: string): string => {
+  if (!url) return "";
+  if (url.startsWith("http://") || url.startsWith("https://")) return url;
+  if (url.startsWith("/public/") || url.startsWith("/images/") || url.startsWith("/uploads/")) {
+    return `${BACKEND_ORIGIN}${url}`;
+  }
+  return url;
+};
+
 const api = axios.create({
   baseURL: API_BASE_URL,
   headers: {

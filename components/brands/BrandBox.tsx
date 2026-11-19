@@ -1,11 +1,14 @@
 import React from "react";
 import Image from "next/image";
+import { resolveImageUrl } from "../../services/api";
 
 interface Props {
   brandName: string;
   imageSrc: string;
 }
-const BrandBox: React.FC<Props> = ({ brandName, imageSrc }) => {
+const BrandBox: React.FC<Props> = ({ brandName, imageSrc: rawImageSrc }) => {
+  // Ảnh upload lưu ở backend (/public/...) -> dùng URL tuyệt đối của backend
+  const imageSrc = resolveImageUrl(rawImageSrc);
   const isLocalImage = imageSrc && imageSrc.startsWith("/");
 
   return (
