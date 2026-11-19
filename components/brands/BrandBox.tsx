@@ -6,10 +6,32 @@ interface Props {
   imageSrc: string;
 }
 const BrandBox: React.FC<Props> = ({ brandName, imageSrc }) => {
+  const isLocalImage = imageSrc && imageSrc.startsWith("/");
+
   return (
-    <div className="relative flex items-center p-3 lg:p-2 shadow-md lg:shadow-xl">
-      <Image src={imageSrc} width={300} height={175} alt={brandName} />
-      <div className="absolute dark:inset-0 dark:bg-slate-800/40"></div>
+    <div className="relative flex items-center justify-center p-3 lg:p-2 shadow-md lg:shadow-xl bg-white dark:bg-palette-card">
+      {/* Khung cố định tỉ lệ 300x175 cho mọi ảnh (kể cả ảnh lỗi) */}
+      <div
+        className="relative w-full max-w-[300px] overflow-hidden"
+        style={{ aspectRatio: "300 / 175" }}
+      >
+        {isLocalImage ? (
+          <Image
+            src={imageSrc}
+            alt={brandName}
+            layout="fill"
+            objectFit="contain"
+          />
+        ) : (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            src={imageSrc}
+            alt={brandName}
+            className="absolute inset-0 w-full h-full object-contain"
+          />
+        )}
+      </div>
+      <div className="absolute dark:inset-0 dark:bg-slate-800/40 pointer-events-none"></div>
     </div>
   );
 };

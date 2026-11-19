@@ -1,15 +1,38 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import BrandBox from "./BrandBox";
 import { brandContent } from "../../mock/brand";
 import Slider from "react-slick";
 import SectionTitle from "../UI/SectionTitle";
+import { getBrands } from "../../services/api";
+import { IBrand } from "../../lib/types/brand";
+
 const Brands = () => {
+  const [brands, setBrands] = useState<IBrand[]>(brandContent);
+
+  useEffect(() => {
+    let isMounted = true;
+    getBrands(true)
+      .then((data) => {
+        if (isMounted && Array.isArray(data) && data.length > 0) {
+          setBrands(data);
+        }
+      })
+      .catch(() => {
+        // Fallback to mock/brand.js if backend is unavailable
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const totalBrands = brands.length;
+
   const settings = {
-    infinite: true,
+    infinite: totalBrands > 3,
     speed: 6000,
-    slidesToShow: 8,
-    slidesToScroll: 4,
-    autoplay: true,
+    slidesToShow: Math.min(8, Math.max(1, totalBrands)),
+    slidesToScroll: Math.min(4, Math.max(1, totalBrands)),
+    autoplay: totalBrands > 1,
     autoplaySpeed: 8000,
     cssEase: "linear",
     swipeToSlide: true,
@@ -17,36 +40,38 @@ const Brands = () => {
       {
         breakpoint: 1024,
         settings: {
-          slidesToShow: 6,
-          slidesToScroll: 3,
+          slidesToShow: Math.min(6, Math.max(1, totalBrands)),
+          slidesToScroll: Math.min(3, Math.max(1, totalBrands)),
         },
       },
       {
         breakpoint: 768,
         settings: {
-          slidesToShow: 4,
-          slidesToScroll: 4,
+          slidesToShow: Math.min(4, Math.max(1, totalBrands)),
+          slidesToScroll: Math.min(4, Math.max(1, totalBrands)),
         },
       },
       {
         breakpoint: 640,
         settings: {
-          slidesToShow: 3,
-          slidesToScroll: 3,
+          slidesToShow: Math.min(3, Math.max(1, totalBrands)),
+          slidesToScroll: Math.min(3, Math.max(1, totalBrands)),
         },
       },
     ],
   };
+
   return (
     <div className="p-1 my-4 md:my-8 text-center">
       <SectionTitle title={"popularBrands"} />
       <Slider {...settings}>
-        {brandContent.map((brandItem) => {
+        {brands.map((brandItem) => {
+          const imgSrc = brandItem.imageUrl || brandItem.imgSrc || "";
           return (
             <BrandBox
               key={brandItem.id}
               brandName={brandItem.name}
-              imageSrc={brandItem.imgSrc}
+              imageSrc={imgSrc}
             />
           );
         })}

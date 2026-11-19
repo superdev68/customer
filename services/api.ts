@@ -2,6 +2,7 @@ import axios from "axios";
 import { IUser } from "../lib/types/user";
 import { IContact, IContactPayload } from "../lib/types/contact";
 import { IOrderFilterParams, IOrdersPaginatedResponse } from "../lib/types/order";
+import { IBrand } from "../lib/types/brand";
 
 const rawBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8181/api";
 
@@ -41,6 +42,13 @@ export const registerUser = async (data: RegisterPayload): Promise<IUser> => {
 
 export const submitContact = async (data: IContactPayload): Promise<IContact> => {
   const response = await api.post<IContact>("/contacts", data);
+  return response.data;
+};
+
+export const getBrands = async (activeOnly = true): Promise<IBrand[]> => {
+  const response = await api.get<IBrand[]>("/brands", {
+    params: activeOnly ? { active: true } : {},
+  });
   return response.data;
 };
 
