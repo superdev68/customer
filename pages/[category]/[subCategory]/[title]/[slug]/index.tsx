@@ -1,14 +1,46 @@
 import type { GetStaticPaths, GetStaticProps, NextPage } from "next";
-import React from "react";
+import React, { useState, useEffect } from "react";
+import { useRouter } from "next/router";
 import ProductDetails from "../../../../../components/productDetails";
-import { client } from "../../../../../lib/client";
-import { ISlugPathsParams } from "../../../../../lib/types/pagePathsParams";
+import { getAllProducts, getProductBySlug, getRelatedProducts } from "../../../../../services/productService";
 import { IProduct } from "../../../../../lib/types/products";
 
-const productDetailsPage: NextPage<{
-  product: IProduct;
-  products: IProduct[];
-}> = ({ product, products }) => {
+const ProductDetailsPage: NextPage<{
+  product?: IProduct;
+  products?: IProduct[];
+}> = ({ product: initialProduct, products: initialProducts = [] }) => {
+  const router = useRouter();
+  const slug = (router.query.slug as string) || initialProduct?.slug?.current || "";
+  const [product, setProduct] = useState<IProduct | undefined>(initialProduct);
+  const [products, setProducts] = useState<IProduct[]>(initialProducts);
+
+  useEffect(() => {
+    let isMounted = true;
+    if (slug) {
+      getProductBySlug(slug).then((prod) => {
+        if (isMounted && prod) {
+          setProduct(prod);
+          getRelatedProducts(prod).then((rel) => {
+            if (isMounted && rel.length > 0) {
+              setProducts(rel);
+            }
+          });
+        }
+      });
+    }
+    return () => {
+      isMounted = false;
+    };
+  }, [slug]);
+
+  if (!product) {
+    return (
+      <div className="flex justify-center items-center py-24">
+        <p className="text-palette-mute text-lg">Đang tải sản phẩm...</p>
+      </div>
+    );
+  }
+
   return (
     <div>
       <ProductDetails product={product} products={products} />
@@ -16,24 +48,27 @@ const productDetailsPage: NextPage<{
   );
 };
 
-export default productDetailsPage;
+export default ProductDetailsPage;
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const query = `*[_type=="product"]{
-    slug{current},
-    "category":category[0],
-    "subCategory":category[1],
-    "title":category[2],
-  }`;
-  const products = await client.fetch(query);
-  const paths = products.map((product: ISlugPathsParams) => ({
-    params: {
-      slug: product.slug.current,
-      category: product.category,
-      subCategory: product.subCategory,
-      title: product.title,
-    },
-  }));
+  const products = await getAllProducts();
+  const paths = products
+    .filter(
+      (product) =>
+        product.slug?.current &&
+        product.category?.[0] &&
+        product.category?.[1] &&
+        product.category?.[2]
+    )
+    .map((product) => ({
+      params: {
+        slug: product.slug.current,
+        category: product.category[0],
+        subCategory: product.category[1],
+        title: product.category[2],
+      },
+    }));
+
   return {
     fallback: "blocking",
     paths,
@@ -41,19 +76,22 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 export const getStaticProps: GetStaticProps = async (context) => {
-  const slug = context.params?.slug;
-  const category = context.params?.category;
-  const subCategory = context.params?.subCategory;
-  const productQuery = `*[_type=='product' && slug.current=="${slug}"][0]`;
-  const productsQuery = `*[_type=='product' && category[0]=="${category}" && category[1]=="${subCategory}"]`;
+  const slug = context.params?.slug as string;
+  const product = await getProductBySlug(slug);
 
-  const product = await client.fetch(productQuery);
-  const products = await client.fetch(productsQuery);
+  if (!product) {
+    return {
+      notFound: true,
+    };
+  }
+
+  const products = await getRelatedProducts(product);
 
   return {
     props: {
       product,
       products,
     },
+    revalidate: 60,
   };
 };

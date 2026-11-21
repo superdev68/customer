@@ -36,16 +36,23 @@ export type TImage = {
 };
 
 export interface IProduct {
+  _id?: string;
+  _type?: string;
+  _createdAt?: string;
+  _updatedAt?: string;
   image: any;
   name: string;
   slug: TSlug;
   price: number;
   discount?: number;
-  details?: IProductDetails[];
-  brand: string;
+  details?: Record<string, any> | IProductDetails[];
+  brand?: string;
   category: string[];
   isOffer?: boolean;
   registerDate?: string;
   timeStamp?: number;
   starRating: number;
+  irrprice?: number;
+  irrdiscount?: number;
+  [key: string]: any;
 }

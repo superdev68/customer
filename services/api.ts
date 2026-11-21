@@ -168,4 +168,6 @@ export const getOrdersV2 = async (
   }
 };
 
+export * from "./productService";
+
 export default api;

@@ -42,7 +42,7 @@ const DetailsSection: React.FC<Props> = ({ product }) => {
               return (
                 <div className="flex flex-wrap items-center" key={key}>
                   <h5 className="text-palette-mute text-sm py-1 my-1">
-                    {t[key]}
+                    {t[key] || key}
                   </h5>
                   :
                   <p

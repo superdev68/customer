@@ -6,6 +6,7 @@ import { useLanguage } from "../../hooks/useLanguage";
 import { useDispatch } from "react-redux";
 import { cartActions } from "../../store/cart-slice";
 import { IProduct } from "../../lib/types/products";
+import ProductPrice from "../UI/ProductPrice";
 import { toast } from "react-toastify";
 
 interface Props {
@@ -81,13 +82,11 @@ const CallToAction: React.FC<Props> = ({ product }) => {
           {t.price}
         </p>
 
-        {/* 
         <ProductPrice
           price={product.price}
           discount={product.discount}
           isLargeSize={true}
         />
-        */}
       </div>
 
       {/* Quantity selector */}

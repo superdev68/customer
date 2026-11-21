@@ -1,13 +1,35 @@
 import type { NextPage } from "next";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/router";
 import { GetStaticProps, GetStaticPaths } from "next";
-import { client } from "../../../lib/client";
+import { getAllProducts, getProductsBySubCategory } from "../../../services/productService";
 import { IProduct } from "../../../lib/types/products";
 import ProductList from "../../../components/productList/ProductList";
-import { ISubCategoryPathsParams } from "../../../lib/types/pagePathsParams";
 
-const subCategory: NextPage<{
-  products: IProduct[];
-}> = ({ products }) => {
+const SubCategory: NextPage<{
+  products?: IProduct[];
+}> = ({ products: initialProducts = [] }) => {
+  const router = useRouter();
+  const { category, subCategory: subCat } = router.query as {
+    category: string;
+    subCategory: string;
+  };
+  const [products, setProducts] = useState<IProduct[]>(initialProducts);
+
+  useEffect(() => {
+    let isMounted = true;
+    if (category && subCat) {
+      getProductsBySubCategory(category, subCat).then((latest) => {
+        if (isMounted && latest.length > 0) {
+          setProducts(latest);
+        }
+      });
+    }
+    return () => {
+      isMounted = false;
+    };
+  }, [category, subCat]);
+
   return (
     <div>
       <ProductList productList={products} />
@@ -15,20 +37,27 @@ const subCategory: NextPage<{
   );
 };
 
-export default subCategory;
+export default SubCategory;
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const query = `*[_type=="product"]{
-    "category":category[0],
-    "subCategory":category[1],
-  }`;
-  const products = await client.fetch(query);
-  const paths = products.map((product: ISubCategoryPathsParams) => ({
+  const products = await getAllProducts();
+  const pairMap = new Map<string, { category: string; subCategory: string }>();
+  products.forEach((p) => {
+    if (p.category?.[0] && p.category?.[1]) {
+      const key = `${p.category[0]}/${p.category[1]}`;
+      if (!pairMap.has(key)) {
+        pairMap.set(key, { category: p.category[0], subCategory: p.category[1] });
+      }
+    }
+  });
+
+  const paths = Array.from(pairMap.values()).map((item) => ({
     params: {
-      category: product.category.toString(),
-      subCategory: product.subCategory.toString(),
+      category: item.category,
+      subCategory: item.subCategory,
     },
   }));
+
   return {
     fallback: "blocking",
     paths,
@@ -36,14 +65,14 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 export const getStaticProps: GetStaticProps = async (context) => {
-  const subCategory = context.params?.subCategory;
-  const category = context.params?.category;
-  const productQuery = `*[_type=='product'&& category[0]=="${category}" && category[1]=="${subCategory}"]`;
-  const products = await client.fetch(productQuery);
+  const subCategory = context.params?.subCategory as string;
+  const category = context.params?.category as string;
+  const products = await getProductsBySubCategory(category, subCategory);
 
   return {
     props: {
       products: products,
     },
+    revalidate: 60,
   };
 };

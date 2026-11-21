@@ -6,11 +6,11 @@ export interface ICartProduct {
   slug: TSlug;
   price: number;
   discount?: number;
-  brand: string;
+  brand?: string;
   category: string[];
   starRating: number;
   isOffer?: boolean;
-  details?: IProductDetails[];
+  details?: Record<string, any> | IProductDetails[];
   registerDate?: string;
   quantity: number;
   totalPrice: number;

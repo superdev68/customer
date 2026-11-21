@@ -1,19 +1,29 @@
 import type { NextPage } from "next";
 import { useState, useEffect } from "react";
 import { GetStaticProps } from "next";
-import { client } from "../lib/client";
+import { getNewestProducts } from "../services/productService";
 import { IProduct } from "../lib/types/products";
 import ProductList from "../components/productList/ProductList";
 import { newestProductsFn } from "../utilities/sortByTimeStamp";
 
 const NewestProduct: NextPage<{
-  products: IProduct[];
-}> = ({ products }) => {
-  const [productsList, setProductsList] = useState<IProduct[] | []>([]);
+  products?: IProduct[];
+}> = ({ products: initialProducts = [] }) => {
+  const [productsList, setProductsList] = useState<IProduct[]>(() =>
+    newestProductsFn(initialProducts)
+  );
 
   useEffect(() => {
-    setProductsList(newestProductsFn(products));
-  }, [products]);
+    let isMounted = true;
+    getNewestProducts().then((latest) => {
+      if (isMounted && latest.length > 0) {
+        setProductsList(newestProductsFn(latest));
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   return (
     <div className="flex flex-wrap">
@@ -25,12 +35,12 @@ const NewestProduct: NextPage<{
 export default NewestProduct;
 
 export const getStaticProps: GetStaticProps = async () => {
-  const productQuery = `*[_type=='product' && slug.current != "asus-zenbook-14-intel-core-i7-16gb-ram-512gb-ssd-14-ips-laptop"]`;
-  const products = await client.fetch(productQuery);
+  const products = await getNewestProducts();
 
   return {
     props: {
       products: products,
     },
+    revalidate: 60,
   };
 };
