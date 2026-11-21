@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import { GetStaticProps, GetStaticPaths } from "next";
 import { getAllProducts, getProductsByCategory } from "../../services/productService";
+import { getAllCategories } from "../../services/categoryService";
 import { IProduct } from "../../lib/types/products";
 import ProductList from "../../components/productList/ProductList";
 
@@ -37,10 +38,16 @@ const CategoryPage: NextPage<{
 export default CategoryPage;
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const products = await getAllProducts();
-  const categories = Array.from(
-    new Set(products.map((p) => p.category?.[0]).filter(Boolean))
-  );
+  const [products, categoriesApi] = await Promise.all([
+    getAllProducts(),
+    getAllCategories(),
+  ]);
+  const productCats = products.map((p) => p.category?.[0]).filter(Boolean);
+  const apiCats = categoriesApi
+    .map((c) => c.slug?.current || c.title)
+    .filter(Boolean);
+  const categories = Array.from(new Set([...productCats, ...apiCats]));
+
   const paths = categories.map((category) => ({
     params: {
       category: String(category),

@@ -1,6 +1,7 @@
 import sanityClient from "@sanity/client";
 import imageUrlBuilder from "@sanity/image-url";
 import { fetchProductsV2, getProductBySlug } from "../services/productService";
+import { getAllCategories } from "../services/categoryService";
 import { resolveImageUrl } from "../services/api";
 
 // Connect to sanity (for users / sanity data if needed)
@@ -54,9 +55,18 @@ export const urlFor = (source: any) => {
   }
 };
 
-// Client proxy that intercepts product queries to fetch from the new API
+// Client proxy that intercepts product and category queries to fetch from the new API
 export const client = {
   fetch: async (query: string, params?: any): Promise<any> => {
+    // If it's a category query, route to our new categories API
+    if (
+      query.includes("_type=='category'") ||
+      query.includes('_type=="category"')
+    ) {
+      const categories = await getAllCategories();
+      return categories;
+    }
+
     // If it's a product query, route to our new products API
     if (
       query.includes("_type=='product'") ||
