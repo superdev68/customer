@@ -62,7 +62,7 @@ const SubMenu: React.FC<Props> = ({ subMenuItems }) => {
                         key={`${subTitle}-${subIndex}`}
                       >
                         <a
-                          className="block py-2 hover:text-palette-primary transition-color duration-200"
+                          className="block py-2 ltr:pl-5 rtl:pr-5 hover:text-palette-primary transition-color duration-200"
                           onClick={() =>
                             dispatch(megaMenuActions.closeMegaMenu())
                           }
