@@ -15,14 +15,46 @@ export const API_BASE_URL = rawBaseUrl.endsWith("/api")
 // Origin của backend (VD: http://localhost:8181) để hiển thị file trong thư mục public của backend
 export const BACKEND_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, "");
 
-// Xử lý ảnh lưu ở backend (cả dạng /public/..., /images/... và /uploads/...)
+// Danh sách tài nguyên tĩnh giao diện nội bộ của Customer
+const LOCAL_CUSTOMER_ASSETS = [
+  "/images/banners-img/",
+  "/images/category-img/",
+  "/images/category-icon/",
+  "/images/discount-icon/",
+  "/images/slider-img/",
+  "/images/carouselBox-bg/",
+  "/images/benefit-icons/",
+  "/images/logo.png",
+  "/images/about-me.svg",
+  "/images/zalo.jpg",
+  "/images/zishop.ico",
+  "/images/zishopBanner.png",
+];
+
+// Xử lý ảnh lưu ở backend (thư mục backend public/images, uploads, api/uploads...)
 export const resolveImageUrl = (url?: string): string => {
   if (!url) return "";
-  if (url.startsWith("http://") || url.startsWith("https://")) return url;
-  if (url.startsWith("/public/") || url.startsWith("/images/") || url.startsWith("/uploads/")) {
-    return `${BACKEND_ORIGIN}${url}`;
+  if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:")) return url;
+  const normalizedUrl = url.replace(/^\/public\/images\//, "/images/");
+
+  // Nếu là tài nguyên tĩnh giao diện của Customer thì giữ nguyên để Next.js phục vụ
+  for (const asset of LOCAL_CUSTOMER_ASSETS) {
+    if (normalizedUrl.startsWith(asset)) {
+      return normalizedUrl;
+    }
   }
-  return url;
+
+  // Mọi ảnh tải lên từ backend (products, brands, uploads...) -> load từ backend origin
+  if (
+    normalizedUrl.startsWith("/images/") ||
+    normalizedUrl.startsWith("/uploads/") ||
+    normalizedUrl.startsWith("/api/") ||
+    normalizedUrl.startsWith("/public/")
+  ) {
+    return `${BACKEND_ORIGIN}${normalizedUrl}`;
+  }
+
+  return normalizedUrl;
 };
 
 const api = axios.create({

@@ -1,6 +1,7 @@
 import sanityClient from "@sanity/client";
 import imageUrlBuilder from "@sanity/image-url";
 import { fetchProductsV2, getProductBySlug } from "../services/productService";
+import { resolveImageUrl } from "../services/api";
 
 // Connect to sanity (for users / sanity data if needed)
 export const sanity = sanityClient({
@@ -32,8 +33,9 @@ export const urlFor = (source: any) => {
       ref.startsWith("https://") ||
       ref.startsWith("/"))
   ) {
+    const resolvedUrl = resolveImageUrl(ref);
     return {
-      url: () => ref,
+      url: () => resolvedUrl,
     };
   }
 

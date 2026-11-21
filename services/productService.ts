@@ -227,9 +227,29 @@ export function normalizeProduct(p: any): IProduct {
     current: slugStr,
   };
 
+  const rawImageArray: any[] = [];
+  if (p.imageUrl) {
+    rawImageArray.push(p.imageUrl);
+  }
+  if (Array.isArray(p.image) && p.image.length > 0) {
+    p.image.forEach((img: any) => {
+      const ref = typeof img === "object" ? (img?.asset?._ref || img?.url) : img;
+      if (ref && !rawImageArray.includes(ref) && !rawImageArray.some((x: any) => (typeof x === "object" ? x?.asset?._ref === ref : x === ref))) {
+        rawImageArray.push(img);
+      }
+    });
+  } else if (Array.isArray(p.images) && p.images.length > 0) {
+    p.images.forEach((img: any) => {
+      const ref = typeof img === "object" ? (img?.url || img?.asset?._ref) : img;
+      if (ref && !rawImageArray.includes(ref)) {
+        rawImageArray.push(ref);
+      }
+    });
+  }
+
   const image =
-    Array.isArray(p.image) && p.image.length > 0
-      ? p.image.map((img: any, idx: number) => {
+    rawImageArray.length > 0
+      ? rawImageArray.map((img: any, idx: number) => {
           if (typeof img === "string") {
             return {
               _key: `img-${idx}`,
@@ -276,6 +296,7 @@ export function normalizeProduct(p: any): IProduct {
     brand: p.brand || title || "",
     image,
     details,
+    description: p.description || "",
     price: Number(p.price) || 0,
     discount: Number(p.discount) || 0,
     starRating: typeof p.starRating === "number" ? p.starRating : 5,
@@ -361,11 +382,37 @@ export const getProductBySlug = async (slug: string): Promise<IProduct | null> =
         const mappedDetails = mapDetailKeys(combinedDetails);
         const cleanName = cleanProductName(detailData.name || product.name || "");
 
+        let detailImages = product.image;
+        const allImgUrls: string[] = [];
+        if (detailData.imageUrl) {
+          allImgUrls.push(detailData.imageUrl);
+        }
+        if (Array.isArray(detailData.images) && detailData.images.length > 0) {
+          detailData.images.forEach((img: any) => {
+            const u = typeof img === "object" ? img.url : img;
+            if (u && !allImgUrls.includes(u)) {
+              allImgUrls.push(u);
+            }
+          });
+        }
+
+        if (allImgUrls.length > 0) {
+          detailImages = allImgUrls.map((url: string, idx: number) => ({
+            _key: `img-${idx}`,
+            _type: "image",
+            asset: {
+              _ref: url,
+              _type: "reference",
+            },
+          }));
+        }
+
         return {
           ...product,
           name: cleanName,
-          description: detailData.description || product.description,
-          stock: detailData.stock ?? product.stock,
+          image: detailImages,
+          description: detailData.description || product.description || "",
+          stock: detailData.stock ?? product.stock ?? 0,
           details: mappedDetails,
           price: Number(detailData.price ?? product.price) || 0,
           discount: Number(detailData.discount ?? product.discount) || 0,
