@@ -4,7 +4,17 @@ import { IContact, IContactPayload } from "../lib/types/contact";
 import { IOrderFilterParams, IOrdersPaginatedResponse } from "../lib/types/order";
 import { IBrand } from "../lib/types/brand";
 
-const rawBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8181/api";
+const getRawBaseUrl = () => {
+  if (process.env.NEXT_PUBLIC_API_BASE_URL) {
+    return process.env.NEXT_PUBLIC_API_BASE_URL;
+  }
+  if (typeof window !== "undefined" && window.location.hostname.includes("banmacbook.com")) {
+    return "https://admin.banmacbook.com/api";
+  }
+  return "http://localhost:8181/api";
+};
+
+const rawBaseUrl = getRawBaseUrl();
 
 export const API_BASE_URL = rawBaseUrl.endsWith("/api")
   ? rawBaseUrl
@@ -12,7 +22,7 @@ export const API_BASE_URL = rawBaseUrl.endsWith("/api")
     ? `${rawBaseUrl.replace(/\/+$/, "")}/api`
     : "http://localhost:8181/api";
 
-// Origin của backend (VD: http://localhost:8181) để hiển thị file trong thư mục public của backend
+// Origin của backend (VD: https://admin.banmacbook.com hoặc http://localhost:8181)
 export const BACKEND_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, "");
 
 // Danh sách tài nguyên tĩnh giao diện nội bộ của Customer
@@ -34,8 +44,17 @@ const LOCAL_CUSTOMER_ASSETS = [
 // Xử lý ảnh lưu ở backend (thư mục backend public/images, uploads, api/uploads...)
 export const resolveImageUrl = (url?: string): string => {
   if (!url) return "";
-  if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:")) return url;
-  const normalizedUrl = url.replace(/^\/public\/images\//, "/images/");
+
+  let cleanUrl = url.trim();
+
+  // Tự động strip host localhost / 127.0.0.1 nếu database lỡ lưu cứng URL khi chạy local
+  cleanUrl = cleanUrl.replace(/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/?/, "/");
+
+  if (cleanUrl.startsWith("http://") || cleanUrl.startsWith("https://") || cleanUrl.startsWith("data:")) {
+    return cleanUrl;
+  }
+
+  const normalizedUrl = cleanUrl.replace(/^\/public\/images\//, "/images/");
 
   // Nếu là tài nguyên tĩnh giao diện của Customer thì giữ nguyên để Next.js phục vụ
   for (const asset of LOCAL_CUSTOMER_ASSETS) {
@@ -44,14 +63,20 @@ export const resolveImageUrl = (url?: string): string => {
     }
   }
 
-  // Mọi ảnh tải lên từ backend (products, brands, uploads...) -> load từ backend origin
+  // Nếu đang chạy trên web banmacbook.com thì ưu tiên tuyệt đối origin https://admin.banmacbook.com
+  let origin = BACKEND_ORIGIN;
+  if (typeof window !== "undefined" && window.location.hostname.includes("banmacbook.com")) {
+    origin = "https://admin.banmacbook.com";
+  }
+
+  // Mọi ảnh tải lên từ backend (products, brands, uploads...) -> load trực tiếp từ backend origin
   if (
     normalizedUrl.startsWith("/images/") ||
     normalizedUrl.startsWith("/uploads/") ||
-    normalizedUrl.startsWith("/api/") ||
-    normalizedUrl.startsWith("/public/")
+    normalizedUrl.startsWith("/public/") ||
+    normalizedUrl.startsWith("/api/")
   ) {
-    return `${BACKEND_ORIGIN}${normalizedUrl}`;
+    return `${origin}${normalizedUrl}`;
   }
 
   return normalizedUrl;

@@ -8,7 +8,17 @@ const nextConfig = {
     localeDetection: false,
   },
   images: {
-    domains: ["cdn.sanity.io", "localhost", "127.0.0.1", "banmacbook.com"],
+    unoptimized: true,
+    domains: [
+      "cdn.sanity.io",
+      "localhost",
+      "127.0.0.1",
+      "banmacbook.com",
+      "admin.banmacbook.com",
+      "images.unsplash.com",
+      "unsplash.com",
+      "placehold.co",
+    ],
   },
   webpack: function (config) {
     config.module.rules.push({
