@@ -156,6 +156,7 @@ const en: { [key: string]: string } = {
   dinhthinhhr: "dinhthinhhr",
   vieclamxanhgw: "vieclamxanhgw",
   shipf: "Shipf",
+  nailRoom: "Nail Room",
   commonQuestions: "Common Questions",
   privacy: "Privacy",
   shoppingGuide: "Shopping Guide",

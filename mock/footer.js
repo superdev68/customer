@@ -69,6 +69,10 @@ export const footerContent = [
         text: "shipf",
         href: "https://play.google.com/store/apps/details?id=com.n.shipf&hl=en-US",
       },
+      {
+        text: "nailRoom",
+        href: "https://nail.banmacbook.com/",
+      },
     ],
   },
   // {

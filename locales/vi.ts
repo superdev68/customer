@@ -157,6 +157,7 @@ const vi: { [key: string]: string } = {
   dinhthinhhr: "Đỉnh Thịnh HR",
   vieclamxanhgw: "Việc làm xanh",
   shipf: "Shipf",
+  nailRoom: "Nail Room",
   commonQuestions: "Câu hỏi thường gặp",
   privacy: "Chính sách bảo mật",
   shoppingGuide: "Hướng dẫn mua hàng",
