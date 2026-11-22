@@ -5,6 +5,7 @@ import { megaMenuActions } from "../../../store/megaMenu-slice";
 import { useLanguage } from "../../../hooks/useLanguage";
 import menuItems from "../../../mock/menuItems";
 import { HiChevronRight, HiChevronLeft } from "react-icons/hi";
+import { MdCategory } from "react-icons/md";
 import { IDropDown } from "../../../lib/types/dropDown";
 import { useRouter } from "next/router";
 import { useWindowDimensions } from "../../../hooks/useWindowDimensions";
@@ -30,6 +31,14 @@ const MenuItems: React.FC<Props> = (props) => {
   const { width } = useWindowDimensions();
   const ArrowDirection = locale === "en" ? HiChevronRight : HiChevronLeft;
 
+  const menuItemsFromStore = useSelector(
+    (state: any) => state.category?.menuItems
+  );
+  const itemsToRender =
+    menuItemsFromStore && menuItemsFromStore.length > 0
+      ? menuItemsFromStore
+      : menuItems;
+
   function onMenuItemClickHandler(
     productsGroup: IDropDown[] | undefined,
     category: string,
@@ -43,9 +52,13 @@ const MenuItems: React.FC<Props> = (props) => {
     (state: IActiveMenuItemRootState) =>
       state.activeMenuItem.activeMenuItemIndex
   );
+
   return (
     <ul className="rounded-lg">
-      {menuItems.map((item, index) => {
+      {itemsToRender.map((item: any, index: number) => {
+        const IconComponent = item.icon || MdCategory;
+        const categoryName = t[item.category] || item.title || item.category;
+
         return (
           <li
             className="py-3 md:py-3 transition-color duration-300 hover:text-palette-primary font-bold"
@@ -67,13 +80,13 @@ const MenuItems: React.FC<Props> = (props) => {
                   props.onMouseOver?.(item.productsGroup, index, item.category)
                 }
               >
-                <item.icon className="w-6 h-6 " />
+                <IconComponent className="w-6 h-6 " />
                 <div
                   className={`mx-4 grow ${
                     !item.productsGroup ? "text-gray-400 font-normal" : ""
                   }`}
                 >
-                  {t[item.category]}
+                  {categoryName}
                 </div>
                 {item.productsGroup ? (
                   <ArrowDirection style={{ fontSize: "1rem" }} />
@@ -102,13 +115,13 @@ const MenuItems: React.FC<Props> = (props) => {
                     )
                   }
                 >
-                  <item.icon className="w-6 h-6 " />
+                  <IconComponent className="w-6 h-6 " />
                   <div
                     className={`mx-4 grow ${
                       !item.productsGroup ? "text-gray-400 font-normal" : ""
                     }`}
                   >
-                    {t[item.category]}
+                    {categoryName}
                   </div>
                   {item.productsGroup ? (
                     <ArrowDirection style={{ fontSize: "1rem" }} />

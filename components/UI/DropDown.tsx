@@ -29,6 +29,9 @@ const DropDown = forwardRef<HTMLDivElement, Props>(({ dropDown }, ref) => {
     dispatch(sideNavBarActions.closeNavbar());
   };
 
+  const displayDropDownTitle =
+    t[`${dropDown.title}`] || (dropDown as any).displayTitle || dropDown.title;
+
   return (
     <div className="origin-top" ref={ref}>
       <div
@@ -36,7 +39,7 @@ const DropDown = forwardRef<HTMLDivElement, Props>(({ dropDown }, ref) => {
         onClick={() => setOpenDropDown((prevState) => !prevState)}
       >
         <h3 className="ltr:mr-3 rtl:ml-3 text-md font-bold grow">
-          {t[`${dropDown.title}`]}
+          {displayDropDownTitle}
         </h3>
         <ArrowDirection style={{ fontSize: "1.5rem" }} />
       </div>
@@ -62,6 +65,7 @@ const DropDown = forwardRef<HTMLDivElement, Props>(({ dropDown }, ref) => {
           `}
             >
               {dropDown.subtitles.map((item, index) => {
+                const displaySub = t[`${item}`] || item;
                 return (
                   <div
                     className="ltr:pl-6 rtl:pr-6 py-3"
@@ -72,7 +76,7 @@ const DropDown = forwardRef<HTMLDivElement, Props>(({ dropDown }, ref) => {
                       href={`/${activeMenuItemText}/${dropDown.title}/${item}`}
                     >
                       <a>
-                        <div onClick={closeNavbar}>{t[`${item}`]}</div>
+                        <div onClick={closeNavbar}>{displaySub}</div>
                       </a>
                     </Link>
                   </div>

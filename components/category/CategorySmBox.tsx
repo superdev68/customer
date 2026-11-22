@@ -16,6 +16,8 @@ const CategorySmBox: React.FC<Props> = ({
   href,
 }) => {
   const { t, locale } = useLanguage();
+  const displayTitle = t[`${categoryTitle}`] || categoryTitle;
+
   return (
     <Link href={`${href}`}>
       <a>
@@ -38,7 +40,7 @@ const CategorySmBox: React.FC<Props> = ({
             />
           </div>
           <h3 className="text-sm md:text-base font-bold mt-2">
-            {t[`${categoryTitle}`]}
+            {displayTitle}
           </h3>
         </div>
       </a>

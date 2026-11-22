@@ -40,30 +40,34 @@ const SubMenu: React.FC<Props> = ({ subMenuItems }) => {
       <div className="relative grow md:columns-[188px] xl:columns-3 xl:max-w-4xl    ">
         {subMenuItems && activeMenuItemText ? (
           <>
-            {subMenuItems.map((menuTitle, index) => {
+            {subMenuItems.map((menuTitle: any, index: number) => {
+              const displayTitle =
+                t[`${menuTitle.title}`] || menuTitle.displayTitle || menuTitle.title;
+
               return (
-                <div className="py-3" key={`${menuTitle}-${index}`}>
+                <div className="py-3" key={`${menuTitle.title || menuTitle}-${index}`}>
                   <Link href={`/${activeMenuItemText}/${menuTitle.title}`}>
                     <a
                       className="block text-sm rtl:ml-10 ltr:mr-10 font-bold px-2 ltr:border-l-4 rtl:border-r-4 border-palette-primary rounded-sm hover:text-palette-primary transition-color duration-300"
                       onClick={() => dispatch(megaMenuActions.closeMegaMenu())}
                     >
-                      {t[`${menuTitle.title}`]}
+                      {displayTitle}
                     </a>
                   </Link>
-                  {menuTitle.subtitles.map((subTitle, index) => {
+                  {menuTitle.subtitles?.map((subTitle: string, subIndex: number) => {
+                    const displaySubTitle = t[`${subTitle}`] || subTitle;
                     return (
                       <Link
                         href={`/${activeMenuItemText}/${menuTitle.title}/${subTitle}`}
-                        key={`${subTitle}-${index}`}
+                        key={`${subTitle}-${subIndex}`}
                       >
                         <a
-                          className="block py-2 hover:text-palette-primary transition-color duration-200"
+                          className="block py-2 ltr:pl-5 rtl:pr-5 hover:text-palette-primary transition-color duration-200"
                           onClick={() =>
                             dispatch(megaMenuActions.closeMegaMenu())
                           }
                         >
-                          {t[`${subTitle}`]}
+                          {displaySubTitle}
                         </a>
                       </Link>
                     );

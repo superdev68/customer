@@ -5,8 +5,10 @@ import dynamic from "next/dynamic";
 import { useDispatch } from "react-redux";
 import { specialOfferProductsActions } from "../store/specialOfferProducts-slice";
 import { newestProductsActions } from "../store/newestProduct-slice";
+import { categoryActions } from "../store/category-slice";
 
 import { getAllProducts } from "../services/productService";
+import { getAllCategories } from "../services/categoryService";
 
 import Benefits from "../components/Benefits";
 import Carousel from "../components/carousel";
@@ -17,13 +19,21 @@ const Brands = dynamic(() => import("../components/brands"));
 const Banners = dynamic(() => import("../components/banners"), { ssr: false });
 
 import { IProduct } from "../lib/types/products";
+import { ICategoryV2 } from "../lib/types/categories";
 import { newestProductsFn } from "../utilities/sortByTimeStamp";
 import ScrollReveal from "../components/animations/ScrollReveal";
 
-const Home: NextPage<{ products?: IProduct[] }> = ({ products: initialProducts = [] }) => {
+const Home: NextPage<{
+  products?: IProduct[];
+  categories?: ICategoryV2[];
+}> = ({ products: initialProducts = [], categories: initialCategories = [] }) => {
   const dispatch = useDispatch();
 
   useEffect(() => {
+    if (initialCategories.length > 0) {
+      dispatch(categoryActions.setCategories(initialCategories));
+    }
+
     if (initialProducts.length > 0) {
       const offersProducts = initialProducts.filter((item) => item.discount);
       dispatch(specialOfferProductsActions.addProducts(offersProducts));
@@ -44,10 +54,16 @@ const Home: NextPage<{ products?: IProduct[] }> = ({ products: initialProducts =
       }
     });
 
+    getAllCategories().then((latestCategories) => {
+      if (isMounted && latestCategories.length > 0) {
+        dispatch(categoryActions.setCategories(latestCategories));
+      }
+    });
+
     return () => {
       isMounted = false;
     };
-  }, [dispatch, initialProducts]);
+  }, [dispatch, initialProducts, initialCategories]);
 
   return (
     <div>
@@ -83,11 +99,15 @@ const Home: NextPage<{ products?: IProduct[] }> = ({ products: initialProducts =
 export default Home;
 
 export const getStaticProps = async () => {
-  const products = await getAllProducts();
+  const [products, categories] = await Promise.all([
+    getAllProducts(),
+    getAllCategories(),
+  ]);
 
   return {
     props: {
       products,
+      categories,
     },
     revalidate: 60,
   };

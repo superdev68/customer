@@ -226,5 +226,6 @@ export const getOrdersV2 = async (
 };
 
 export * from "./productService";
+export * from "./categoryService";
 
 export default api;
