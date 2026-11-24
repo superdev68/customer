@@ -1,11 +1,12 @@
 import React from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { useSelector } from "react-redux";
-import { categorySmContent } from "../../mock/category-sm";
 import CategorySmBox from "./CategorySmBox";
-import { categoryLgContent } from "../../mock/category-lg";
-import CategoryLgBox from "./CategoryLgBox";
 import SectionTitle from "../UI/SectionTitle";
 import { ICategoryV2 } from "../../lib/types/categories";
+import { getCategoryIcon } from "../../services/categoryService";
+import { useLanguage } from "../../hooks/useLanguage";
 
 const getIconAndBgcBySlug = (slug: string) => {
   const s = (slug || "").toLowerCase();
@@ -31,26 +32,19 @@ const getIconAndBgcBySlug = (slug: string) => {
 };
 
 const Category = () => {
+  const { t } = useLanguage();
   const categoriesFromApi = useSelector(
     (state: any) => state.category?.categories
   ) as ICategoryV2[] | undefined;
 
-  // Lấy các danh mục từ API nếu có, nếu chưa thì dùng mock
-  const smItems =
+  const rootCategories =
     categoriesFromApi && categoriesFromApi.length > 0
-      ? categoriesFromApi
-          .filter((c) => !c.parents || c.parents.length === 0)
-          .map((cat) => {
-            const slug = cat.slug?.current || cat.title.toLowerCase();
-            const { bgc, imgSrc } = getIconAndBgcBySlug(slug);
-            return {
-              bgc,
-              imgSrc,
-              categoryTitle: cat.title,
-              href: `/${slug}`,
-            };
-          })
-      : categorySmContent;
+      ? categoriesFromApi.filter((c) => !c.parents || c.parents.length === 0)
+      : [];
+
+  if (rootCategories.length === 0) {
+    return null;
+  }
 
   return (
     <div className="flex flex-col items-center my-4 md:my-8">
@@ -58,47 +52,66 @@ const Category = () => {
 
       {/* 📱 sm and md break point */}
       <div className="flex flex-wrap justify-around items-center lg:hidden">
-        {smItems.map((categoryItem) => {
+        {rootCategories.map((cat) => {
+          const slug = cat.slug?.current || cat.title.toLowerCase();
+          const { bgc, imgSrc } = getIconAndBgcBySlug(slug);
           return (
             <CategorySmBox
-              bgc={categoryItem.bgc}
-              imgSrc={categoryItem.imgSrc}
-              categoryTitle={categoryItem.categoryTitle}
-              href={categoryItem.href}
-              key={categoryItem.categoryTitle}
+              bgc={bgc}
+              imgSrc={imgSrc}
+              categoryTitle={cat.title}
+              href={`/${slug}`}
+              key={cat._id || cat.title}
             />
           );
         })}
       </div>
 
       {/* 💻lg break point */}
-      <div className="hidden lg:grid  gap-4 grid-rows-9 grid-cols-2 md:grid-cols-9 w-full xl:max-w-[2100px] mx-auto">
-        {categoryLgContent.map(
-          ({
-            name,
-            title,
-            description,
-            styles,
-            href,
-            imgSrc,
-            imgWidth,
-            imgHeight,
-          }) => {
-            return (
-              <CategoryLgBox
-                key={name}
-                name={name}
-                title={title}
-                description={description}
-                styles={styles}
-                href={href}
-                imgSrc={imgSrc}
-                imgWidth={imgWidth}
-                imgHeight={imgHeight}
-              />
-            );
-          }
-        )}
+      <div className="hidden lg:grid gap-6 grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 w-full xl:max-w-[2100px] mx-auto px-4">
+        {rootCategories.map((cat) => {
+          const slug = cat.slug?.current || cat.title.toLowerCase();
+          const { imgSrc } = getIconAndBgcBySlug(slug);
+          const Icon = getCategoryIcon(slug || cat.title);
+          const displayTitle = t[slug] || cat.title;
+
+          return (
+            <div
+              key={cat._id || cat.title}
+              className="flex flex-col justify-between p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 bg-palette-card border border-palette-side/10 group hover:-translate-y-1"
+            >
+              <div className="flex items-center justify-between mb-4">
+                <div className="w-14 h-14 rounded-xl flex items-center justify-center bg-palette-primary/10 text-palette-primary group-hover:bg-palette-primary group-hover:text-palette-side transition-colors duration-300">
+                  <Icon style={{ fontSize: "1.75rem" }} />
+                </div>
+                <div className="w-16 h-16 relative">
+                  <Image
+                    src={`/images/category-img/${imgSrc}`}
+                    alt={cat.title}
+                    width={64}
+                    height={64}
+                    objectFit="contain"
+                    className="drop-shadow-md group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-palette-base group-hover:text-palette-primary transition-colors">
+                  {displayTitle}
+                </h3>
+                <p className="text-xs text-palette-mute mt-1.5 line-clamp-2">
+                  {cat.description || t.seeAllProducts}
+                </p>
+                <Link href={`/${slug}`}>
+                  <a className="inline-flex items-center gap-2 text-xs font-semibold text-palette-primary mt-4 group/link">
+                    <span>{t.seeAllProducts}</span>
+                    <span className="transition-transform group-hover/link:translate-x-1">&rarr;</span>
+                  </a>
+                </Link>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

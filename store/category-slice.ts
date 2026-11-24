@@ -10,13 +10,12 @@ import {
   getCategoryTree,
   buildMenuItemsFromCategories,
 } from "../services/categoryService";
-import menuItemsMock from "../mock/menuItems";
 
 const initialState: ICategoryState = {
   categories: [],
   rootCategories: [],
   categoryTree: [],
-  menuItems: menuItemsMock as unknown as ICategoryMenuItem[],
+  menuItems: [],
   loading: false,
   error: null,
 };

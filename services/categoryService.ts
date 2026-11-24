@@ -5,7 +5,6 @@ import {
   ICategoryTreeNode,
   ICategoryMenuItem,
 } from "../lib/types/categories";
-import menuItemsMock from "../mock/menuItems";
 
 // Icons
 import { BsLaptop, BsBook } from "react-icons/bs";
@@ -192,7 +191,7 @@ export const buildMenuItemsFromCategories = (
   categories: ICategoryV2[]
 ): ICategoryMenuItem[] => {
   if (!categories || categories.length === 0) {
-    return menuItemsMock as unknown as ICategoryMenuItem[];
+    return [];
   }
 
   const tree = getCategoryTree(categories);
@@ -232,14 +231,6 @@ export const buildMenuItemsFromCategories = (
       description: rootNode.description,
       productsGroup,
     };
-  });
-
-  // Hợp nhất với menuItems gốc để giữ các mục đặc trưng nếu cần
-  const existingSlugs = new Set(dynamicMenu.map((m) => m.category.toLowerCase()));
-  (menuItemsMock as unknown as ICategoryMenuItem[]).forEach((mockItem) => {
-    if (!existingSlugs.has(mockItem.category.toLowerCase())) {
-      dynamicMenu.push(mockItem);
-    }
   });
 
   return dynamicMenu;

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
 import { megaMenuActions } from "../../../store/megaMenu-slice";
 import { useLanguage } from "../../../hooks/useLanguage";
-import menuItems from "../../../mock/menuItems";
 import { HiChevronRight, HiChevronLeft } from "react-icons/hi";
 import { MdCategory } from "react-icons/md";
 import { IDropDown } from "../../../lib/types/dropDown";
@@ -34,10 +33,7 @@ const MenuItems: React.FC<Props> = (props) => {
   const menuItemsFromStore = useSelector(
     (state: any) => state.category?.menuItems
   );
-  const itemsToRender =
-    menuItemsFromStore && menuItemsFromStore.length > 0
-      ? menuItemsFromStore
-      : menuItems;
+  const itemsToRender = menuItemsFromStore || [];
 
   function onMenuItemClickHandler(
     productsGroup: IDropDown[] | undefined,

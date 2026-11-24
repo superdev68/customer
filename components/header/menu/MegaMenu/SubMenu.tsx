@@ -22,11 +22,11 @@ const SubMenu: React.FC<Props> = ({ subMenuItems }) => {
   return (
     <div className="flex flex-col px-6 py-5 w-full">
       <div className="flex items-center hover:text-palette-primary transition-color duration-300">
-        {subMenuItems ? (
+        {activeMenuItemText ? (
           <>
             <Link href={`/${activeMenuItemText}`}>
               <a
-                className="block rtl:ml-4 lrt:mr-4 text-[16px] "
+                className="block rtl:ml-4 lrt:mr-4 text-[16px] font-medium"
                 onClick={() => dispatch(megaMenuActions.closeMegaMenu())}
               >
                 {t.seeAllProduct}
@@ -38,7 +38,7 @@ const SubMenu: React.FC<Props> = ({ subMenuItems }) => {
       </div>
       <br />
       <div className="relative grow md:columns-[188px] xl:columns-3 xl:max-w-4xl    ">
-        {subMenuItems && activeMenuItemText ? (
+        {subMenuItems && subMenuItems.length > 0 && activeMenuItemText ? (
           <>
             {subMenuItems.map((menuTitle: any, index: number) => {
               const displayTitle =

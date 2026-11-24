@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { activeMenuItemActions } from "../../../../store/activeMenuItem-slice";
-import menuItemsMock from "../../../../mock/menuItems";
 import MenuItems from "../../../UI/MenuItems/MenuItems";
 import { IDropDown } from "../../../../lib/types/dropDown";
 import SubMenu from "./SubMenu";
@@ -13,10 +12,7 @@ const MenusContainer = () => {
   const menuItemsFromStore = useSelector(
     (state: any) => state.category?.menuItems
   );
-  const currentMenuItems =
-    menuItemsFromStore && menuItemsFromStore.length > 0
-      ? menuItemsFromStore
-      : menuItemsMock;
+  const currentMenuItems = menuItemsFromStore || [];
 
   function activeItem(
     submenuList: IDropDown[] | undefined,
@@ -29,14 +25,24 @@ const MenusContainer = () => {
   }
 
   useEffect(() => {
-    if (currentMenuItems[0]?.productsGroup) {
-      setSubMenuItems(currentMenuItems[0].productsGroup);
+    if (currentMenuItems.length > 0) {
+      if (currentMenuItems[0]?.productsGroup) {
+        setSubMenuItems(currentMenuItems[0].productsGroup);
+      } else {
+        setSubMenuItems(undefined);
+      }
+      dispatch(activeMenuItemActions.setActiveMenuItemIndex(0));
+      dispatch(
+        activeMenuItemActions.setActiveMenuItemText(
+          currentMenuItems[0]?.category || ""
+        )
+      );
     }
     return () => {
       dispatch(activeMenuItemActions.setActiveMenuItemIndex(0));
       dispatch(
         activeMenuItemActions.setActiveMenuItemText(
-          currentMenuItems[0]?.category || "digital"
+          currentMenuItems[0]?.category || ""
         )
       );
     };

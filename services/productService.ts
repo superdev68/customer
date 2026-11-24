@@ -330,9 +330,15 @@ export const getNewestProducts = async (): Promise<IProduct[]> => {
 
 export const getProductsByCategory = async (category: string): Promise<IProduct[]> => {
   const products = await fetchProductsV2();
-  return products.filter(
-    (p) => p.category && p.category[0]?.toLowerCase() === category?.toLowerCase()
-  );
+  const cleanCat = (category || "").toLowerCase();
+  return products.filter((p) => {
+    if (!p.category) return false;
+    return (
+      p.category[0]?.toLowerCase() === cleanCat ||
+      p.category.some((c: string) => String(c).toLowerCase() === cleanCat) ||
+      String((p as any).categoryId || "").toLowerCase() === cleanCat
+    );
+  });
 };
 
 export const getProductsBySubCategory = async (
