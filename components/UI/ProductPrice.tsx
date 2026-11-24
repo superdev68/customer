@@ -13,7 +13,7 @@ interface Props {
 const ProductPrice: React.FC<Props> = ({
   price,
   discount,
-  isLargeSize = false,
+  isLargeSize = true,
   isInSlider,
 }) => {
   const { t, locale } = useLanguage();
@@ -23,7 +23,7 @@ const ProductPrice: React.FC<Props> = ({
 
   //style base on component position
   const textMainPriceSize = isLargeSize
-    ? "text-xl md:text-3xl"
+    ? "text-xl md:text-2xl"
     : "text-md md:text-lg";
   const textDiscountPriceSize = isLargeSize
     ? "text-md md:text-xl"
@@ -34,20 +34,19 @@ const ProductPrice: React.FC<Props> = ({
     <div>
       <div
         className={`flex rtl:justify-end rtl:self-end ltr:self-start text-left mt-2`}
-        // style={{ justifyContent }}
       >
         {discount ? (
           <div className="flex items-end flex-wrap" style={{ flexDirection }}>
             <span className="flex flex-col">
-              <del
-                className={`text-[#1dbfaf] dark:text-rose-200 md:text-sm ${textDiscountPriceSize}`}
-              >
+              <del className={`md:text-sm ${textDiscountPriceSize}`}>
                 {vndCurrencyFormat(price)}
+                <sup className="text-sm ml-0.5">đ</sup>
               </del>
               <ins
-                className={`font-bold self-end no-underline mt-1 ${textMainPriceSize}`}
+                className={`font-bold self-end no-underline mt-1 ${textMainPriceSize} text-[#1dbfaf] dark:text-rose-200`}
               >
                 {vndCurrencyFormat(discountPrice)}
+                <sup className="text-sm ml-0.5">đ</sup>
               </ins>
             </span>
             <span
@@ -60,12 +59,12 @@ const ProductPrice: React.FC<Props> = ({
         ) : (
           <div>
             {isInSlider ? <div className="h-[1.4rem]"></div> : null}{" "}
-            {/* ☝slider cards (.slick-slide=>Slider component) are float and because of that, they don't accept height so, for making cards the same height, I have to do this hack*/}
             <div
               className={`flex items-center ${textMainPriceSize} font-bold no-underline`}
               style={{ flexDirection }}
             >
               <span>{vndCurrencyFormat(price)}</span>
+              <sup className="text-sm ml-0.5">đ</sup>
             </div>
           </div>
         )}

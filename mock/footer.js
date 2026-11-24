@@ -1,5 +1,9 @@
-import { FaLinkedin, FaTwitterSquare, FaTelegramPlane } from "react-icons/fa";
-import { AiFillInstagram } from "react-icons/ai";
+import {
+  FaFacebookSquare,
+  FaLinkedin,
+  FaTwitterSquare,
+  FaTelegramPlane,
+} from "react-icons/fa";
 
 export const footerContent = [
   {
@@ -17,6 +21,10 @@ export const footerContent = [
         text: "contactUs",
         href: "/contact",
       },
+      {
+        text: "blog",
+        href: "#",
+      },
     ],
   },
   {
@@ -30,9 +38,16 @@ export const footerContent = [
         text: "privacy",
         href: "/privacy",
       },
+      {
+        text: "terms",
+        href: "#",
+      },
+      {
+        text: "orderingGuide",
+        href: "#",
+      },
     ],
   },
-  // check
   {
     title: "domain",
     subtitles: [
@@ -95,11 +110,6 @@ export const footerContent = [
 ];
 
 export const socialMedia = [
-  {
-    name: "instagram",
-    icon: AiFillInstagram,
-    href: "/",
-  },
   {
     name: "linkedin",
     icon: FaLinkedin,

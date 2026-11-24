@@ -34,7 +34,7 @@ const getIconAndBgcBySlug = (slug: string) => {
 const Category = () => {
   const { t } = useLanguage();
   const categoriesFromApi = useSelector(
-    (state: any) => state.category?.categories
+    (state: any) => state.category?.categories,
   ) as ICategoryV2[] | undefined;
 
   const rootCategories =
@@ -78,7 +78,7 @@ const Category = () => {
           return (
             <div
               key={cat._id || cat.title}
-              className="flex flex-col justify-between p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 bg-palette-card border border-palette-side/10 group hover:-translate-y-1"
+              className="flex flex-col justify-between p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 bg-palette-card group hover:-translate-y-1"
             >
               <div className="flex items-center justify-between mb-4">
                 <div className="w-14 h-14 rounded-xl flex items-center justify-center bg-palette-primary/10 text-palette-primary group-hover:bg-palette-primary group-hover:text-palette-side transition-colors duration-300">
@@ -105,7 +105,9 @@ const Category = () => {
                 <Link href={`/${slug}`}>
                   <a className="inline-flex items-center gap-2 text-xs font-semibold text-palette-primary mt-4 group/link">
                     <span>{t.seeAllProducts}</span>
-                    <span className="transition-transform group-hover/link:translate-x-1">&rarr;</span>
+                    <span className="transition-transform group-hover/link:translate-x-1">
+                      &rarr;
+                    </span>
                   </a>
                 </Link>
               </div>
