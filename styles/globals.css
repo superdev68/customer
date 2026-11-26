@@ -272,3 +272,72 @@ input::-webkit-credentials-auto-fill-button {
   visibility: hidden;
   display: none !important;
 }
+
+/* ================= BLOG RICH CONTENT TYPOGRAPHY ================= */
+.blog-rich-content h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  color: inherit;
+  line-height: 1.35;
+}
+
+.blog-rich-content h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: inherit;
+  line-height: 1.4;
+}
+
+.blog-rich-content p {
+  margin-bottom: 1.25rem;
+  line-height: 1.75;
+}
+
+.blog-rich-content ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.75;
+}
+
+.blog-rich-content ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.75;
+}
+
+.blog-rich-content li {
+  margin-bottom: 0.35rem;
+}
+
+.blog-rich-content img {
+  border-radius: 0.85rem;
+  margin: 1.5rem auto;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.08);
+}
+
+.blog-rich-content blockquote {
+  border-left: 4px solid #1dbfaf;
+  padding: 0.75rem 1.25rem;
+  margin: 1.5rem 0;
+  background-color: rgba(29, 191, 175, 0.06);
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-style: italic;
+}
+
+.blog-rich-content a {
+  color: #1dbfaf;
+  text-decoration: underline;
+}
+
+.blog-rich-content strong {
+  font-weight: 600;
+}

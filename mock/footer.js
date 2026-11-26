@@ -23,7 +23,7 @@ export const footerContent = [
       },
       {
         text: "blog",
-        href: "#",
+        href: "/blog",
       },
     ],
   },
