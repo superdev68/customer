@@ -101,6 +101,5 @@ export default menuItems;
 
 export const extraMenu = [
   { title: "offer", icon: AiOutlinePercentage, href: "/offers" },
-  { title: "bestSells", icon: RiFireLine, href: "/" },
   { title: "blog", icon: BsBook, href: "/blog" },
 ];

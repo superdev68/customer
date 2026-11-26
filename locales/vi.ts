@@ -21,7 +21,6 @@ const vi: { [key: string]: string } = {
   categories: "Danh mục",
   seeAllProduct: "Xem tất cả sản phẩm trong danh mục này",
   offer: "Ưu đãi và giảm giá",
-  bestSells: "Sản phẩm bán chạy nhất",
   mainMenu: "Menu chính",
   language: "Ngôn ngữ: ",
   en: "Tiếng Anh - En",
