@@ -1,4 +1,5 @@
 import { motion, type HTMLMotionProps } from "motion/react";
+import ScrollToTop from "../scrollToTop";
 
 interface Props extends HTMLMotionProps<"div"> {
   delay?: number;
@@ -43,6 +44,8 @@ export default function ScrollReveal({
       {...props}
     >
       {children}
+
+      <ScrollToTop />
     </motion.div>
   );
 }
