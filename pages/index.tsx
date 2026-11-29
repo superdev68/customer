@@ -9,6 +9,7 @@ import { categoryActions } from "../store/category-slice";
 
 import { getAllProducts } from "../services/productService";
 import { getAllCategories } from "../services/categoryService";
+import { getLatestBlogPosts } from "../services/blogService";
 
 import Benefits from "../components/Benefits";
 import Carousel from "../components/carousel";
@@ -16,17 +17,24 @@ const Offers = dynamic(() => import("../components/Offers/Offers"));
 const Category = dynamic(() => import("../components/category/Category"));
 const Newest = dynamic(() => import("../components/newest/Newest"));
 const Brands = dynamic(() => import("../components/brands"));
+const LatestBlog = dynamic(() => import("../components/latestBlog"));
 const Banners = dynamic(() => import("../components/banners"), { ssr: false });
 
 import { IProduct } from "../lib/types/products";
 import { ICategoryV2 } from "../lib/types/categories";
+import { IBlogPostSummary } from "../lib/types/blog";
 import { newestProductsFn } from "../utilities/sortByTimeStamp";
 import ScrollReveal from "../components/animations/ScrollReveal";
 
 const Home: NextPage<{
   products?: IProduct[];
   categories?: ICategoryV2[];
-}> = ({ products: initialProducts = [], categories: initialCategories = [] }) => {
+  blogPosts?: IBlogPostSummary[];
+}> = ({
+  products: initialProducts = [],
+  categories: initialCategories = [],
+  blogPosts: initialBlogPosts = [],
+}) => {
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -92,6 +100,10 @@ const Home: NextPage<{
       <ScrollReveal>
         <Brands />
       </ScrollReveal>
+
+      <ScrollReveal>
+        <LatestBlog initialPosts={initialBlogPosts} />
+      </ScrollReveal>
     </div>
   );
 };
@@ -99,15 +111,17 @@ const Home: NextPage<{
 export default Home;
 
 export const getStaticProps = async () => {
-  const [products, categories] = await Promise.all([
-    getAllProducts(),
-    getAllCategories(),
+  const [products, categories, blogPosts] = await Promise.all([
+    getAllProducts().catch(() => []),
+    getAllCategories().catch(() => []),
+    getLatestBlogPosts(8).catch(() => []),
   ]);
 
   return {
     props: {
       products,
       categories,
+      blogPosts,
     },
     revalidate: 60,
   };

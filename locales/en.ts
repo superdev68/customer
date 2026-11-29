@@ -479,5 +479,10 @@ const en: { [key: string]: string } = {
   pageLabel: "Page",
   prevPage: "Previous",
   nextPage: "Next",
+  latestBlogTitle: "Latest Blog Posts",
+  latestBlogSubtitle: "Stay updated with tech news, macOS optimization tips, and MacBook buying guides",
+  seeAllBlogs: "View All Articles",
+  readMore: "Read More",
+  readMinutesUnit: "min read",
 };
 export default en;

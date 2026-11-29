@@ -490,6 +490,11 @@ const vi: { [key: string]: string } = {
   pageLabel: "Trang",
   prevPage: "Trước",
   nextPage: "Sau",
+  latestBlogTitle: "Bài viết mới nhất",
+  latestBlogSubtitle: "Cập nhật tin tức công nghệ, mẹo tối ưu macOS và kinh nghiệm chọn mua MacBook mới nhất",
+  seeAllBlogs: "Xem tất cả bài viết",
+  readMore: "Đọc tiếp",
+  readMinutesUnit: "phút đọc",
 };
 
 export default vi;
