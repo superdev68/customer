@@ -62,21 +62,25 @@ const Brands = () => {
   };
 
   return (
-    <div className="p-1 my-4 md:my-8 text-center">
-      <SectionTitle title={"popularBrands"} />
-      <Slider {...settings}>
-        {brands.map((brandItem) => {
-          const imgSrc = brandItem.imageUrl || brandItem.imgSrc || "";
-          return (
-            <BrandBox
-              key={brandItem.id}
-              brandName={brandItem.name}
-              imageSrc={imgSrc}
-            />
-          );
-        })}
-      </Slider>
-    </div>
+    <>
+      {brands.length > 0 && (
+        <div className="p-1 my-4 md:my-8 text-center">
+          <SectionTitle title={"popularBrands"} />
+          <Slider {...settings}>
+            {brands.map((brandItem) => {
+              const imgSrc = brandItem.imageUrl || brandItem.imgSrc || "";
+              return (
+                <BrandBox
+                  key={brandItem.id}
+                  brandName={brandItem.name}
+                  imageSrc={imgSrc}
+                />
+              );
+            })}
+          </Slider>
+        </div>
+      )}
+    </>
   );
 };
 
