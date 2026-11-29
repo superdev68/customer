@@ -20,7 +20,6 @@ const en: { [key: string]: string } = {
   categories: "Categories",
   seeAllProduct: "See All product in this category",
   offer: "Offers and Discounts",
-  bestSells: "The Best-Sells",
   mainMenu: "Main Menu",
   language: "Language: ",
   en: "English - En",
