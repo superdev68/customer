@@ -7,7 +7,7 @@ import { getBrands } from "../../services/api";
 import { IBrand } from "../../lib/types/brand";
 
 const Brands = () => {
-  const [brands, setBrands] = useState<IBrand[]>(brandContent);
+  const [brands, setBrands] = useState<IBrand[]>([]);
 
   useEffect(() => {
     let isMounted = true;
