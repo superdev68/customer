@@ -21,6 +21,14 @@ const ProductPrice: React.FC<Props> = ({
     ? calculateDiscountPercentage(price, discount)
     : 0;
 
+  const displayPercent = discount
+    ? discount <= 100
+      ? discount
+      : price > 0
+      ? Math.min(100, Math.round((discount / price) * 100))
+      : 0
+    : 0;
+
   //style base on component position
   const textMainPriceSize = isLargeSize
     ? "text-xl md:text-2xl"
@@ -50,11 +58,11 @@ const ProductPrice: React.FC<Props> = ({
               </ins>
             </span>
             <span
-              className="text-green-800 dark:text-green-200 ml-1 text-[12px] inline-block"
+              className="text-green-800 dark:text-green-200 ml-1 text-[12px] inline-block font-semibold"
               style={{ direction: "ltr" }}
-            >{`(-%${
-              locale === "en" ? discount : changeNumbersFormatEnToVi(discount!)
-            })`}</span>
+            >{`(-${
+              locale === "en" ? displayPercent : changeNumbersFormatEnToVi(displayPercent)
+            }%)`}</span>
           </div>
         ) : (
           <div>
