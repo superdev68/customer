@@ -1,4 +1,4 @@
-import { BsLaptop, BsBook } from "react-icons/bs";
+import { BsLaptop, BsBook, BsTag } from "react-icons/bs";
 import { IoShirtOutline, IoShirtSharp } from "react-icons/io5";
 import { MdOutlineToys } from "react-icons/md";
 import { RiHeartPulseLine, RiFireLine } from "react-icons/ri";
@@ -101,5 +101,6 @@ export default menuItems;
 
 export const extraMenu = [
   { title: "offer", icon: AiOutlinePercentage, href: "/offers" },
+  { title: "pricing", icon: BsTag, href: "/pricing" },
   { title: "blog", icon: BsBook, href: "/blog" },
 ];
