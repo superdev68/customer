@@ -19,6 +19,7 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
     phone: "",
     message: "",
   });
+  const [fieldErrors, setFieldErrors] = useState<{ [key: string]: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState(externalError);
 
@@ -30,6 +31,13 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
       ...prev,
       [id]: value,
     }));
+    if (fieldErrors[id]) {
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next[id];
+        return next;
+      });
+    }
     if (errorMessage) setErrorMessage("");
   };
 
@@ -37,25 +45,40 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
     e.preventDefault();
 
     const { name, email, phone, message } = formData;
+    const errors: { [key: string]: string } = {};
 
-    if (!name.trim() || !email.trim() || !phone.trim() || !message.trim()) {
-      setErrorMessage(t.contactFillAllFields || "Vui lòng điền đầy đủ tất cả các trường.");
+    if (!name.trim()) {
+      errors.name = t.contactNameRequired || "Vui lòng nhập họ và tên.";
+    }
+
+    if (!email.trim()) {
+      errors.email = t.contactEmailRequired || "Vui lòng nhập email.";
+    } else {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email.trim())) {
+        errors.email = t.contactInvalidEmail || "Email không hợp lệ. Vui lòng kiểm tra lại.";
+      }
+    }
+
+    if (!phone.trim()) {
+      errors.phone = t.contactPhoneRequired || "Vui lòng nhập số điện thoại.";
+    } else {
+      const phoneClean = phone.replace(/[\s.-]/g, "");
+      if (!/^\d{9,12}$/.test(phoneClean)) {
+        errors.phone = t.contactInvalidPhone || "Số điện thoại không hợp lệ (cần từ 9 đến 12 chữ số).";
+      }
+    }
+
+    if (!message.trim()) {
+      errors.message = t.contactMessageRequired || "Vui lòng nhập nội dung liên hệ.";
+    }
+
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
       return;
     }
 
-    // Validate email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email.trim())) {
-      setErrorMessage(t.contactInvalidEmail || "Email không hợp lệ. Vui lòng kiểm tra lại.");
-      return;
-    }
-
-    // Validate phone number (ít nhất 9 ký tự số)
-    const phoneClean = phone.replace(/[\s.-]/g, "");
-    if (!/^\d{9,12}$/.test(phoneClean)) {
-      setErrorMessage(t.contactInvalidPhone || "Số điện thoại không hợp lệ (cần từ 9 đến 12 chữ số).");
-      return;
-    }
+    setFieldErrors({});
 
     try {
       setIsSubmitting(true);
@@ -84,6 +107,7 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
         phone: "",
         message: "",
       });
+      setFieldErrors({});
     } catch (err) {
       const errorText = getError(err);
       setErrorMessage(errorText || t.contactErrorToast || "Có lỗi xảy ra khi gửi liên hệ. Vui lòng thử lại sau.");
@@ -128,7 +152,7 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
             </div>
           </div>
 
-          <form onSubmit={onSubmitHandler}>
+          <form onSubmit={onSubmitHandler} noValidate>
             <div className="flex flex-col gap-4">
               {/* Name */}
               <div>
@@ -145,10 +169,18 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
                   value={formData.name}
                   onChange={handleChange}
                   placeholder={t.contactNamePlaceholder || "Nhập tên đầy đủ..."}
-                  required
                   disabled={isSubmitting}
-                  className="w-full h-12 py-2 px-4 rounded-lg bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 border border-transparent focus:border-palette-primary focus:outline-none transition-colors disabled:opacity-60"
+                  className={`w-full h-12 py-2 px-4 rounded-lg bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 border transition-colors disabled:opacity-60 focus:outline-none ${
+                    fieldErrors.name
+                      ? "border-red-500 focus:border-red-500"
+                      : "border-transparent focus:border-palette-primary"
+                  }`}
                 />
+                {fieldErrors.name && (
+                  <span className="text-xs text-red-500 mt-1 block font-medium">
+                    {fieldErrors.name}
+                  </span>
+                )}
               </div>
 
               <div>
@@ -165,10 +197,18 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
                   value={formData.email}
                   onChange={handleChange}
                   placeholder={t.contactEmailPlaceholder || "Nhập email..."}
-                  required
                   disabled={isSubmitting}
-                  className="w-full h-12 py-2 px-4 rounded-lg bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 border border-transparent focus:border-palette-primary focus:outline-none transition-colors disabled:opacity-60"
+                  className={`w-full h-12 py-2 px-4 rounded-lg bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 border transition-colors disabled:opacity-60 focus:outline-none ${
+                    fieldErrors.email
+                      ? "border-red-500 focus:border-red-500"
+                      : "border-transparent focus:border-palette-primary"
+                  }`}
                 />
+                {fieldErrors.email && (
+                  <span className="text-xs text-red-500 mt-1 block font-medium">
+                    {fieldErrors.email}
+                  </span>
+                )}
               </div>
 
               <div>
@@ -185,10 +225,18 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
                   value={formData.phone}
                   onChange={handleChange}
                   placeholder={t.contactPhonePlaceholder || "Nhập số điện thoại..."}
-                  required
                   disabled={isSubmitting}
-                  className="w-full h-12 py-2 px-4 rounded-lg bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 border border-transparent focus:border-palette-primary focus:outline-none transition-colors disabled:opacity-60"
+                  className={`w-full h-12 py-2 px-4 rounded-lg bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 border transition-colors disabled:opacity-60 focus:outline-none ${
+                    fieldErrors.phone
+                      ? "border-red-500 focus:border-red-500"
+                      : "border-transparent focus:border-palette-primary"
+                  }`}
                 />
+                {fieldErrors.phone && (
+                  <span className="text-xs text-red-500 mt-1 block font-medium">
+                    {fieldErrors.phone}
+                  </span>
+                )}
               </div>
 
               <div>
@@ -205,10 +253,18 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
                   value={formData.message}
                   onChange={handleChange}
                   placeholder={t.contactMessagePlaceholder || "Nhập nội dung liên hệ..."}
-                  required
                   disabled={isSubmitting}
-                  className="w-full px-4 py-3 rounded-lg bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 resize-none border border-transparent focus:border-palette-primary focus:outline-none transition-colors disabled:opacity-60"
+                  className={`w-full px-4 py-3 rounded-lg bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 resize-none border transition-colors disabled:opacity-60 focus:outline-none ${
+                    fieldErrors.message
+                      ? "border-red-500 focus:border-red-500"
+                      : "border-transparent focus:border-palette-primary"
+                  }`}
                 />
+                {fieldErrors.message && (
+                  <span className="text-xs text-red-500 mt-1 block font-medium">
+                    {fieldErrors.message}
+                  </span>
+                )}
               </div>
             </div>
 
