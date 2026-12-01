@@ -115,6 +115,11 @@ export const submitContact = async (data: IContactPayload): Promise<IContact> =>
   return response.data;
 };
 
+export const getContactServices = async () => {
+  const response = await api.get("/contacts/services");
+  return response.data;
+};
+
 export const getBrands = async (activeOnly = true): Promise<IBrand[]> => {
   const response = await api.get<IBrand[]>("/brands", {
     params: activeOnly ? { active: true } : {},

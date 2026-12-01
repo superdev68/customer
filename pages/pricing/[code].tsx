@@ -2,33 +2,33 @@ import React, { useEffect, useState } from "react";
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { getPricingTableBySlug } from "../../services/pricingService";
-import { IPricingTableDetail } from "../../lib/types/pricing";
+import { getPricingTableByCode } from "../../services/pricingService";
+import { IPricingTable } from "../../lib/types/pricing";
 import PricingView from "../../components/pricing/PricingView";
 
-const PricingDetailPage: React.FC = () => {
+const PricingByCodePage: React.FC = () => {
   const router = useRouter();
-  const { slug } = router.query;
+  const { code } = router.query;
 
-  const [table, setTable] = useState<IPricingTableDetail | null>(null);
+  const [table, setTable] = useState<IPricingTable | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!router.isReady || typeof slug !== "string") return;
+    if (!router.isReady || typeof code !== "string") return;
     setLoading(true);
     setError(null);
-    getPricingTableBySlug(slug)
-      .then((data) => setTable(data))
+    getPricingTableByCode(code)
+      .then((res) => setTable(res))
       .catch(() => setError("Không tìm thấy bảng giá yêu cầu."))
       .finally(() => setLoading(false));
-  }, [router.isReady, slug]);
+  }, [router.isReady, code]);
 
   return (
     <>
       <Head>
-        <title>{table ? `${table.title} | BanMacbook` : "Bảng giá | BanMacbook"}</title>
-        {table?.subtitle && <meta name="description" content={table.subtitle} />}
+        <title>{table ? `${table.name} | BanMacbook` : "Bảng giá | BanMacbook"}</title>
+        {table?.description && <meta name="description" content={table.description} />}
       </Head>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
@@ -43,7 +43,7 @@ const PricingDetailPage: React.FC = () => {
           {table && (
             <>
               <span>/</span>
-              <span className="text-palette-base font-medium">{table.title}</span>
+              <span className="text-palette-base font-medium">{table.name}</span>
             </>
           )}
         </nav>
@@ -71,4 +71,4 @@ const PricingDetailPage: React.FC = () => {
   );
 };
 
-export default PricingDetailPage;
+export default PricingByCodePage;

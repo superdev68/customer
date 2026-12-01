@@ -10,6 +10,7 @@ import { categoryActions } from "../store/category-slice";
 import { getAllProducts } from "../services/productService";
 import { getAllCategories } from "../services/categoryService";
 import { getLatestBlogPosts } from "../services/blogService";
+import { getPricingTables } from "../services/pricingService";
 
 import Benefits from "../components/Benefits";
 import Carousel from "../components/carousel";
@@ -18,11 +19,13 @@ const Category = dynamic(() => import("../components/category/Category"));
 const Newest = dynamic(() => import("../components/newest/Newest"));
 const Brands = dynamic(() => import("../components/brands"));
 const LatestBlog = dynamic(() => import("../components/latestBlog"));
+const PricingSection = dynamic(() => import("../components/pricing/PricingSection"));
 const Banners = dynamic(() => import("../components/banners"), { ssr: false });
 
 import { IProduct } from "../lib/types/products";
 import { ICategoryV2 } from "../lib/types/categories";
 import { IBlogPostSummary } from "../lib/types/blog";
+import { IPricingTable } from "../lib/types/pricing";
 import { newestProductsFn } from "../utilities/sortByTimeStamp";
 import ScrollReveal from "../components/animations/ScrollReveal";
 
@@ -30,10 +33,12 @@ const Home: NextPage<{
   products?: IProduct[];
   categories?: ICategoryV2[];
   blogPosts?: IBlogPostSummary[];
+  pricingTables?: IPricingTable[];
 }> = ({
   products: initialProducts = [],
   categories: initialCategories = [],
   blogPosts: initialBlogPosts = [],
+  pricingTables: initialPricingTables = [],
 }) => {
   const dispatch = useDispatch();
 
@@ -104,6 +109,10 @@ const Home: NextPage<{
       <ScrollReveal>
         <LatestBlog initialPosts={initialBlogPosts} />
       </ScrollReveal>
+
+      <ScrollReveal>
+        <PricingSection initialTables={initialPricingTables} />
+      </ScrollReveal>
     </div>
   );
 };
@@ -111,10 +120,11 @@ const Home: NextPage<{
 export default Home;
 
 export const getStaticProps = async () => {
-  const [products, categories, blogPosts] = await Promise.all([
+  const [products, categories, blogPosts, pricingTables] = await Promise.all([
     getAllProducts().catch(() => []),
     getAllCategories().catch(() => []),
     getLatestBlogPosts(8).catch(() => []),
+    getPricingTables().catch(() => []),
   ]);
 
   return {
@@ -122,6 +132,7 @@ export const getStaticProps = async () => {
       products,
       categories,
       blogPosts,
+      pricingTables,
     },
     revalidate: 60,
   };
