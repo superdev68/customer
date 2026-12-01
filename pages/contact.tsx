@@ -39,6 +39,13 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
       ...prev,
       [id]: value,
     }));
+    if (fieldErrors[id]) {
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next[id];
+        return next;
+      });
+    }
     if (errorMessage) setErrorMessage("");
   };
 
@@ -111,6 +118,7 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
         message: "",
         serviceIds: [],
       });
+      setFieldErrors({});
     } catch (err) {
       const errorText = getError(err);
       setErrorMessage(errorText || t.contactErrorToast || "Có lỗi xảy ra khi gửi liên hệ. Vui lòng thử lại sau.");
@@ -152,7 +160,7 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
             </div>
           </div>
 
-          <form onSubmit={onSubmitHandler}>
+          <form onSubmit={onSubmitHandler} noValidate>
             <div className="flex flex-col gap-4">
               {/* Họ tên & Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -263,10 +271,14 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
                   value={formData.message}
                   onChange={handleChange}
                   placeholder={t.contactMessagePlaceholder || "Nhập nội dung liên hệ..."}
-                  required
                   disabled={isSubmitting}
                   className="w-full px-4 py-3 rounded-xl bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 resize-none border border-transparent focus:border-palette-primary focus:outline-none transition-colors disabled:opacity-60"
                 />
+                {fieldErrors.message && (
+                  <span className="text-xs text-red-500 mt-1 block font-medium">
+                    {fieldErrors.message}
+                  </span>
+                )}
               </div>
             </div>
 
