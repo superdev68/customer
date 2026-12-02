@@ -5,7 +5,6 @@ import Logo from "./Logo";
 import Settings from "./Settings";
 import SearchBar from "./SearchBar";
 import CartIcon from "../cart/CartIcon";
-import Language from "./language/Language";
 
 const UserBox = dynamic(() => import("./user"), {
   ssr: false,
@@ -25,7 +24,6 @@ const index = () => {
           </div>
           <Settings /> {/* 👈settings: md:hidden */}
           <div className="hidden md:flex md:items-center md:justify-between">
-            <Language />
             <Theme />
           </div>
         </div>

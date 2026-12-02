@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Shield body -->
+  <path d="M32 7L12 15V31C12 44.5 20.5 54.5 32 58C43.5 54.5 52 44.5 52 31V15L32 7Z" fill="#F1F5F9" stroke="#2B2D42" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Inner red shield highlight -->
+  <path d="M32 12.5L17 18.5V31C17 41.2 23.4 49 32 52.2C40.6 49 47 41.2 47 31V18.5L32 12.5Z" fill="#FEE2E2"/>
+  <!-- Headset arc inside -->
+  <path d="M22 33V31C22 25.4772 26.4772 21 32 21C37.5228 21 42 25.4772 42 31V33" stroke="#2B2D42" stroke-width="3" stroke-linecap="round"/>
+  <!-- Ear cups -->
+  <rect x="19" y="31" width="5" height="10" rx="2.5" fill="#EF4444" stroke="#2B2D42" stroke-width="2"/>
+  <rect x="40" y="31" width="5" height="10" rx="2.5" fill="#EF4444" stroke="#2B2D42" stroke-width="2"/>
+  <!-- Checkmark / 24-7 emblem -->
+  <path d="M27.5 34.5L30.8 37.8L37 31" stroke="#EF4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mic line -->
+  <path d="M42 41C42 44 39 45.5 35 45.5" stroke="#2B2D42" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="34" cy="45.5" r="2" fill="#2B2D42"/>
+</svg>

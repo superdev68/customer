@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <!-- Browser window -->
+  <rect x="6" y="10" width="46" height="36" rx="5" fill="#F1F5F9" stroke="#2B2D42" stroke-width="2.5"/>
+  <path d="M6 15C6 12.2386 8.23858 10 11 10H47C49.7614 10 52 12.2386 52 15V20H6V15Z" fill="#2B2D42"/>
+  <circle cx="12" cy="15" r="1.8" fill="#EF4444"/>
+  <circle cx="18" cy="15" r="1.8" fill="#F59E0B"/>
+  <circle cx="24" cy="15" r="1.8" fill="#22C55E"/>
+  <!-- Rising SEO bars -->
+  <rect x="13" y="34" width="5" height="7" rx="1.5" fill="#94A3B8"/>
+  <rect x="21" y="29" width="5" height="12" rx="1.5" fill="#64748B"/>
+  <rect x="29" y="24" width="5" height="17" rx="1.5" fill="#EF4444"/>
+  <!-- Magnifying glass -->
+  <circle cx="44" cy="40" r="11" fill="#FFFFFF" stroke="#2B2D42" stroke-width="3"/>
+  <circle cx="44" cy="40" r="6.5" fill="#FEE2E2"/>
+  <path d="M40.5 40.5L43 43L47.5 37.5" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 48L58 54" stroke="#2B2D42" stroke-width="4" stroke-linecap="round"/>
+</svg>
