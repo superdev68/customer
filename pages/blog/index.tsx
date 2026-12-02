@@ -79,7 +79,7 @@ const BlogIndexPage: NextPage = () => {
       tag: tg,
       keyword: kw,
       page: Math.max(0, pg),
-      size: 9,
+      size: 8,
     })
       .then((data) => setPostsData(data))
       .catch((err) => console.error("Error loading posts:", err))
