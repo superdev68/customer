@@ -8,7 +8,7 @@ if (!buffer.SlowBuffer) {
 const nextConfig = {
   reactStrictMode: true,
   i18n: {
-    locales: ["vi", "en"],
+    locales: ["vi"],
     defaultLocale: "vi",
     localeDetection: false,
   },

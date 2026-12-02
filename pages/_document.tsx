@@ -1,7 +1,7 @@
 import { Html, Head, Main, NextScript } from "next/document";
 export default function Document() {
   return (
-    <Html>
+    <Html lang="vi" dir="ltr">
       <Head>
         <meta
           name="description"
