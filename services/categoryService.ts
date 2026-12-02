@@ -1,4 +1,5 @@
 import api from "./api";
+import mockMenuItems from "../mock/menuItems";
 import {
   ICategoryV2,
   ICategoryListV2Response,
@@ -191,7 +192,7 @@ export const buildMenuItemsFromCategories = (
   categories: ICategoryV2[]
 ): ICategoryMenuItem[] => {
   if (!categories || categories.length === 0) {
-    return [];
+    return mockMenuItems as ICategoryMenuItem[];
   }
 
   const tree = getCategoryTree(categories);
