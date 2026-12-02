@@ -147,6 +147,7 @@ const vi: { [key: string]: string } = {
   aboutUs: "Về chúng tôi",
   contactUs: "Liên hệ",
   blog: "Tin tức & Blog",
+  pricing: "Bảng giá",
   customerServices: "Dịch vụ khách hàng",
   domain: "Tên miền",
   matbao: "Mắt bão",

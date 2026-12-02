@@ -146,6 +146,7 @@ const en: { [key: string]: string } = {
   aboutUs: "About Us",
   contactUs: "Contact Us",
   blog: "News & Blog",
+  pricing: "Pricing",
   customerServices: "Customer Services",
   domain: "Domains",
   tenten: "Tenten",

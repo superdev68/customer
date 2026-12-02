@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { submitContact } from "../services/api";
-import { IContactPayload } from "../lib/types/contact";
+import { getContactServices, submitContact } from "../services/api";
+import { IContactPayload, IContactService } from "../lib/types/contact";
 import { getError } from "../utilities/error";
 import { useLanguage } from "../hooks/useLanguage";
 
@@ -15,13 +15,21 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
 
   const [formData, setFormData] = useState<IContactPayload>({
     name: "",
+    companyName: "",
     email: "",
     phone: "",
     message: "",
+    serviceIds: [],
   });
-  const [fieldErrors, setFieldErrors] = useState<{ [key: string]: string }>({});
+  const [services, setServices] = useState<IContactService[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState(externalError);
+
+  useEffect(() => {
+    getContactServices()
+      .then((res) => setServices(Array.isArray(res) ? res : []))
+      .catch(() => setServices([]));
+  }, []);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -41,71 +49,74 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
     if (errorMessage) setErrorMessage("");
   };
 
+  const toggleService = (serviceId: number) => {
+    setFormData((prev) => {
+      const current = prev.serviceIds || [];
+      const exists = current.includes(serviceId);
+      return {
+        ...prev,
+        serviceIds: exists
+          ? current.filter((id) => id !== serviceId)
+          : [...current, serviceId],
+      };
+    });
+    if (errorMessage) setErrorMessage("");
+  };
+
   const onSubmitHandler = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const { name, email, phone, message } = formData;
-    const errors: { [key: string]: string } = {};
+    const { name, companyName, email, phone, message, serviceIds = [] } = formData;
 
-    if (!name.trim()) {
-      errors.name = t.contactNameRequired || "Vui lòng nhập họ và tên.";
-    }
-
-    if (!email.trim()) {
-      errors.email = t.contactEmailRequired || "Vui lòng nhập email.";
-    } else {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email.trim())) {
-        errors.email = t.contactInvalidEmail || "Email không hợp lệ. Vui lòng kiểm tra lại.";
-      }
-    }
-
-    if (!phone.trim()) {
-      errors.phone = t.contactPhoneRequired || "Vui lòng nhập số điện thoại.";
-    } else {
-      const phoneClean = phone.replace(/[\s.-]/g, "");
-      if (!/^\d{9,12}$/.test(phoneClean)) {
-        errors.phone = t.contactInvalidPhone || "Số điện thoại không hợp lệ (cần từ 9 đến 12 chữ số).";
-      }
-    }
-
-    if (!message.trim()) {
-      errors.message = t.contactMessageRequired || "Vui lòng nhập nội dung liên hệ.";
-    }
-
-    if (Object.keys(errors).length > 0) {
-      setFieldErrors(errors);
+    if (!name.trim() || !email.trim() || !phone.trim() || !message.trim()) {
+      setErrorMessage(t.contactFillAllFields || "Vui lòng điền đầy đủ các trường bắt buộc.");
       return;
     }
 
-    setFieldErrors({});
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email.trim())) {
+      setErrorMessage(t.contactInvalidEmail || "Email không hợp lệ. Vui lòng kiểm tra lại.");
+      return;
+    }
+
+    const phoneClean = phone.replace(/[\s.-]/g, "");
+    if (!/^\d{9,12}$/.test(phoneClean)) {
+      setErrorMessage(t.contactInvalidPhone || "Số điện thoại không hợp lệ (cần từ 9 đến 12 chữ số).");
+      return;
+    }
+
+    if (services.length > 0 && serviceIds.length === 0) {
+      setErrorMessage("Vui lòng chọn ít nhất một dịch vụ cần tư vấn.");
+      return;
+    }
+
+    const payload: IContactPayload = {
+      name: name.trim(),
+      companyName: companyName?.trim() || undefined,
+      email: email.trim(),
+      phone: phone.trim(),
+      message: message.trim(),
+      serviceIds,
+    };
 
     try {
       setIsSubmitting(true);
       setErrorMessage("");
 
       if (submitHandler) {
-        await submitHandler({
-          name: name.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
-          message: message.trim(),
-        });
+        await submitHandler(payload);
       } else {
-        await submitContact({
-          name: name.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
-          message: message.trim(),
-        });
+        await submitContact(payload);
       }
 
       toast.success(t.contactSuccessToast || "Gửi thông tin liên hệ thành công! Chúng mình sẽ phản hồi bạn sớm nhất.");
       setFormData({
         name: "",
+        companyName: "",
         email: "",
         phone: "",
         message: "",
+        serviceIds: [],
       });
       setFieldErrors({});
     } catch (err) {
@@ -119,7 +130,6 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
 
   return (
     <div className="w-full px-5 py-4">
-      {/* Title */}
       <h2 className="text-lg md:text-2xl font-bold">{t.contactTitle || "Liên hệ"}</h2>
 
       <p className="mt-8 mb-8 text-sm leading-6 max-w-[850px]">
@@ -127,11 +137,9 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
           "Banmackbook luôn lắng nghe và tiếp nhận mọi ý kiến đóng góp của bạn. Hãy liên hệ với chúng mình bằng cách điền thông tin vào form dưới đây. Chúng mình sẽ phản hồi bạn trong thời gian sớm nhất."}
       </p>
 
-      {/* Main content */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20">
-        {/* Left content */}
         <div>
-          <div className="flex flex-col gap-4 mb-14 text-sm">
+          <div className="flex flex-col gap-4 mb-10 text-sm">
             <div>
               <i className="fa-solid fa-house w-3"></i>
               <span>{t.contactAddress || "Số 8, ngõ 355/82 Xuân Đỉnh, Bắc Từ Liêm, Hà Nội"}</span>
@@ -154,99 +162,109 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
 
           <form onSubmit={onSubmitHandler} noValidate>
             <div className="flex flex-col gap-4">
-              {/* Name */}
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-bold mb-1.5"
-                >
-                  {t.contactFullName || "Họ và tên"}
-                </label>
+              {/* Họ tên & Email */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="name" className="block text-sm font-bold mb-1.5">
+                    {t.contactFullName || "Họ và tên"} <span className="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder={t.contactNamePlaceholder || "Nhập tên đầy đủ..."}
+                    required
+                    disabled={isSubmitting}
+                    className="w-full h-12 py-2 px-4 rounded-xl bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 border border-transparent focus:border-palette-primary focus:outline-none transition-colors disabled:opacity-60"
+                  />
+                </div>
 
-                <input
-                  type="text"
-                  id="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder={t.contactNamePlaceholder || "Nhập tên đầy đủ..."}
-                  disabled={isSubmitting}
-                  className={`w-full h-12 py-2 px-4 rounded-lg bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 border transition-colors disabled:opacity-60 focus:outline-none ${
-                    fieldErrors.name
-                      ? "border-red-500 focus:border-red-500"
-                      : "border-transparent focus:border-palette-primary"
-                  }`}
-                />
-                {fieldErrors.name && (
-                  <span className="text-xs text-red-500 mt-1 block font-medium">
-                    {fieldErrors.name}
-                  </span>
-                )}
+                <div>
+                  <label htmlFor="email" className="block text-sm font-bold mb-1.5">
+                    {t.contactEmail || "Email"} <span className="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder={t.contactEmailPlaceholder || "Nhập email..."}
+                    required
+                    disabled={isSubmitting}
+                    className="w-full h-12 py-2 px-4 rounded-xl bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 border border-transparent focus:border-palette-primary focus:outline-none transition-colors disabled:opacity-60"
+                  />
+                </div>
               </div>
 
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-bold mb-1.5"
-                >
-                  {t.contactEmail || "Email"}
-                </label>
+              {/* Doanh nghiệp/ brand & Số điện thoại */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="companyName" className="block text-sm font-bold mb-1.5">
+                    Doanh nghiệp/ brand
+                  </label>
+                  <input
+                    type="text"
+                    id="companyName"
+                    value={formData.companyName || ""}
+                    onChange={handleChange}
+                    placeholder="Nhập tên doanh nghiệp"
+                    disabled={isSubmitting}
+                    className="w-full h-12 py-2 px-4 rounded-xl bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 border border-transparent focus:border-palette-primary focus:outline-none transition-colors disabled:opacity-60"
+                  />
+                </div>
 
-                <input
-                  type="email"
-                  id="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder={t.contactEmailPlaceholder || "Nhập email..."}
-                  disabled={isSubmitting}
-                  className={`w-full h-12 py-2 px-4 rounded-lg bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 border transition-colors disabled:opacity-60 focus:outline-none ${
-                    fieldErrors.email
-                      ? "border-red-500 focus:border-red-500"
-                      : "border-transparent focus:border-palette-primary"
-                  }`}
-                />
-                {fieldErrors.email && (
-                  <span className="text-xs text-red-500 mt-1 block font-medium">
-                    {fieldErrors.email}
-                  </span>
-                )}
+                <div>
+                  <label htmlFor="phone" className="block text-sm font-bold mb-1.5">
+                    {t.contactPhone || "Số điện thoại"} <span className="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder={t.contactPhonePlaceholder || "Nhập số điện thoại"}
+                    required
+                    disabled={isSubmitting}
+                    className="w-full h-12 py-2 px-4 rounded-xl bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 border border-transparent focus:border-palette-primary focus:outline-none transition-colors disabled:opacity-60"
+                  />
+                </div>
               </div>
 
+              {/* Dịch vụ cần tư vấn */}
+              {services.length > 0 && (
+                <div>
+                  <label className="block text-sm font-bold mb-2.5">
+                    Dịch vụ cần tư vấn <span className="text-rose-500">*</span>
+                  </label>
+                  <div className="flex flex-wrap gap-2.5">
+                    {services.map((service) => {
+                      const isSelected = (formData.serviceIds || []).includes(service.id);
+                      return (
+                        <button
+                          key={service.id}
+                          type="button"
+                          disabled={isSubmitting}
+                          onClick={() => toggleService(service.id)}
+                          className={`px-4 py-2 rounded-full text-sm font-medium border transition-all duration-150 ${
+                            isSelected
+                              ? "bg-[#1dbfaf] text-white border-[#1dbfaf] shadow-sm"
+                              : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-gray-300 dark:border-slate-600 hover:border-[#1dbfaf] hover:text-[#1dbfaf]"
+                          }`}
+                        >
+                          {service.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Nội dung */}
               <div>
-                <label
-                  htmlFor="phone"
-                  className="block text-sm font-bold mb-1.5"
-                >
-                  {t.contactPhone || "Điện thoại"}
+                <label htmlFor="message" className="block text-sm font-bold mb-1.5">
+                  {t.contactMessage || "Nội dung"} <span className="text-rose-500">*</span>
                 </label>
-
-                <input
-                  type="tel"
-                  id="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  placeholder={t.contactPhonePlaceholder || "Nhập số điện thoại..."}
-                  disabled={isSubmitting}
-                  className={`w-full h-12 py-2 px-4 rounded-lg bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 border transition-colors disabled:opacity-60 focus:outline-none ${
-                    fieldErrors.phone
-                      ? "border-red-500 focus:border-red-500"
-                      : "border-transparent focus:border-palette-primary"
-                  }`}
-                />
-                {fieldErrors.phone && (
-                  <span className="text-xs text-red-500 mt-1 block font-medium">
-                    {fieldErrors.phone}
-                  </span>
-                )}
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-bold mb-1.5"
-                >
-                  {t.contactMessage || "Nội dung"}
-                </label>
-
                 <textarea
                   id="message"
                   rows={3}
@@ -254,11 +272,7 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
                   onChange={handleChange}
                   placeholder={t.contactMessagePlaceholder || "Nhập nội dung liên hệ..."}
                   disabled={isSubmitting}
-                  className={`w-full px-4 py-3 rounded-lg bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 resize-none border transition-colors disabled:opacity-60 focus:outline-none ${
-                    fieldErrors.message
-                      ? "border-red-500 focus:border-red-500"
-                      : "border-transparent focus:border-palette-primary"
-                  }`}
+                  className="w-full px-4 py-3 rounded-xl bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 resize-none border border-transparent focus:border-palette-primary focus:outline-none transition-colors disabled:opacity-60"
                 />
                 {fieldErrors.message && (
                   <span className="text-xs text-red-500 mt-1 block font-medium">
