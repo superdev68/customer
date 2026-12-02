@@ -11,6 +11,7 @@ import { getAllProducts } from "../services/productService";
 import { getAllCategories } from "../services/categoryService";
 import { getLatestBlogPosts } from "../services/blogService";
 import { getPricingTables } from "../services/pricingService";
+import { getBanners } from "../services/api";
 
 import Benefits from "../components/Benefits";
 import Carousel from "../components/carousel";
@@ -26,6 +27,7 @@ import { IProduct } from "../lib/types/products";
 import { ICategoryV2 } from "../lib/types/categories";
 import { IBlogPostSummary } from "../lib/types/blog";
 import { IPricingTable } from "../lib/types/pricing";
+import { IBanner } from "../lib/types/banner";
 import { newestProductsFn } from "../utilities/sortByTimeStamp";
 import ScrollReveal from "../components/animations/ScrollReveal";
 
@@ -34,11 +36,13 @@ const Home: NextPage<{
   categories?: ICategoryV2[];
   blogPosts?: IBlogPostSummary[];
   pricingTables?: IPricingTable[];
+  banners?: IBanner[];
 }> = ({
   products: initialProducts = [],
   categories: initialCategories = [],
   blogPosts: initialBlogPosts = [],
   pricingTables: initialPricingTables = [],
+  banners: initialBanners = [],
 }) => {
   const dispatch = useDispatch();
 
@@ -80,7 +84,7 @@ const Home: NextPage<{
 
   return (
     <div>
-      <Carousel />
+      <Carousel initialBanners={initialBanners} />
 
       <ScrollReveal>
         <Benefits />
@@ -120,11 +124,12 @@ const Home: NextPage<{
 export default Home;
 
 export const getStaticProps = async () => {
-  const [products, categories, blogPosts, pricingTables] = await Promise.all([
+  const [products, categories, blogPosts, pricingTables, banners] = await Promise.all([
     getAllProducts().catch(() => []),
     getAllCategories().catch(() => []),
     getLatestBlogPosts(8).catch(() => []),
     getPricingTables().catch(() => []),
+    getBanners(true).catch(() => []),
   ]);
 
   return {
@@ -133,6 +138,7 @@ export const getStaticProps = async () => {
       categories,
       blogPosts,
       pricingTables,
+      banners,
     },
     revalidate: 60,
   };

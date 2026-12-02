@@ -3,6 +3,7 @@ import { IUser } from "../lib/types/user";
 import { IContact, IContactPayload } from "../lib/types/contact";
 import { IOrderFilterParams, IOrdersPaginatedResponse } from "../lib/types/order";
 import { IBrand } from "../lib/types/brand";
+import { IBanner } from "../lib/types/banner";
 
 const getRawBaseUrl = () => {
   if (process.env.NEXT_PUBLIC_API_BASE_URL) {
@@ -122,6 +123,13 @@ export const getContactServices = async () => {
 
 export const getBrands = async (activeOnly = true): Promise<IBrand[]> => {
   const response = await api.get<IBrand[]>("/brands", {
+    params: activeOnly ? { active: true } : {},
+  });
+  return response.data;
+};
+
+export const getBanners = async (activeOnly = true): Promise<IBanner[]> => {
+  const response = await api.get<IBanner[]>("/banners", {
     params: activeOnly ? { active: true } : {},
   });
   return response.data;
