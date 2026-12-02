@@ -9,6 +9,7 @@ import { IDropDown } from "../../../lib/types/dropDown";
 import { useRouter } from "next/router";
 import { useWindowDimensions } from "../../../hooks/useWindowDimensions";
 import { IActiveMenuItemRootState } from "../../../lib/types/activeMenuItem";
+import mockMenuItems from "../../../mock/menuItems";
 
 interface Props {
   onClick?: (
@@ -33,7 +34,10 @@ const MenuItems: React.FC<Props> = (props) => {
   const menuItemsFromStore = useSelector(
     (state: any) => state.category?.menuItems
   );
-  const itemsToRender = menuItemsFromStore || [];
+  const itemsToRender =
+    menuItemsFromStore && menuItemsFromStore.length > 0
+      ? menuItemsFromStore
+      : mockMenuItems;
 
   function onMenuItemClickHandler(
     productsGroup: IDropDown[] | undefined,

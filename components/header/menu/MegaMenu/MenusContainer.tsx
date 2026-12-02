@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { activeMenuItemActions } from "../../../../store/activeMenuItem-slice";
 import MenuItems from "../../../UI/MenuItems/MenuItems";
 import { IDropDown } from "../../../../lib/types/dropDown";
+import mockMenuItems from "../../../../mock/menuItems";
 import SubMenu from "./SubMenu";
 
 const MenusContainer = () => {
@@ -12,7 +13,10 @@ const MenusContainer = () => {
   const menuItemsFromStore = useSelector(
     (state: any) => state.category?.menuItems
   );
-  const currentMenuItems = menuItemsFromStore || [];
+  const currentMenuItems =
+    menuItemsFromStore && menuItemsFromStore.length > 0
+      ? menuItemsFromStore
+      : mockMenuItems;
 
   function activeItem(
     submenuList: IDropDown[] | undefined,

@@ -4,6 +4,7 @@ import { useSelector } from "react-redux";
 import { useLanguage } from "../../hooks/useLanguage";
 import { useWindowDimensions } from "../../hooks/useWindowDimensions";
 import { MdCategory } from "react-icons/md";
+import mockMenuItems from "../../mock/menuItems";
 
 const SubmenuCategory = () => {
   const { t } = useLanguage();
@@ -12,9 +13,13 @@ const SubmenuCategory = () => {
   const iconFontSize = width <= 768 ? "1.5rem" : "2.5rem";
   const category = (router.query.category as string) || "";
 
-  const menuItems = useSelector(
+  const menuItemsFromStore = useSelector(
     (state: any) => state.category?.menuItems
-  ) || [];
+  );
+  const menuItems =
+    menuItemsFromStore && menuItemsFromStore.length > 0
+      ? menuItemsFromStore
+      : mockMenuItems;
 
   const cleanCategory = category.toLowerCase();
   const selectedCategory = menuItems.find(
