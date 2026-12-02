@@ -10,7 +10,10 @@ interface Props {
   errorMessage?: string;
 }
 
-const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError = "" }) => {
+const Contact: React.FC<Props> = ({
+  submitHandler,
+  errorMessage: externalError = "",
+}) => {
   const { t } = useLanguage();
 
   const [formData, setFormData] = useState<IContactPayload>({
@@ -32,20 +35,20 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
   }, []);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { id, value } = e.target;
     setFormData((prev) => ({
       ...prev,
       [id]: value,
     }));
-    if (fieldErrors[id]) {
-      setFieldErrors((prev) => {
-        const next = { ...prev };
-        delete next[id];
-        return next;
-      });
-    }
+    // if (fieldErrors[id]) {
+    //   setFieldErrors((prev) => {
+    //     const next = { ...prev };
+    //     delete next[id];
+    //     return next;
+    //   });
+    // }
     if (errorMessage) setErrorMessage("");
   };
 
@@ -66,22 +69,36 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
   const onSubmitHandler = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const { name, companyName, email, phone, message, serviceIds = [] } = formData;
+    const {
+      name,
+      companyName,
+      email,
+      phone,
+      message,
+      serviceIds = [],
+    } = formData;
 
     if (!name.trim() || !email.trim() || !phone.trim() || !message.trim()) {
-      setErrorMessage(t.contactFillAllFields || "Vui lòng điền đầy đủ các trường bắt buộc.");
+      setErrorMessage(
+        t.contactFillAllFields || "Vui lòng điền đầy đủ các trường bắt buộc.",
+      );
       return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email.trim())) {
-      setErrorMessage(t.contactInvalidEmail || "Email không hợp lệ. Vui lòng kiểm tra lại.");
+      setErrorMessage(
+        t.contactInvalidEmail || "Email không hợp lệ. Vui lòng kiểm tra lại.",
+      );
       return;
     }
 
     const phoneClean = phone.replace(/[\s.-]/g, "");
     if (!/^\d{9,12}$/.test(phoneClean)) {
-      setErrorMessage(t.contactInvalidPhone || "Số điện thoại không hợp lệ (cần từ 9 đến 12 chữ số).");
+      setErrorMessage(
+        t.contactInvalidPhone ||
+          "Số điện thoại không hợp lệ (cần từ 9 đến 12 chữ số).",
+      );
       return;
     }
 
@@ -109,7 +126,10 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
         await submitContact(payload);
       }
 
-      toast.success(t.contactSuccessToast || "Gửi thông tin liên hệ thành công! Chúng mình sẽ phản hồi bạn sớm nhất.");
+      toast.success(
+        t.contactSuccessToast ||
+          "Gửi thông tin liên hệ thành công! Chúng mình sẽ phản hồi bạn sớm nhất.",
+      );
       setFormData({
         name: "",
         companyName: "",
@@ -118,11 +138,17 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
         message: "",
         serviceIds: [],
       });
-      setFieldErrors({});
+      // setFieldErrors({});
     } catch (err) {
       const errorText = getError(err);
-      setErrorMessage(errorText || t.contactErrorToast || "Có lỗi xảy ra khi gửi liên hệ. Vui lòng thử lại sau.");
-      toast.error(errorText || t.contactErrorToast || "Có lỗi xảy ra, vui lòng thử lại.");
+      setErrorMessage(
+        errorText ||
+          t.contactErrorToast ||
+          "Có lỗi xảy ra khi gửi liên hệ. Vui lòng thử lại sau.",
+      );
+      toast.error(
+        errorText || t.contactErrorToast || "Có lỗi xảy ra, vui lòng thử lại.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -130,7 +156,9 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
 
   return (
     <div className="w-full px-5 py-4">
-      <h2 className="text-lg md:text-2xl font-bold">{t.contactTitle || "Liên hệ"}</h2>
+      <h2 className="text-lg md:text-2xl font-bold">
+        {t.contactTitle || "Liên hệ"}
+      </h2>
 
       <p className="mt-8 mb-8 text-sm leading-6 max-w-[850px]">
         {t.contactDescription ||
@@ -142,7 +170,10 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
           <div className="flex flex-col gap-4 mb-10 text-sm">
             <div>
               <i className="fa-solid fa-house w-3"></i>
-              <span>{t.contactAddress || "Số 8, ngõ 355/82 Xuân Đỉnh, Bắc Từ Liêm, Hà Nội"}</span>
+              <span>
+                {t.contactAddress ||
+                  "Số 8, ngõ 355/82 Xuân Đỉnh, Bắc Từ Liêm, Hà Nội"}
+              </span>
             </div>
 
             <div>
@@ -165,15 +196,21 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
               {/* Họ tên & Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-bold mb-1.5">
-                    {t.contactFullName || "Họ và tên"} <span className="text-rose-500">*</span>
+                  <label
+                    htmlFor="name"
+                    className="block text-sm font-bold mb-1.5"
+                  >
+                    {t.contactFullName || "Họ và tên"}{" "}
+                    <span className="text-rose-500">*</span>
                   </label>
                   <input
                     type="text"
                     id="name"
                     value={formData.name}
                     onChange={handleChange}
-                    placeholder={t.contactNamePlaceholder || "Nhập tên đầy đủ..."}
+                    placeholder={
+                      t.contactNamePlaceholder || "Nhập tên đầy đủ..."
+                    }
                     required
                     disabled={isSubmitting}
                     className="w-full h-12 py-2 px-4 rounded-xl bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 border border-transparent focus:border-palette-primary focus:outline-none transition-colors disabled:opacity-60"
@@ -181,8 +218,12 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-bold mb-1.5">
-                    {t.contactEmail || "Email"} <span className="text-rose-500">*</span>
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-bold mb-1.5"
+                  >
+                    {t.contactEmail || "Email"}{" "}
+                    <span className="text-rose-500">*</span>
                   </label>
                   <input
                     type="email"
@@ -200,7 +241,10 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
               {/* Doanh nghiệp/ brand & Số điện thoại */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="companyName" className="block text-sm font-bold mb-1.5">
+                  <label
+                    htmlFor="companyName"
+                    className="block text-sm font-bold mb-1.5"
+                  >
                     Doanh nghiệp/ brand
                   </label>
                   <input
@@ -215,15 +259,21 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
                 </div>
 
                 <div>
-                  <label htmlFor="phone" className="block text-sm font-bold mb-1.5">
-                    {t.contactPhone || "Số điện thoại"} <span className="text-rose-500">*</span>
+                  <label
+                    htmlFor="phone"
+                    className="block text-sm font-bold mb-1.5"
+                  >
+                    {t.contactPhone || "Số điện thoại"}{" "}
+                    <span className="text-rose-500">*</span>
                   </label>
                   <input
                     type="tel"
                     id="phone"
                     value={formData.phone}
                     onChange={handleChange}
-                    placeholder={t.contactPhonePlaceholder || "Nhập số điện thoại"}
+                    placeholder={
+                      t.contactPhonePlaceholder || "Nhập số điện thoại"
+                    }
                     required
                     disabled={isSubmitting}
                     className="w-full h-12 py-2 px-4 rounded-xl bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 border border-transparent focus:border-palette-primary focus:outline-none transition-colors disabled:opacity-60"
@@ -239,7 +289,9 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
                   </label>
                   <div className="flex flex-wrap gap-2.5">
                     {services.map((service) => {
-                      const isSelected = (formData.serviceIds || []).includes(service.id);
+                      const isSelected = (formData.serviceIds || []).includes(
+                        service.id,
+                      );
                       return (
                         <button
                           key={service.id}
@@ -262,23 +314,29 @@ const Contact: React.FC<Props> = ({ submitHandler, errorMessage: externalError =
 
               {/* Nội dung */}
               <div>
-                <label htmlFor="message" className="block text-sm font-bold mb-1.5">
-                  {t.contactMessage || "Nội dung"} <span className="text-rose-500">*</span>
+                <label
+                  htmlFor="message"
+                  className="block text-sm font-bold mb-1.5"
+                >
+                  {t.contactMessage || "Nội dung"}{" "}
+                  <span className="text-rose-500">*</span>
                 </label>
                 <textarea
                   id="message"
                   rows={3}
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder={t.contactMessagePlaceholder || "Nhập nội dung liên hệ..."}
+                  placeholder={
+                    t.contactMessagePlaceholder || "Nhập nội dung liên hệ..."
+                  }
                   disabled={isSubmitting}
                   className="w-full px-4 py-3 rounded-xl bg-slate-600/10 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-gray-400 resize-none border border-transparent focus:border-palette-primary focus:outline-none transition-colors disabled:opacity-60"
                 />
-                {fieldErrors.message && (
+                {/* {fieldErrors.message && (
                   <span className="text-xs text-red-500 mt-1 block font-medium">
                     {fieldErrors.message}
                   </span>
-                )}
+                )} */}
               </div>
             </div>
 
