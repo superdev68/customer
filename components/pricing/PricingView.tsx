@@ -60,19 +60,21 @@ const PricingView: React.FC<PricingViewProps> = ({ table }) => {
             plans.length === 1
               ? "max-w-md mx-auto"
               : plans.length === 2
-              ? "md:grid-cols-2 max-w-4xl mx-auto"
-              : "md:grid-cols-2 lg:grid-cols-3"
+                ? "md:grid-cols-2 max-w-4xl mx-auto"
+                : "md:grid-cols-2 lg:grid-cols-3"
           }`}
         >
           {plans.map((plan) => {
             const features = (plan.items || []).filter(
-              (i) => i.itemType === "feature"
+              (i) => i.itemType === "feature",
             );
             const bonuses = (plan.items || []).filter(
-              (i) => i.itemType === "bonus"
+              (i) => i.itemType === "bonus",
             );
             const ctaHref =
-              plan.ctaUrl && plan.ctaUrl.trim() ? plan.ctaUrl.trim() : "/contact";
+              plan.ctaUrl && plan.ctaUrl.trim()
+                ? plan.ctaUrl.trim()
+                : "/contact";
             const isExternal =
               ctaHref.startsWith("http://") ||
               ctaHref.startsWith("https://") ||
@@ -162,7 +164,8 @@ const PricingView: React.FC<PricingViewProps> = ({ table }) => {
                   {isExternal ? (
                     <a
                       href={ctaHref}
-                      target={ctaHref.startsWith("http") ? "_blank" : undefined}
+                      target="#"
+                      // target={ctaHref.startsWith("http") ? "_blank" : undefined}
                       rel={
                         ctaHref.startsWith("http")
                           ? "noopener noreferrer"
