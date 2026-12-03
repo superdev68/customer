@@ -12,16 +12,43 @@ import { BsLaptop, BsBook } from "react-icons/bs";
 import { IoShirtOutline, IoShirtSharp } from "react-icons/io5";
 import { MdOutlineToys, MdCategory } from "react-icons/md";
 import { RiHeartPulseLine } from "react-icons/ri";
-import { AiOutlineHome } from "react-icons/ai";
+import { AiOutlineHome, AiOutlinePercentage } from "react-icons/ai";
 import { BiFootball } from "react-icons/bi";
 import { ImMobile } from "react-icons/im";
-import { FiMonitor, FiHeadphones } from "react-icons/fi";
+import { FiMonitor, FiHeadphones, FiLayout } from "react-icons/fi";
 import { GiLargeDress } from "react-icons/gi";
 import { FaBaby, FaRedhat } from "react-icons/fa";
 import { HiOutlineTag } from "react-icons/hi";
 
-// Icon mapping dựa theo slug/title của category
-export const getCategoryIcon = (identifier?: string) => {
+const EXPLICIT_ICON_MAP: Record<string, any> = {
+  laptop: BsLaptop,
+  mobile: ImMobile,
+  monitor: FiMonitor,
+  headphones: FiHeadphones,
+  tag: HiOutlineTag,
+  fashion: IoShirtOutline,
+  toys: MdOutlineToys,
+  cosmetic: RiHeartPulseLine,
+  home: AiOutlineHome,
+  sport: BiFootball,
+  book: BsBook,
+  template: FiLayout,
+  offer: AiOutlinePercentage,
+  category: MdCategory,
+};
+
+export const hasExplicitCategoryIcon = (iconName?: string): boolean => {
+  const normalizedIcon = (iconName || "").trim().toLowerCase();
+  return Boolean(normalizedIcon && EXPLICIT_ICON_MAP[normalizedIcon]);
+};
+
+// Icon mapping dựa theo icon Admin đã chọn hoặc tự đoán theo slug/title của category
+export const getCategoryIcon = (identifier?: string, iconName?: string) => {
+  const normalizedIcon = (iconName || "").trim().toLowerCase();
+  if (normalizedIcon && EXPLICIT_ICON_MAP[normalizedIcon]) {
+    return EXPLICIT_ICON_MAP[normalizedIcon];
+  }
+
   const key = (identifier || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
   if (key.includes("laptop") || key.includes("macbook") || key.includes("dell")) {
@@ -186,39 +213,80 @@ export const getCategoryTree = (
 };
 
 /**
+ * Chuẩn hóa link động của category (nếu có link tùy chỉnh thì dùng, không thì fallback theo slug)
+ */
+export const resolveCategoryHref = (
+  customLink?: string | null,
+  fallbackPath = "/"
+): string => {
+  const trimmed = (customLink || "").trim();
+  if (trimmed) {
+    if (
+      /^https?:\/\//i.test(trimmed) ||
+      trimmed.startsWith("/") ||
+      trimmed.startsWith("#")
+    ) {
+      return trimmed;
+    }
+    return `/${trimmed}`;
+  }
+  return fallbackPath;
+};
+
+/**
+ * Kiểm tra đường dẫn có phải link ngoài (http/https) không
+ */
+export const isExternalLink = (href?: string | null): boolean => {
+  return /^https?:\/\//i.test((href || "").trim());
+};
+
+/**
  * Chuyển đổi danh sách categories từ API V2 sang format MenuItems của Header / MegaMenu
  */
 export const buildMenuItemsFromCategories = (
   categories: ICategoryV2[]
 ): ICategoryMenuItem[] => {
   if (!categories || categories.length === 0) {
-    return mockMenuItems as ICategoryMenuItem[];
+    return [];
   }
 
   const tree = getCategoryTree(categories);
 
-  // Map từ cây danh mục thành menuItems
+  // Map từ cây danh mục thành menuItems (chỉ lưu dữ liệu serializable vào Redux store)
   const dynamicMenu: ICategoryMenuItem[] = tree.map((rootNode) => {
     const rootSlug = rootNode.slug?.current || rootNode.title.toLowerCase();
-    const icon = getCategoryIcon(rootSlug || rootNode.title);
+    const rootHref = resolveCategoryHref(rootNode.link, `/${rootSlug}`);
 
     let productsGroup: any = undefined;
 
     if (rootNode.children && rootNode.children.length > 0) {
       productsGroup = rootNode.children.map((subNode) => {
         const subSlug = subNode.slug?.current || subNode.title.toLowerCase();
-        const subIcon = getCategoryIcon(subSlug || subNode.title);
+        const subHref = resolveCategoryHref(
+          subNode.link,
+          `/${rootSlug}/${subSlug}`
+        );
 
-        // Subtitles từ children cấp 3 (nếu có) hoặc các brand/tags con
+        // Subtitles từ children cấp 3 (nếu có) kèm link động riêng
         const subtitles =
           subNode.children && subNode.children.length > 0
-            ? subNode.children.map((c3) => c3.slug?.current || c3.title)
+            ? subNode.children.map((c3) => {
+                const c3Slug = c3.slug?.current || c3.title.toLowerCase();
+                return {
+                  title: c3Slug,
+                  displayTitle: c3.title,
+                  href: resolveCategoryHref(
+                    c3.link,
+                    `/${rootSlug}/${subSlug}/${c3Slug}`
+                  ),
+                };
+              })
             : [];
 
         return {
           title: subSlug,
           displayTitle: subNode.title,
-          icon: subIcon,
+          href: subHref,
           subtitles,
         };
       });
@@ -228,7 +296,8 @@ export const buildMenuItemsFromCategories = (
       category: rootSlug,
       title: rootNode.title,
       slug: rootSlug,
-      icon,
+      href: rootHref,
+      iconName: typeof rootNode.icon === "string" ? rootNode.icon : undefined,
       description: rootNode.description,
       productsGroup,
     };
