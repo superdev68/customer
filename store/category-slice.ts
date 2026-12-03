@@ -8,7 +8,6 @@ import {
 import {
   getRootCategories,
   getCategoryTree,
-  buildMenuItemsFromCategories,
 } from "../services/categoryService";
 import mockMenuItems from "../mock/menuItems";
 
@@ -30,7 +29,6 @@ const categorySlice = createSlice({
       state.categories = cats;
       state.rootCategories = getRootCategories(cats);
       state.categoryTree = getCategoryTree(cats);
-      state.menuItems = buildMenuItemsFromCategories(cats);
       state.loading = false;
       state.error = null;
     },

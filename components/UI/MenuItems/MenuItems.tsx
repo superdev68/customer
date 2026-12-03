@@ -31,13 +31,7 @@ const MenuItems: React.FC<Props> = (props) => {
   const { width } = useWindowDimensions();
   const ArrowDirection = locale === "en" ? HiChevronRight : HiChevronLeft;
 
-  const menuItemsFromStore = useSelector(
-    (state: any) => state.category?.menuItems
-  );
-  const itemsToRender =
-    menuItemsFromStore && menuItemsFromStore.length > 0
-      ? menuItemsFromStore
-      : mockMenuItems;
+  const itemsToRender = mockMenuItems;
 
   function onMenuItemClickHandler(
     productsGroup: IDropDown[] | undefined,
