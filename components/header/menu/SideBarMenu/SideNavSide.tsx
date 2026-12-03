@@ -13,6 +13,10 @@ import { ISideNavBarRootState } from "../../../../lib/types/sidebar";
 import { useLanguage } from "../../../../hooks/useLanguage";
 import Link from "next/link";
 import { IActiveMenuItemRootState } from "../../../../lib/types/activeMenuItem";
+import {
+  isExternalLink,
+  resolveCategoryHref,
+} from "../../../../services/categoryService";
 
 const SideNavSide = () => {
   const dispatch = useDispatch();
@@ -29,6 +33,25 @@ const SideNavSide = () => {
     (state: IActiveMenuItemRootState) => state.activeMenuItem.activeMenuItemText
   );
 
+  const activeMenuItemIndex = useSelector(
+    (state: IActiveMenuItemRootState) =>
+      state.activeMenuItem.activeMenuItemIndex
+  );
+
+  const menuItemsFromStore = useSelector(
+    (state: any) => state.category?.menuItems
+  );
+  const activeCategoryItem =
+    Array.isArray(menuItemsFromStore) && menuItemsFromStore[activeMenuItemIndex]
+      ? menuItemsFromStore[activeMenuItemIndex]
+      : null;
+
+  const activeHref = resolveCategoryHref(
+    activeCategoryItem?.href,
+    `/${activeMenuItemText}`
+  );
+  const activeExternal = isExternalLink(activeHref);
+
   const closeSidebar = () => {
     dispatch(sideNavBarActions.closeSidebar());
   };
@@ -41,7 +64,7 @@ const SideNavSide = () => {
   const { t, locale } = useLanguage();
 
   const BackArrow =
-    locale === "en" ? HiOutlineArrowSmLeft : HiOutlineArrowSmRight;
+    locale === "fa" ? HiOutlineArrowSmRight : HiOutlineArrowSmLeft;
 
   return (
     <>
@@ -80,21 +103,40 @@ const SideNavSide = () => {
                 <hr className="mb-6" />
 
                 <div className=" ltr:pr-6 rtl:pl-6 pb-6 mb-3 border-b-2 border-slate-400-600">
-                  <Link href={`/${activeMenuItemText}`}>
-                    <a className="flex items-center justify-between">
-                      <div
-                        className="font-bold ltr:ml-6 rtl:mr-6"
-                        onClick={closeNavbar}
-                      >
+                  {activeExternal ? (
+                    <a
+                      href={activeHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between"
+                      onClick={closeNavbar}
+                    >
+                      <div className="font-bold ltr:ml-6 rtl:mr-6">
                         {t.seeAllProduct}
                       </div>
-                      {locale === "en" ? (
-                        <HiChevronRight style={{ fontSize: "1.5rem" }} />
-                      ) : (
+                      {locale === "fa" ? (
                         <HiChevronLeft style={{ fontSize: "1.5rem" }} />
+                      ) : (
+                        <HiChevronRight style={{ fontSize: "1.5rem" }} />
                       )}
                     </a>
-                  </Link>
+                  ) : (
+                    <Link href={activeHref}>
+                      <a className="flex items-center justify-between">
+                        <div
+                          className="font-bold ltr:ml-6 rtl:mr-6"
+                          onClick={closeNavbar}
+                        >
+                          {t.seeAllProduct}
+                        </div>
+                        {locale === "en" ? (
+                          <HiChevronRight style={{ fontSize: "1.5rem" }} />
+                        ) : (
+                          <HiChevronLeft style={{ fontSize: "1.5rem" }} />
+                        )}
+                      </a>
+                    </Link>
+                  )}
                 </div>
                 {dropDownList.map((item) => {
                   return (

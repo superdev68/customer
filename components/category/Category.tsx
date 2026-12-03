@@ -8,7 +8,11 @@ import SectionTitle from "../UI/SectionTitle";
 import { categorySmContent } from "../../mock/category-sm";
 import { categoryLgContent } from "../../mock/category-lg";
 import { ICategoryV2 } from "../../lib/types/categories";
-import { getCategoryIcon } from "../../services/categoryService";
+import {
+  isExternalLink,
+  resolveCategoryHref,
+} from "../../services/categoryService";
+import CategoryIcon from "../UI/CategoryIcon";
 import { useLanguage } from "../../hooks/useLanguage";
 
 const getIconAndBgcBySlug = (slug: string) => {
@@ -103,12 +107,13 @@ const Category = () => {
         {rootCategories.map((cat) => {
           const slug = cat.slug?.current || cat.title.toLowerCase();
           const { bgc, imgSrc } = getIconAndBgcBySlug(slug);
+          const href = resolveCategoryHref(cat.link, `/${slug}`);
           return (
             <CategorySmBox
               bgc={bgc}
               imgSrc={imgSrc}
               categoryTitle={cat.title}
-              href={`/${slug}`}
+              href={href}
               key={cat._id || cat.title}
             />
           );
@@ -120,8 +125,9 @@ const Category = () => {
         {rootCategories.map((cat) => {
           const slug = cat.slug?.current || cat.title.toLowerCase();
           const { imgSrc } = getIconAndBgcBySlug(slug);
-          const Icon = getCategoryIcon(slug || cat.title);
           const displayTitle = t[slug] || cat.title;
+          const href = resolveCategoryHref(cat.link, `/${slug}`);
+          const external = isExternalLink(href);
 
           return (
             <div
@@ -130,7 +136,11 @@ const Category = () => {
             >
               <div className="flex items-center justify-between mb-4">
                 <div className="w-14 h-14 rounded-xl flex items-center justify-center bg-palette-primary/10 text-palette-primary group-hover:bg-palette-primary group-hover:text-palette-side transition-colors duration-300">
-                  <Icon style={{ fontSize: "1.75rem" }} />
+                  <CategoryIcon
+                    icon={typeof cat.icon === "string" ? cat.icon : undefined}
+                    fallbackKey={slug || cat.title}
+                    className="w-7 h-7 shrink-0"
+                  />
                 </div>
                 <div className="w-16 h-16 relative">
                   <Image
@@ -150,14 +160,28 @@ const Category = () => {
                 <p className="text-xs text-palette-mute mt-1.5 line-clamp-2">
                   {cat.description || t.seeAllProducts}
                 </p>
-                <Link href={`/${slug}`}>
-                  <a className="inline-flex items-center gap-2 text-xs font-semibold text-palette-primary mt-4 group/link">
+                {external ? (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-palette-primary mt-4 group/link"
+                  >
                     <span>{t.seeAllProducts}</span>
                     <span className="transition-transform group-hover/link:translate-x-1">
                       &rarr;
                     </span>
                   </a>
-                </Link>
+                ) : (
+                  <Link href={href}>
+                    <a className="inline-flex items-center gap-2 text-xs font-semibold text-palette-primary mt-4 group/link">
+                      <span>{t.seeAllProducts}</span>
+                      <span className="transition-transform group-hover/link:translate-x-1">
+                        &rarr;
+                      </span>
+                    </a>
+                  </Link>
+                )}
               </div>
             </div>
           );

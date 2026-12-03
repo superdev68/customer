@@ -16,6 +16,7 @@ export interface ICategoryV2 {
   _updatedAt?: string;
   title: string;
   description?: string;
+  link?: string;
   slug: TSlug;
   parents?: IParentRefV2[];
   icon?: any;
@@ -41,7 +42,9 @@ export interface ICategoryMenuItem {
   category: string;
   title?: string;
   slug?: string;
+  href?: string;
   icon?: IconType | any;
+  iconName?: string;
   description?: string;
   productsGroup?: IDropDown[];
 }

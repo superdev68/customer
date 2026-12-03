@@ -4,22 +4,26 @@ import { HiChevronUp, HiChevronDown } from "react-icons/hi";
 import { Transition } from "react-transition-group";
 
 import { IDropDown } from "../../lib/types/dropDown";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { sideNavBarActions } from "../../store/sideNavBar-slice";
-import { useSelector } from "react-redux";
 import { IActiveMenuItemRootState } from "../../lib/types/activeMenuItem";
 import { useLanguage } from "../../hooks/useLanguage";
+import {
+  isExternalLink,
+  resolveCategoryHref,
+} from "../../services/categoryService";
 
 interface Props {
   dropDown: IDropDown;
-  ref: React.HTMLProps<HTMLDivElement>;
+  ref?: React.HTMLProps<HTMLDivElement>;
 }
+
 const DropDown = forwardRef<HTMLDivElement, Props>(({ dropDown }, ref) => {
   const [openDropdown, setOpenDropDown] = useState(false);
   const nodeRef = useRef<HTMLDivElement>(null);
   const dispatch = useDispatch();
   const { t } = useLanguage();
-  let ArrowDirection = !openDropdown ? HiChevronDown : HiChevronUp;
+  const ArrowDirection = !openDropdown ? HiChevronDown : HiChevronUp;
 
   const activeMenuItemText = useSelector(
     (state: IActiveMenuItemRootState) => state.activeMenuItem.activeMenuItemText
@@ -30,7 +34,45 @@ const DropDown = forwardRef<HTMLDivElement, Props>(({ dropDown }, ref) => {
   };
 
   const displayDropDownTitle =
-    t[`${dropDown.title}`] || (dropDown as any).displayTitle || dropDown.title;
+    t[`${dropDown.title}`] || dropDown.displayTitle || dropDown.title;
+  const hasSubtitles =
+    Array.isArray(dropDown.subtitles) && dropDown.subtitles.length > 0;
+  const groupHref = resolveCategoryHref(
+    dropDown.href,
+    `/${activeMenuItemText}/${dropDown.title}`
+  );
+  const groupExternal = isExternalLink(groupHref);
+
+  if (!hasSubtitles) {
+    return (
+      <div className="origin-top" ref={ref}>
+        {groupExternal ? (
+          <a
+            href={groupHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center cursor-pointer py-4 px-6"
+            onClick={closeNavbar}
+          >
+            <h3 className="ltr:mr-3 rtl:ml-3 text-md font-bold grow">
+              {displayDropDownTitle}
+            </h3>
+          </a>
+        ) : (
+          <Link href={groupHref}>
+            <a
+              className="flex items-center cursor-pointer py-4 px-6"
+              onClick={closeNavbar}
+            >
+              <h3 className="ltr:mr-3 rtl:ml-3 text-md font-bold grow">
+                {displayDropDownTitle}
+              </h3>
+            </a>
+          </Link>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="origin-top" ref={ref}>
@@ -64,21 +106,39 @@ const DropDown = forwardRef<HTMLDivElement, Props>(({ dropDown }, ref) => {
           }
           `}
             >
-              {dropDown.subtitles.map((item, index) => {
-                const displaySub = t[`${item}`] || item;
+              {dropDown.subtitles.map((item: any, index: number) => {
+                const isObj = typeof item === "object" && item !== null;
+                const subKey = isObj ? item.title : item;
+                const displaySub = isObj
+                  ? t[`${item.title}`] || item.displayTitle || item.title
+                  : t[`${item}`] || item;
+                const subHref = resolveCategoryHref(
+                  isObj ? item.href : undefined,
+                  `/${activeMenuItemText}/${dropDown.title}/${subKey}`
+                );
+                const subExternal = isExternalLink(subHref);
+
                 return (
                   <div
                     className="ltr:pl-6 rtl:pr-6 py-3"
-                    ref={ref}
-                    key={`${item}-${index}`}
+                    key={`${subKey}-${index}`}
                   >
-                    <Link
-                      href={`/${activeMenuItemText}/${dropDown.title}/${item}`}
-                    >
-                      <a>
-                        <div onClick={closeNavbar}>{displaySub}</div>
+                    {subExternal ? (
+                      <a
+                        href={subHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={closeNavbar}
+                      >
+                        <div>{displaySub}</div>
                       </a>
-                    </Link>
+                    ) : (
+                      <Link href={subHref}>
+                        <a>
+                          <div onClick={closeNavbar}>{displaySub}</div>
+                        </a>
+                      </Link>
+                    )}
                   </div>
                 );
               })}

@@ -6,66 +6,135 @@ import { useDispatch, useSelector } from "react-redux";
 import { megaMenuActions } from "../../../../store/megaMenu-slice";
 import { IActiveMenuItemRootState } from "../../../../lib/types/activeMenuItem";
 import { HiChevronRight, HiChevronLeft } from "react-icons/hi";
+import {
+  isExternalLink,
+  resolveCategoryHref,
+} from "../../../../services/categoryService";
 
 interface Props {
   subMenuItems: IDropDown[] | undefined;
+  activeItemHref?: string;
 }
-const SubMenu: React.FC<Props> = ({ subMenuItems }) => {
+
+const SubMenu: React.FC<Props> = ({ subMenuItems, activeItemHref }) => {
   const { t, locale } = useLanguage();
-  const ArrowDirection = locale === "en" ? HiChevronRight : HiChevronLeft;
+  const ArrowDirection = locale === "fa" ? HiChevronLeft : HiChevronRight;
   const dispatch = useDispatch();
 
   const activeMenuItemText = useSelector(
     (state: IActiveMenuItemRootState) => state.activeMenuItem.activeMenuItemText
   );
 
+  const rootHref = resolveCategoryHref(
+    activeItemHref,
+    `/${activeMenuItemText}`
+  );
+  const rootIsExternal = isExternalLink(rootHref);
+
+  const closeMenu = () => dispatch(megaMenuActions.closeMegaMenu());
+
   return (
-    <div className="flex flex-col px-6 py-5 w-full">
-      <div className="flex items-center hover:text-palette-primary transition-color duration-300">
+    <div className="flex flex-col px-6 py-5 w-full max-h-[75vh] overflow-y-auto">
+      <div className="flex items-center shrink-0 hover:text-palette-primary transition-color duration-300">
         {activeMenuItemText ? (
           <>
-            <Link href={`/${activeMenuItemText}`}>
+            {rootIsExternal ? (
               <a
-                className="block rtl:ml-4 lrt:mr-4 text-[16px] font-medium"
-                onClick={() => dispatch(megaMenuActions.closeMegaMenu())}
+                href={rootHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block rtl:ml-2 ltr:mr-2 text-[16px]"
+                onClick={closeMenu}
               >
                 {t.seeAllProduct}
               </a>
-            </Link>
+            ) : (
+              <Link href={rootHref}>
+                <a
+                  className="block rtl:ml-2 ltr:mr-2 text-[16px]"
+                  onClick={closeMenu}
+                >
+                  {t.seeAllProduct}
+                </a>
+              </Link>
+            )}
             <ArrowDirection style={{ fontSize: "1rem", color: "inherit" }} />
           </>
         ) : null}
       </div>
       <br />
-      <div className="relative grow md:columns-[188px] xl:columns-3 xl:max-w-4xl    ">
+      <div
+        className="relative grow md:h-[410px] md:columns-[260px] xl:max-w-4xl overflow-x-auto"
+        style={{ columnFill: "auto" }}
+      >
         {subMenuItems && subMenuItems.length > 0 && activeMenuItemText ? (
           <>
             {subMenuItems.map((menuTitle: any, index: number) => {
               const displayTitle =
-                t[`${menuTitle.title}`] || menuTitle.displayTitle || menuTitle.title;
+                t[`${menuTitle.title}`] ||
+                menuTitle.displayTitle ||
+                menuTitle.title;
+              const subGroupHref = resolveCategoryHref(
+                menuTitle.href,
+                `/${activeMenuItemText}/${menuTitle.title}`
+              );
+              const subGroupExternal = isExternalLink(subGroupHref);
 
               return (
-                <div className="py-3" key={`${menuTitle.title || menuTitle}-${index}`}>
-                  <Link href={`/${activeMenuItemText}/${menuTitle.title}`}>
+                <div
+                  className="py-3"
+                  key={`${menuTitle.title || menuTitle}-${index}`}
+                >
+                  {subGroupExternal ? (
                     <a
-                      className="block text-sm rtl:ml-10 ltr:mr-10 font-bold px-2 ltr:border-l-4 rtl:border-r-4 border-palette-primary rounded-sm hover:text-palette-primary transition-color duration-300"
-                      onClick={() => dispatch(megaMenuActions.closeMegaMenu())}
+                      href={subGroupHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block break-after-avoid text-sm rtl:ml-10 ltr:mr-10 font-bold px-2 ltr:border-l-4 rtl:border-r-4 border-palette-primary rounded-sm hover:text-palette-primary transition-color duration-300"
+                      onClick={closeMenu}
                     >
                       {displayTitle}
                     </a>
-                  </Link>
-                  {menuTitle.subtitles?.map((subTitle: string, subIndex: number) => {
-                    const displaySubTitle = t[`${subTitle}`] || subTitle;
-                    return (
-                      <Link
-                        href={`/${activeMenuItemText}/${menuTitle.title}/${subTitle}`}
-                        key={`${subTitle}-${subIndex}`}
+                  ) : (
+                    <Link href={subGroupHref}>
+                      <a
+                        className="block break-after-avoid text-sm rtl:ml-10 ltr:mr-10 font-bold px-2 ltr:border-l-4 rtl:border-r-4 border-palette-primary rounded-sm hover:text-palette-primary transition-color duration-300"
+                        onClick={closeMenu}
                       >
+                        {displayTitle}
+                      </a>
+                    </Link>
+                  )}
+                  {menuTitle.subtitles?.map((subItem: any, subIndex: number) => {
+                    const isObj = typeof subItem === "object" && subItem !== null;
+                    const subKey = isObj ? subItem.title : subItem;
+                    const displaySubTitle = isObj
+                      ? t[`${subItem.title}`] ||
+                        subItem.displayTitle ||
+                        subItem.title
+                      : t[`${subItem}`] || subItem;
+                    const subHref = resolveCategoryHref(
+                      isObj ? subItem.href : undefined,
+                      `/${activeMenuItemText}/${menuTitle.title}/${subKey}`
+                    );
+                    const subExternal = isExternalLink(subHref);
+
+                    return subExternal ? (
+                      <a
+                        href={subHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        key={`${subKey}-${subIndex}`}
+                        className="block py-2 hover:text-palette-primary transition-color duration-200"
+                        onClick={closeMenu}
+                      >
+                        {displaySubTitle}
+                      </a>
+                    ) : (
+                      <Link href={subHref} key={`${subKey}-${subIndex}`}>
                         <a
-                          className="block py-2 ltr:pl-5 rtl:pr-5 hover:text-palette-primary transition-color duration-200"
-                          onClick={() =>
-                            dispatch(megaMenuActions.closeMegaMenu())
-                          }
+                          className="block py-2 hover:text-palette-primary transition-color duration-200"
+                          onClick={closeMenu}
                         >
                           {displaySubTitle}
                         </a>
