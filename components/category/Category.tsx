@@ -129,11 +129,8 @@ const Category = () => {
           const href = resolveCategoryHref(cat.link, `/${slug}`);
           const external = isExternalLink(href);
 
-          return (
-            <div
-              key={cat._id || cat.title}
-              className="flex flex-col justify-between p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 bg-palette-card group hover:-translate-y-1"
-            >
+          const cardInner = (
+            <>
               <div className="flex items-center justify-between mb-4">
                 <div className="w-14 h-14 rounded-xl flex items-center justify-center bg-palette-primary/10 text-palette-primary group-hover:bg-palette-primary group-hover:text-palette-side transition-colors duration-300">
                   <CategoryIcon
@@ -158,32 +155,35 @@ const Category = () => {
                   {displayTitle}
                 </h3>
                 <p className="text-xs text-palette-mute mt-1.5 line-clamp-2">
-                  {cat.description || t.seeAllProducts}
+                  {cat.description || "Xem tất cả template"}
                 </p>
-                {external ? (
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-palette-primary mt-4 group/link"
-                  >
-                    <span>{t.seeAllProducts}</span>
-                    <span className="transition-transform group-hover/link:translate-x-1">
-                      &rarr;
-                    </span>
-                  </a>
-                ) : (
-                  <Link href={href}>
-                    <a className="inline-flex items-center gap-2 text-xs font-semibold text-palette-primary mt-4 group/link">
-                      <span>{t.seeAllProducts}</span>
-                      <span className="transition-transform group-hover/link:translate-x-1">
-                        &rarr;
-                      </span>
-                    </a>
-                  </Link>
-                )}
+                <span className="inline-flex items-center gap-2 text-xs font-semibold text-palette-primary mt-4">
+                  <span>Xem templates</span>
+                  <span className="transition-transform group-hover:translate-x-1">
+                    &rarr;
+                  </span>
+                </span>
               </div>
-            </div>
+            </>
+          );
+
+          const cardClassName =
+            "flex flex-col justify-between p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300 bg-palette-card group hover:-translate-y-1 cursor-pointer";
+
+          return external ? (
+            <a
+              key={cat._id || cat.title}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cardClassName}
+            >
+              {cardInner}
+            </a>
+          ) : (
+            <Link key={cat._id || cat.title} href={href}>
+              <a className={cardClassName}>{cardInner}</a>
+            </Link>
           );
         })}
       </div>

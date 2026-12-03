@@ -1,87 +1,43 @@
-import type { NextPage } from "next";
-import { useState, useEffect } from "react";
-import { useRouter } from "next/router";
-import { GetStaticProps, GetStaticPaths } from "next";
-import { getAllProducts, getProductsByTitle } from "../../../../services/productService";
-import { IProduct } from "../../../../lib/types/products";
-import ProductList from "../../../../components/productList/ProductList";
+import type { GetServerSideProps, NextPage } from "next";
+import { getTemplatesByCategorySlugs } from "../../../../services/templateService";
+import CategoryTemplateView, {
+  CategoryTemplateViewProps,
+} from "../../../../components/templates/CategoryTemplateView";
 
-const BrandPage: NextPage<{
-  products?: IProduct[];
-}> = ({ products: initialProducts = [] }) => {
-  const router = useRouter();
-  const { subCategory: subCat, title } = router.query as {
-    subCategory: string;
-    title: string;
-  };
-  const [products, setProducts] = useState<IProduct[]>(initialProducts);
+const ThirdLevelCategoryPage: NextPage<CategoryTemplateViewProps> = (props) => {
+  return <CategoryTemplateView {...props} />;
+};
 
-  useEffect(() => {
-    let isMounted = true;
-    if (subCat && title) {
-      getProductsByTitle(subCat, title).then((latest) => {
-        if (isMounted && latest.length > 0) {
-          setProducts(latest);
-        }
-      });
-    }
-    return () => {
-      isMounted = false;
+export const getServerSideProps: GetServerSideProps<
+  CategoryTemplateViewProps
+> = async (context) => {
+  const category = String(context.params?.category || "");
+  const subCategory = String(context.params?.subCategory || "");
+  const title = String(context.params?.title || "");
+  const slugs = [category, subCategory, title].filter(Boolean);
+
+  try {
+    const result = await getTemplatesByCategorySlugs(slugs);
+    return {
+      props: {
+        slugs,
+        initialCategory: result.category,
+        initialAncestors: result.ancestors,
+        initialSubCategories: result.subCategories,
+        initialTemplates: result.templates,
+      },
     };
-  }, [subCat, title]);
-
-  return (
-    <div>
-      <ProductList productList={products} />
-    </div>
-  );
+  } catch {
+    return {
+      props: {
+        slugs,
+        initialCategory: null,
+        initialAncestors: [],
+        initialSubCategories: [],
+        initialTemplates: [],
+      },
+    };
+  }
 };
 
-export default BrandPage;
-
-export const getStaticPaths: GetStaticPaths = async () => {
-  const products = await getAllProducts();
-  const tripletMap = new Map<
-    string,
-    { category: string; subCategory: string; title: string }
-  >();
-
-  products.forEach((p) => {
-    if (p.category?.[0] && p.category?.[1] && p.category?.[2]) {
-      const key = `${p.category[0]}/${p.category[1]}/${p.category[2]}`;
-      if (!tripletMap.has(key)) {
-        tripletMap.set(key, {
-          category: p.category[0],
-          subCategory: p.category[1],
-          title: p.category[2],
-        });
-      }
-    }
-  });
-
-  const paths = Array.from(tripletMap.values()).map((item) => ({
-    params: {
-      category: item.category,
-      subCategory: item.subCategory,
-      title: item.title,
-    },
-  }));
-
-  return {
-    fallback: "blocking",
-    paths,
-  };
-};
-
-export const getStaticProps: GetStaticProps = async (context) => {
-  const title = context.params?.title as string;
-  const subCategory = context.params?.subCategory as string;
-  const products = await getProductsByTitle(subCategory, title);
-
-  return {
-    props: {
-      products: products,
-    },
-    revalidate: 60,
-  };
-};
+export default ThirdLevelCategoryPage;

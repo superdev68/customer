@@ -17,7 +17,7 @@ const vi: { [key: string]: string } = {
   order: "Đặt hàng",
   orderSummary: "Tóm tắt đơn hàng",
   cartIsEmpty: "Giỏ hàng đang trống",
-  CategoryOfGoods: "Danh mục hàng hóa",
+  CategoryOfGoods: "Danh mục Template",
   categories: "Danh mục",
   seeAllProduct: "Xem tất cả sản phẩm trong danh mục này",
   offer: "Ưu đãi và giảm giá",

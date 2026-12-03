@@ -5,6 +5,13 @@ import {
   ITemplateFilterParams,
   ITemplateTag,
 } from "../lib/types/template";
+import { ICategoryV2 } from "../lib/types/categories";
+import {
+  getAllCategories,
+  getCategoryAndDescendantIds,
+  getSubCategories,
+  resolveCategoryBySlugs,
+} from "./categoryService";
 
 export { resolveImageUrl };
 
@@ -13,6 +20,54 @@ export const getPublicTemplates = async (
 ): Promise<ITemplate[]> => {
   const response = await api.get<ITemplate[]>("/templates", { params });
   return Array.isArray(response.data) ? response.data : [];
+};
+
+export interface ICategoryTemplatesResult {
+  category: ICategoryV2 | null;
+  ancestors: ICategoryV2[];
+  subCategories: ICategoryV2[];
+  templates: ITemplate[];
+}
+
+export const getTemplatesByCategorySlugs = async (
+  slugs: string[]
+): Promise<ICategoryTemplatesResult> => {
+  const [allCategories, allTemplates] = await Promise.all([
+    getAllCategories().catch(() => []),
+    getPublicTemplates().catch(() => []),
+  ]);
+
+  const { currentCategory, ancestors } = resolveCategoryBySlugs(
+    slugs,
+    allCategories
+  );
+
+  if (!currentCategory) {
+    return {
+      category: null,
+      ancestors: [],
+      subCategories: [],
+      templates: [],
+    };
+  }
+
+  const allowedCategoryIds = getCategoryAndDescendantIds(
+    currentCategory._id,
+    allCategories
+  );
+  const subCategories = getSubCategories(currentCategory._id, allCategories);
+
+  const templates = allTemplates.filter(
+    (tpl) =>
+      tpl.category?.id && allowedCategoryIds.has(String(tpl.category.id))
+  );
+
+  return {
+    category: currentCategory,
+    ancestors,
+    subCategories,
+    templates,
+  };
 };
 
 export const getTemplateBySlug = async (slug: string): Promise<ITemplate> => {
