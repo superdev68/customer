@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { activeMenuItemActions } from "../../../../store/activeMenuItem-slice";
 import MenuItems from "../../../UI/MenuItems/MenuItems";
 import { IDropDown } from "../../../../lib/types/dropDown";
@@ -9,14 +9,6 @@ import SubMenu from "./SubMenu";
 const MenusContainer = () => {
   const [subMenuItems, setSubMenuItems] = useState<IDropDown[]>();
   const dispatch = useDispatch();
-
-  const menuItemsFromStore = useSelector(
-    (state: any) => state.category?.menuItems
-  );
-  const currentMenuItems =
-    menuItemsFromStore && menuItemsFromStore.length > 0
-      ? menuItemsFromStore
-      : mockMenuItems;
 
   function activeItem(
     submenuList: IDropDown[] | undefined,
@@ -29,16 +21,16 @@ const MenusContainer = () => {
   }
 
   useEffect(() => {
-    if (currentMenuItems.length > 0) {
-      if (currentMenuItems[0]?.productsGroup) {
-        setSubMenuItems(currentMenuItems[0].productsGroup);
+    if (mockMenuItems.length > 0) {
+      if (mockMenuItems[0]?.productsGroup) {
+        setSubMenuItems(mockMenuItems[0].productsGroup);
       } else {
         setSubMenuItems(undefined);
       }
       dispatch(activeMenuItemActions.setActiveMenuItemIndex(0));
       dispatch(
         activeMenuItemActions.setActiveMenuItemText(
-          currentMenuItems[0]?.category || ""
+          mockMenuItems[0]?.category || ""
         )
       );
     }
@@ -46,12 +38,12 @@ const MenusContainer = () => {
       dispatch(activeMenuItemActions.setActiveMenuItemIndex(0));
       dispatch(
         activeMenuItemActions.setActiveMenuItemText(
-          currentMenuItems[0]?.category || ""
+          mockMenuItems[0]?.category || ""
         )
       );
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentMenuItems]);
+  }, []);
 
   return (
     <div className=" flex">
