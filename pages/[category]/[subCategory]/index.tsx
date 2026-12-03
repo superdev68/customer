@@ -1,78 +1,42 @@
-import type { NextPage } from "next";
-import { useState, useEffect } from "react";
-import { useRouter } from "next/router";
-import { GetStaticProps, GetStaticPaths } from "next";
-import { getAllProducts, getProductsBySubCategory } from "../../../services/productService";
-import { IProduct } from "../../../lib/types/products";
-import ProductList from "../../../components/productList/ProductList";
+import type { GetServerSideProps, NextPage } from "next";
+import { getTemplatesByCategorySlugs } from "../../../services/templateService";
+import CategoryTemplateView, {
+  CategoryTemplateViewProps,
+} from "../../../components/templates/CategoryTemplateView";
 
-const SubCategory: NextPage<{
-  products?: IProduct[];
-}> = ({ products: initialProducts = [] }) => {
-  const router = useRouter();
-  const { category, subCategory: subCat } = router.query as {
-    category: string;
-    subCategory: string;
-  };
-  const [products, setProducts] = useState<IProduct[]>(initialProducts);
+const SubCategoryPage: NextPage<CategoryTemplateViewProps> = (props) => {
+  return <CategoryTemplateView {...props} />;
+};
 
-  useEffect(() => {
-    let isMounted = true;
-    if (category && subCat) {
-      getProductsBySubCategory(category, subCat).then((latest) => {
-        if (isMounted && latest.length > 0) {
-          setProducts(latest);
-        }
-      });
-    }
-    return () => {
-      isMounted = false;
+export const getServerSideProps: GetServerSideProps<
+  CategoryTemplateViewProps
+> = async (context) => {
+  const category = String(context.params?.category || "");
+  const subCategory = String(context.params?.subCategory || "");
+  const slugs = [category, subCategory].filter(Boolean);
+
+  try {
+    const result = await getTemplatesByCategorySlugs(slugs);
+    return {
+      props: {
+        slugs,
+        initialCategory: result.category,
+        initialAncestors: result.ancestors,
+        initialSubCategories: result.subCategories,
+        initialTemplates: result.templates,
+      },
     };
-  }, [category, subCat]);
-
-  return (
-    <div>
-      <ProductList productList={products} />
-    </div>
-  );
+  } catch {
+    return {
+      props: {
+        slugs,
+        initialCategory: null,
+        initialAncestors: [],
+        initialSubCategories: [],
+        initialTemplates: [],
+      },
+    };
+  }
 };
 
-export default SubCategory;
-
-export const getStaticPaths: GetStaticPaths = async () => {
-  const products = await getAllProducts();
-  const pairMap = new Map<string, { category: string; subCategory: string }>();
-  products.forEach((p) => {
-    if (p.category?.[0] && p.category?.[1]) {
-      const key = `${p.category[0]}/${p.category[1]}`;
-      if (!pairMap.has(key)) {
-        pairMap.set(key, { category: p.category[0], subCategory: p.category[1] });
-      }
-    }
-  });
-
-  const paths = Array.from(pairMap.values()).map((item) => ({
-    params: {
-      category: item.category,
-      subCategory: item.subCategory,
-    },
-  }));
-
-  return {
-    fallback: "blocking",
-    paths,
-  };
-};
-
-export const getStaticProps: GetStaticProps = async (context) => {
-  const subCategory = context.params?.subCategory as string;
-  const category = context.params?.category as string;
-  const products = await getProductsBySubCategory(category, subCategory);
-
-  return {
-    props: {
-      products: products,
-    },
-    revalidate: 60,
-  };
-};
+export default SubCategoryPage;

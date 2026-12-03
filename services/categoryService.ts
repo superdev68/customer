@@ -176,6 +176,93 @@ export const getSubCategories = (
 };
 
 /**
+ * Lấy tập hợp ID của danh mục hiện tại cùng toàn bộ danh mục con/cháu của nó
+ */
+export const getCategoryAndDescendantIds = (
+  categoryId: string,
+  categories: ICategoryV2[]
+): Set<string> => {
+  const result = new Set<string>([String(categoryId)]);
+  let added = true;
+  while (added) {
+    added = false;
+    for (const cat of categories) {
+      const catId = String(cat._id);
+      if (result.has(catId)) continue;
+      const hasMatchingParent =
+        Array.isArray(cat.parents) &&
+        cat.parents.some((p) => result.has(String(p._ref)));
+      if (hasMatchingParent) {
+        result.add(catId);
+        added = true;
+      }
+    }
+  }
+  return result;
+};
+
+/**
+ * Tìm danh mục theo đường dẫn các slug (VD: [rootSlug], [rootSlug, subSlug], [rootSlug, subSlug, c3Slug])
+ */
+export const resolveCategoryBySlugs = (
+  slugs: string[],
+  categories: ICategoryV2[]
+): {
+  currentCategory: ICategoryV2 | null;
+  ancestors: ICategoryV2[];
+} => {
+  const cleanSlugs = slugs
+    .map((s) => decodeURIComponent(String(s || "")).trim().toLowerCase())
+    .filter(Boolean);
+
+  if (cleanSlugs.length === 0 || categories.length === 0) {
+    return { currentCategory: null, ancestors: [] };
+  }
+
+  const matchesSlug = (cat: ICategoryV2, slug: string) =>
+    (cat.slug?.current || "").trim().toLowerCase() === slug ||
+    (cat.title || "").trim().toLowerCase() === slug ||
+    String(cat._id).toLowerCase() === slug;
+
+  const ancestors: ICategoryV2[] = [];
+  let current: ICategoryV2 | null = null;
+
+  for (let i = 0; i < cleanSlugs.length; i++) {
+    const slug = cleanSlugs[i];
+    let found: ICategoryV2 | undefined;
+
+    if (i === 0) {
+      found =
+        categories.find(
+          (c) => (!c.parents || c.parents.length === 0) && matchesSlug(c, slug)
+        ) || categories.find((c) => matchesSlug(c, slug));
+    } else if (current) {
+      const parentId = String(current._id);
+      found =
+        categories.find(
+          (c) =>
+            Array.isArray(c.parents) &&
+            c.parents.some((p) => String(p._ref) === parentId) &&
+            matchesSlug(c, slug)
+        ) || categories.find((c) => matchesSlug(c, slug));
+    } else {
+      found = categories.find((c) => matchesSlug(c, slug));
+    }
+
+    if (!found) {
+      return { currentCategory: null, ancestors };
+    }
+
+    if (i < cleanSlugs.length - 1) {
+      ancestors.push(found);
+    }
+    current = found;
+  }
+
+  return { currentCategory: current, ancestors };
+};
+
+/**
  * Xây dựng cây danh mục phân cấp đa tầng (Category Tree)
  */
 export const getCategoryTree = (

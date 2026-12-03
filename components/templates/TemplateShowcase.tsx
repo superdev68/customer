@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { HiOutlineSearch, HiOutlineSparkles } from "react-icons/hi";
 import { ITemplate } from "../../lib/types/template";
@@ -10,6 +10,7 @@ interface TemplateShowcaseProps {
   showViewAllButton?: boolean;
   title?: string;
   subtitle?: string;
+  hideSingleCategoryPill?: boolean;
 }
 
 const TemplateShowcase: React.FC<TemplateShowcaseProps> = ({
@@ -18,6 +19,7 @@ const TemplateShowcase: React.FC<TemplateShowcaseProps> = ({
   showViewAllButton = true,
   title = "Kho Website Templates",
   subtitle = "Khám phá các mẫu thiết kế giao diện website, SaaS, Landing Page chất lượng cao.",
+  hideSingleCategoryPill = false,
 }) => {
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>("all");
   const [priceFilter, setPriceFilter] = useState<"all" | "free" | "paid">("all");
@@ -34,6 +36,19 @@ const TemplateShowcase: React.FC<TemplateShowcaseProps> = ({
     });
     return Array.from(map.entries()).map(([id, name]) => ({ id, name }));
   }, [templates]);
+
+  useEffect(() => {
+    if (
+      selectedCategoryId !== "all" &&
+      !availableCategories.some((cat) => cat.id === selectedCategoryId)
+    ) {
+      setSelectedCategoryId("all");
+    }
+  }, [availableCategories, selectedCategoryId]);
+
+  const showCategoryPills = hideSingleCategoryPill
+    ? availableCategories.length > 1
+    : true;
 
   const filteredTemplates = useMemo(() => {
     const kw = searchQuery.trim().toLowerCase();
@@ -113,33 +128,39 @@ const TemplateShowcase: React.FC<TemplateShowcaseProps> = ({
       {/* Filter Bar (Figma Community style pills + Price + Sort) */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200/70 dark:border-slate-700/70">
         {/* Category Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-          <button
-            type="button"
-            onClick={() => setSelectedCategoryId("all")}
-            className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
-              selectedCategoryId === "all"
-                ? "bg-palette-primary text-white shadow-sm"
-                : "bg-slate-100 dark:bg-slate-800 text-palette-base dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
-            }`}
-          >
-            Tất cả
-          </button>
-          {availableCategories.map((cat) => (
+        {showCategoryPills ? (
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
             <button
-              key={cat.id}
               type="button"
-              onClick={() => setSelectedCategoryId(cat.id)}
+              onClick={() => setSelectedCategoryId("all")}
               className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
-                selectedCategoryId === cat.id
+                selectedCategoryId === "all"
                   ? "bg-palette-primary text-white shadow-sm"
                   : "bg-slate-100 dark:bg-slate-800 text-palette-base dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
               }`}
             >
-              {cat.name}
+              Tất cả
             </button>
-          ))}
-        </div>
+            {availableCategories.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setSelectedCategoryId(cat.id)}
+                className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
+                  selectedCategoryId === cat.id
+                    ? "bg-palette-primary text-white shadow-sm"
+                    : "bg-slate-100 dark:bg-slate-800 text-palette-base dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+                }`}
+              >
+                {cat.name}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="text-xs sm:text-sm text-palette-mute dark:text-slate-400">
+            Hiển thị <strong className="text-palette-base dark:text-white">{filteredTemplates.length}</strong> template
+          </div>
+        )}
 
         {/* Right Controls: Price + Sort */}
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
