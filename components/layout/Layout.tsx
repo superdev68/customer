@@ -41,7 +41,7 @@ const Layout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
         <div className="flex flex-col min-h-[100vh]">
           <NextNProgress height={7} />
           <Header />
-          <main className="flex-grow  md:mt-40">{children}</main>
+          <main className="flex-grow md:mt-32">{children}</main>
           <Footer />
         </div>
         <ToastContainer

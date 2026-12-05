@@ -73,20 +73,30 @@ const TemplateShowcase: React.FC<TemplateShowcaseProps> = ({
       return true;
     });
 
+    const getFeaturedScore = (tpl: ITemplate) =>
+      (tpl.useCount || 0) * 5 + (tpl.likeCount || 0) * 3 + (tpl.viewCount || 0);
+
+    const getTimestamp = (tpl: ITemplate) =>
+      new Date(tpl.publishedDate || tpl.createdDate || 0).getTime();
+
     const sorted = [...list];
     if (sortBy === "popular") {
-      sorted.sort((a, b) => (b.likeCount || 0) - (a.likeCount || 0));
+      sorted.sort((a, b) => {
+        const likeDiff = (b.likeCount || 0) - (a.likeCount || 0);
+        if (likeDiff !== 0) return likeDiff;
+        return getTimestamp(b) - getTimestamp(a);
+      });
     } else if (sortBy === "newest") {
-      sorted.sort(
-        (a, b) =>
-          new Date(b.publishedDate || b.createdDate || 0).getTime() -
-          new Date(a.publishedDate || a.createdDate || 0).getTime()
-      );
+      sorted.sort((a, b) => getTimestamp(b) - getTimestamp(a));
+      const newestLimit = maxItems > 0 ? Math.min(maxItems, 10) : 10;
+      return sorted.slice(0, newestLimit);
     } else {
       sorted.sort((a, b) => {
         const featDiff = Number(Boolean(b.isFeatured)) - Number(Boolean(a.isFeatured));
         if (featDiff !== 0) return featDiff;
-        return (b.likeCount || 0) - (a.likeCount || 0);
+        const scoreDiff = getFeaturedScore(b) - getFeaturedScore(a);
+        if (scoreDiff !== 0) return scoreDiff;
+        return getTimestamp(b) - getTimestamp(a);
       });
     }
 
@@ -94,7 +104,7 @@ const TemplateShowcase: React.FC<TemplateShowcaseProps> = ({
   }, [templates, selectedCategoryId, priceFilter, sortBy, searchQuery, maxItems]);
 
   return (
-    <section className="mx-auto my-8 md:my-12 px-2 sm:px-4 xl:max-w-[1440px]">
+    <section className="mx-auto mt-4 mb-8 md:mt-6 md:mb-12 px-2 sm:px-4 xl:max-w-[1440px]">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>

@@ -775,12 +775,12 @@ const TemplateDetailPage: NextPage<TemplateDetailPageProps> = ({
               {/* Details */}
               <div className="pt-6 border-t border-[#E6E6E6] dark:border-[#383838] space-y-2.5 text-[13px]">
                 <h3 className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#6B6B6B] dark:text-[#A3A3A3] mb-3">
-                  Details
+                  Chi tiết
                 </h3>
 
                 {template.category?.name && (
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-[#6B6B6B] dark:text-[#A3A3A3]">Category</span>
+                    <span className="text-[#6B6B6B] dark:text-[#A3A3A3]">Danh mục</span>
                     <span className="font-medium text-[#1E1E1E] dark:text-white">
                       {template.category.name}
                     </span>
@@ -788,15 +788,15 @@ const TemplateDetailPage: NextPage<TemplateDetailPageProps> = ({
                 )}
 
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-[#6B6B6B] dark:text-[#A3A3A3]">Price</span>
+                  <span className="text-[#6B6B6B] dark:text-[#A3A3A3]">Giá</span>
                   <span className="font-medium text-[#1E1E1E] dark:text-white">
-                    {isFree ? "Free" : priceLabel}
+                    {isFree ? "Miễn phí" : priceLabel}
                   </span>
                 </div>
 
                 {formattedDate && (
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-[#6B6B6B] dark:text-[#A3A3A3]">Last updated</span>
+                    <span className="text-[#6B6B6B] dark:text-[#A3A3A3]">Cập nhật lần cuối</span>
                     <span className="font-medium text-[#1E1E1E] dark:text-white">
                       {formattedDate}
                     </span>
@@ -804,23 +804,23 @@ const TemplateDetailPage: NextPage<TemplateDetailPageProps> = ({
                 )}
 
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-[#6B6B6B] dark:text-[#A3A3A3]">Used by</span>
+                  <span className="text-[#6B6B6B] dark:text-[#A3A3A3]">Người sử dụng</span>
                   <span className="font-medium text-[#1E1E1E] dark:text-white">
-                    {useCount.toLocaleString("en-US")} users
+                    {useCount.toLocaleString("vi-VN")} người dùng
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-[#6B6B6B] dark:text-[#A3A3A3]">Views</span>
+                  <span className="text-[#6B6B6B] dark:text-[#A3A3A3]">Lượt xem</span>
                   <span className="font-medium text-[#1E1E1E] dark:text-white">
-                    {(template.viewCount || 0).toLocaleString("en-US")}
+                    {(template.viewCount || 0).toLocaleString("vi-VN")}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-[#6B6B6B] dark:text-[#A3A3A3]">License</span>
+                  <span className="text-[#6B6B6B] dark:text-[#A3A3A3]">Giấy phép</span>
                   <span className="font-medium text-[#1E1E1E] dark:text-white">
-                    {isFree ? "CC BY 4.0" : "Standard License"}
+                    {isFree ? "CC BY 4.0" : "Giấy phép tiêu chuẩn"}
                   </span>
                 </div>
               </div>
@@ -829,7 +829,7 @@ const TemplateDetailPage: NextPage<TemplateDetailPageProps> = ({
               {template.creator && (
                 <div className="pt-6 border-t border-[#E6E6E6] dark:border-[#383838]">
                   <h3 className="text-[12px] font-semibold uppercase tracking-[0.04em] text-[#6B6B6B] dark:text-[#A3A3A3] mb-3">
-                    Creator
+                    Tác giả
                   </h3>
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -861,7 +861,7 @@ const TemplateDetailPage: NextPage<TemplateDetailPageProps> = ({
                         rel="noopener noreferrer"
                         className="shrink-0 h-[32px] px-3 rounded-[6px] border border-[#E6E6E6] dark:border-[#383838] bg-white dark:bg-[#2C2C2C] hover:bg-[#F5F5F5] dark:hover:bg-[#383838] text-[12px] font-medium text-[#1E1E1E] dark:text-white inline-flex items-center transition-colors"
                       >
-                        Profile
+                        Trang cá nhân
                       </a>
                     )}
                   </div>
