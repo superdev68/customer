@@ -9,10 +9,10 @@ import { getAllCategories } from "../services/categoryService";
 import { getLatestBlogPosts } from "../services/blogService";
 import { getPricingTables } from "../services/pricingService";
 import { getPublicTemplates } from "../services/templateService";
-import { getBanners } from "../services/api";
+// import { getBanners } from "../services/api";
 
-import Benefits from "../components/Benefits";
-import Carousel from "../components/carousel";
+// import Benefits from "../components/Benefits";
+// import Carousel from "../components/carousel";
 const TemplateShowcase = dynamic(() => import("../components/templates/TemplateShowcase"));
 const Category = dynamic(() => import("../components/category/Category"));
 const Brands = dynamic(() => import("../components/brands"));
@@ -24,7 +24,7 @@ import { ITemplate } from "../lib/types/template";
 import { ICategoryV2 } from "../lib/types/categories";
 import { IBlogPostSummary } from "../lib/types/blog";
 import { IPricingTable } from "../lib/types/pricing";
-import { IBanner } from "../lib/types/banner";
+// import { IBanner } from "../lib/types/banner";
 import ScrollReveal from "../components/animations/ScrollReveal";
 
 const Home: NextPage<{
@@ -32,13 +32,13 @@ const Home: NextPage<{
   categories?: ICategoryV2[];
   blogPosts?: IBlogPostSummary[];
   pricingTables?: IPricingTable[];
-  banners?: IBanner[];
+  // banners?: IBanner[];
 }> = ({
   templates: initialTemplates = [],
   categories: initialCategories = [],
   blogPosts: initialBlogPosts = [],
   pricingTables: initialPricingTables = [],
-  banners: initialBanners = [],
+  // banners: initialBanners = [],
 }) => {
   const dispatch = useDispatch();
   const [templates, setTemplates] = useState<ITemplate[]>(initialTemplates);
@@ -71,11 +71,11 @@ const Home: NextPage<{
 
   return (
     <div>
-      <Carousel initialBanners={initialBanners} />
+      {/* <Carousel initialBanners={initialBanners} /> */}
 
-      <ScrollReveal>
+      {/* <ScrollReveal>
         <Benefits />
-      </ScrollReveal>
+      </ScrollReveal> */}
 
       <ScrollReveal delay={0.1}>
         <TemplateShowcase templates={templates} maxItems={12} showViewAllButton />
@@ -107,12 +107,12 @@ const Home: NextPage<{
 export default Home;
 
 export const getStaticProps = async () => {
-  const [templates, categories, blogPosts, pricingTables, banners] = await Promise.all([
+  const [templates, categories, blogPosts, pricingTables /*, banners */] = await Promise.all([
     getPublicTemplates().catch(() => []),
     getAllCategories().catch(() => []),
     getLatestBlogPosts(8).catch(() => []),
     getPricingTables().catch(() => []),
-    getBanners(true).catch(() => []),
+    // getBanners(true).catch(() => []),
   ]);
 
   return {
@@ -121,7 +121,7 @@ export const getStaticProps = async () => {
       categories,
       blogPosts,
       pricingTables,
-      banners,
+      // banners,
     },
     revalidate: 60,
   };
