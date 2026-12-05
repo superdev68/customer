@@ -15,6 +15,7 @@ import {
   HiOutlineLink,
   HiOutlineGlobeAlt,
   HiOutlineDuplicate,
+  HiOutlineShoppingBag,
 } from "react-icons/hi";
 import { FaFacebookF, FaTwitter } from "react-icons/fa";
 import {
@@ -28,6 +29,7 @@ import {
 } from "../../services/templateService";
 import { ITemplate } from "../../lib/types/template";
 import TemplateCard from "../../components/templates/TemplateCard";
+import TemplateOrderModal from "../../components/templates/TemplateOrderModal";
 import InteractiveCanvasPreview, {
   ICanvasPage,
 } from "../../components/templates/InteractiveCanvasPreview";
@@ -54,6 +56,7 @@ const TemplateDetailPage: NextPage<TemplateDetailPageProps> = ({
   const [useCount, setUseCount] = useState<number>(template?.useCount || 0);
   const [hasLiked, setHasLiked] = useState<boolean>(false);
   const [liking, setLiking] = useState<boolean>(false);
+  const [orderModalOpen, setOrderModalOpen] = useState<boolean>(false);
 
   const resetZoom = () => {
     setZoomLevel(1);
@@ -83,6 +86,7 @@ const TemplateDetailPage: NextPage<TemplateDetailPageProps> = ({
   useEffect(() => {
     setActiveImageIdx(0);
     setLightboxOpen(false);
+    setOrderModalOpen(false);
     resetZoom();
     setLikeCount(template?.likeCount || 0);
     setUseCount(template?.useCount || 0);
@@ -205,6 +209,11 @@ const TemplateDetailPage: NextPage<TemplateDetailPageProps> = ({
   };
 
   const handleUseTemplate = () => {
+    if (!isFree) {
+      setOrderModalOpen(true);
+      return;
+    }
+
     recordTemplateUse(template.id)
       .then((res) => {
         if (res?.useCount) setUseCount(res.useCount);
@@ -528,8 +537,12 @@ const TemplateDetailPage: NextPage<TemplateDetailPageProps> = ({
                 onClick={handleUseTemplate}
                 className="inline-flex items-center justify-center gap-2 h-[40px] px-5 rounded-[8px] bg-[#0D99FF] hover:bg-[#007BE5] active:bg-[#0066CC] text-white text-[14px] font-medium transition-colors shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
               >
-                <span>{isFree ? "Open in Figma" : `Get template (${priceLabel})`}</span>
-                <HiOutlineExternalLink className="w-4 h-4" />
+                <span>{isFree ? "Open in Figma" : `Đặt hàng (${priceLabel})`}</span>
+                {isFree ? (
+                  <HiOutlineExternalLink className="w-4 h-4" />
+                ) : (
+                  <HiOutlineShoppingBag className="w-4 h-4" />
+                )}
               </button>
 
               {template.previewUrl && (
@@ -892,6 +905,20 @@ const TemplateDetailPage: NextPage<TemplateDetailPageProps> = ({
           )}
         </div>
       </div>
+
+      {/* Paid Template Order Modal */}
+      {!isFree && (
+        <TemplateOrderModal
+          open={orderModalOpen}
+          template={template}
+          onClose={() => setOrderModalOpen(false)}
+          onSuccess={(res) => {
+            if (res?.useCount) {
+              setUseCount(res.useCount);
+            }
+          }}
+        />
+      )}
 
       {/* Figma-style Interactive Zoom & Pan Lightbox */}
       {lightboxOpen && galleryImages[activeImageIdx] && (

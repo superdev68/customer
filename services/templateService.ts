@@ -99,6 +99,34 @@ export const recordTemplateUse = async (
   return response.data;
 };
 
+export interface ITemplateOrderPayload {
+  phone: string;
+  customerName?: string;
+  email?: string;
+  note?: string;
+}
+
+export interface ITemplateOrderResponse {
+  id: number;
+  templateId: number;
+  templateTitle: string;
+  phone: string;
+  useCount?: number;
+  status: string;
+  message: string;
+}
+
+export const orderTemplate = async (
+  id: number,
+  payload: ITemplateOrderPayload
+): Promise<ITemplateOrderResponse> => {
+  const response = await api.post<ITemplateOrderResponse>(
+    `/templates/${id}/order`,
+    payload
+  );
+  return response.data;
+};
+
 export const getTemplateCreators = async (): Promise<ITemplateCreator[]> => {
   const response = await api.get<ITemplateCreator[]>("/templates/creators");
   return Array.isArray(response.data) ? response.data : [];
