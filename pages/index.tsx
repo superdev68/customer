@@ -78,7 +78,7 @@ const Home: NextPage<{
       </ScrollReveal> */}
 
       <ScrollReveal delay={0.1}>
-        <TemplateShowcase templates={templates} maxItems={12} showViewAllButton />
+        <TemplateShowcase templates={templates} maxItems={16} showViewAllButton />
       </ScrollReveal>
 
       <ScrollReveal>
@@ -94,7 +94,7 @@ const Home: NextPage<{
       </ScrollReveal>
 
       <ScrollReveal>
-        <LatestBlog initialPosts={initialBlogPosts} />
+        <LatestBlog initialPosts={initialBlogPosts} limit={16} />
       </ScrollReveal>
 
       <ScrollReveal>
@@ -110,7 +110,7 @@ export const getStaticProps = async () => {
   const [templates, categories, blogPosts, pricingTables /*, banners */] = await Promise.all([
     getPublicTemplates().catch(() => []),
     getAllCategories().catch(() => []),
-    getLatestBlogPosts(8).catch(() => []),
+    getLatestBlogPosts(16).catch(() => []),
     getPricingTables().catch(() => []),
     // getBanners(true).catch(() => []),
   ]);
