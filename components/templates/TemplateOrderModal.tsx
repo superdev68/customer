@@ -1,12 +1,17 @@
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import {
   HiOutlineCheckCircle,
+  HiOutlineLockClosed,
   HiOutlinePhone,
   HiOutlineShoppingBag,
   HiOutlineX,
 } from "react-icons/hi";
 import { ITemplate } from "../../lib/types/template";
+import { IUserInfoRootState } from "../../lib/types/user";
 import {
   formatTemplatePrice,
   ITemplateOrderResponse,
@@ -28,6 +33,16 @@ const TemplateOrderModal: React.FC<TemplateOrderModalProps> = ({
   onClose,
   onSuccess,
 }) => {
+  const router = useRouter();
+  const userInfo = useSelector(
+    (state: IUserInfoRootState) => state.userInfo.userInformation
+  );
+  const resolvedUserId = Number(userInfo?.id ?? userInfo?._id);
+  const isLoggedIn = Boolean(userInfo && Number.isFinite(resolvedUserId) && resolvedUserId > 0);
+  const loginRedirectUrl = `/login?redirect=${encodeURIComponent(
+    `/templates/${template.slug}?openOrder=1`
+  )}`;
+
   const [phone, setPhone] = useState("");
   const [customerName, setCustomerName] = useState("");
   const [email, setEmail] = useState("");
@@ -40,12 +55,12 @@ const TemplateOrderModal: React.FC<TemplateOrderModalProps> = ({
   useEffect(() => {
     if (!open) return;
     setPhone("");
-    setCustomerName("");
-    setEmail("");
+    setCustomerName(userInfo?.name || "");
+    setEmail(userInfo?.email || "");
     setNote("");
     setErrorMessage("");
     setSubmittedOrder(null);
-  }, [open, template.id]);
+  }, [open, template.id, userInfo?.name, userInfo?.email]);
 
   useEffect(() => {
     if (!open) return;
@@ -73,6 +88,13 @@ const TemplateOrderModal: React.FC<TemplateOrderModalProps> = ({
     e.preventDefault();
     setErrorMessage("");
 
+    if (!isLoggedIn) {
+      toast.info("Vui lòng đăng nhập để đặt template.");
+      onClose();
+      router.push(loginRedirectUrl);
+      return;
+    }
+
     const trimmedPhone = phone.trim();
     if (!trimmedPhone) {
       setErrorMessage("Vui lòng nhập số điện thoại để ZiShop liên hệ.");
@@ -94,6 +116,7 @@ const TemplateOrderModal: React.FC<TemplateOrderModalProps> = ({
     try {
       setSubmitting(true);
       const res = await orderTemplate(template.id, {
+        userId: resolvedUserId,
         phone: trimmedPhone,
         customerName: customerName.trim() || undefined,
         email: trimmedEmail || undefined,
@@ -155,7 +178,43 @@ const TemplateOrderModal: React.FC<TemplateOrderModalProps> = ({
 
         {/* Body */}
         <div className="p-6">
-          {submittedOrder ? (
+          {!isLoggedIn ? (
+            <div className="text-center py-2">
+              <div className="mx-auto w-14 h-14 rounded-full bg-[#0D99FF]/10 text-[#0D99FF] flex items-center justify-center mb-4">
+                <HiOutlineLockClosed className="w-7 h-7" />
+              </div>
+
+              <h3 className="text-[18px] font-semibold text-[#1E1E1E] dark:text-white mb-2">
+                Vui lòng đăng nhập để đặt template
+              </h3>
+
+              <p className="text-[14px] leading-relaxed text-[#555555] dark:text-[#CBD5E1] mb-6">
+                Bạn cần đăng nhập tài khoản để gửi yêu cầu đặt mua template{" "}
+                <strong className="text-[#1E1E1E] dark:text-white">
+                  {template.title}
+                </strong>
+                .
+              </p>
+
+              <div className="flex items-center justify-end gap-2.5">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="h-[42px] px-4 rounded-[8px] border border-[#E6E6E6] dark:border-[#383838] bg-white dark:bg-[#2C2C2C] hover:bg-[#F5F5F5] dark:hover:bg-[#383838] text-[14px] font-medium text-[#1E1E1E] dark:text-white transition-colors"
+                >
+                  Đóng
+                </button>
+                <Link href={loginRedirectUrl}>
+                  <a
+                    onClick={onClose}
+                    className="flex-1 h-[42px] px-5 rounded-[8px] bg-[#0D99FF] hover:bg-[#007BE5] text-white text-[14px] font-medium transition-colors inline-flex items-center justify-center"
+                  >
+                    Đăng nhập ngay
+                  </a>
+                </Link>
+              </div>
+            </div>
+          ) : submittedOrder ? (
             <div className="text-center py-2">
               <div className="mx-auto w-14 h-14 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
                 <HiOutlineCheckCircle className="w-9 h-9" />

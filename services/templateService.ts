@@ -100,6 +100,7 @@ export const recordTemplateUse = async (
 };
 
 export interface ITemplateOrderPayload {
+  userId: number;
   phone: string;
   customerName?: string;
   email?: string;

@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import type { GetServerSideProps, NextPage } from "next";
 import Head from "next/head";
 import Link from "next/link";
+import { useRouter } from "next/router";
+import { useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import {
   HiOutlineHeart,
@@ -28,6 +30,7 @@ import {
   resolveImageUrl,
 } from "../../services/templateService";
 import { ITemplate } from "../../lib/types/template";
+import { IUserInfoRootState } from "../../lib/types/user";
 import TemplateCard from "../../components/templates/TemplateCard";
 import TemplateOrderModal from "../../components/templates/TemplateOrderModal";
 import InteractiveCanvasPreview, {
@@ -45,6 +48,13 @@ const TemplateDetailPage: NextPage<TemplateDetailPageProps> = ({
   relatedTemplates = [],
   error,
 }) => {
+  const router = useRouter();
+  const userInfo = useSelector(
+    (state: IUserInfoRootState) => state.userInfo.userInformation
+  );
+  const resolvedUserId = Number(userInfo?.id ?? userInfo?._id);
+  const isLoggedIn = Boolean(userInfo && Number.isFinite(resolvedUserId) && resolvedUserId > 0);
+
   const [activeImageIdx, setActiveImageIdx] = useState<number>(0);
   const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
   const [zoomLevel, setZoomLevel] = useState<number>(1);
@@ -98,6 +108,20 @@ const TemplateDetailPage: NextPage<TemplateDetailPageProps> = ({
       }
     }
   }, [template?.id, template?.likeCount, template?.useCount]);
+
+  // Tự động mở modal đặt hàng khi vừa đăng nhập quay lại từ ?openOrder=1
+  useEffect(() => {
+    if (
+      router.isReady &&
+      router.query.openOrder === "1" &&
+      isLoggedIn &&
+      template &&
+      Number(template.price || 0) > 0
+    ) {
+      setOrderModalOpen(true);
+      router.replace(`/templates/${template.slug}`, undefined, { shallow: true });
+    }
+  }, [router, isLoggedIn, template]);
 
   // Hỗ trợ phím tắt ESC, mũi tên, +, -, 0 và khóa scroll nền khi mở Zoom Viewer
   useEffect(() => {
@@ -210,6 +234,12 @@ const TemplateDetailPage: NextPage<TemplateDetailPageProps> = ({
 
   const handleUseTemplate = () => {
     if (!isFree) {
+      if (!isLoggedIn) {
+        toast.info("Vui lòng đăng nhập để đặt template.");
+        const redirectTarget = `/templates/${template.slug}?openOrder=1`;
+        router.push(`/login?redirect=${encodeURIComponent(redirectTarget)}`);
+        return;
+      }
       setOrderModalOpen(true);
       return;
     }
