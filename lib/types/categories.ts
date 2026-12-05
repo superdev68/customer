@@ -39,6 +39,7 @@ export interface ICategoryTreeNode extends ICategoryV2 {
 
 // Kiểu danh mục dùng cho Header Menu & SideBar
 export interface ICategoryMenuItem {
+  id?: string;
   category: string;
   title?: string;
   slug?: string;

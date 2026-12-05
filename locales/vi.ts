@@ -172,7 +172,7 @@ const vi: { [key: string]: string } = {
   orderSubmissionProcedure: "Quy trình đặt hàng",
   paymentMethods: "Phương thức thanh toán",
   beWithUs: "Đồng hành cùng chúng tôi!",
-  emailRegister: "Đăng ký email để cập nhật những chương trình giảm giá mới nhất.",
+  emailRegister: "Đăng ký email để nhận được những template mới nhất.",
   yourEmail: "Vui lòng nhập email của bạn",
   register: "Đăng ký",
   copyRight:

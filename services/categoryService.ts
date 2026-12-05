@@ -380,6 +380,7 @@ export const buildMenuItemsFromCategories = (
     }
 
     return {
+      id: String(rootNode._id),
       category: rootSlug,
       title: rootNode.title,
       slug: rootSlug,
