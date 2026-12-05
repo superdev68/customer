@@ -9,35 +9,36 @@ import { HiOutlineCalendar, HiOutlineClock, HiOutlineEye } from "react-icons/hi"
 
 interface Props {
   initialPosts?: IBlogPostSummary[];
+  limit?: number;
 }
 
-const LatestBlog: React.FC<Props> = ({ initialPosts = [] }) => {
+const LatestBlog: React.FC<Props> = ({ initialPosts = [], limit = 16 }) => {
   const { t, locale } = useLanguage();
   const [posts, setPosts] = useState<IBlogPostSummary[]>(
-    initialPosts.length > 0 ? initialPosts.slice(0, 8) : mockBlogPosts.slice(0, 8)
+    initialPosts.length > 0 ? initialPosts.slice(0, limit) : mockBlogPosts.slice(0, limit)
   );
 
   useEffect(() => {
     let isMounted = true;
-    getLatestBlogPosts(8)
+    getLatestBlogPosts(limit)
       .then((data) => {
         if (isMounted && Array.isArray(data) && data.length > 0) {
-          setPosts(data.slice(0, 8));
+          setPosts(data.slice(0, limit));
         }
       })
       .catch(() => {
         // Fallback to initialPosts or mockBlogPosts if backend is offline
         if (initialPosts.length > 0) {
-          setPosts(initialPosts.slice(0, 8));
+          setPosts(initialPosts.slice(0, limit));
         } else {
-          setPosts(mockBlogPosts.slice(0, 8));
+          setPosts(mockBlogPosts.slice(0, limit));
         }
       });
 
     return () => {
       isMounted = false;
     };
-  }, [initialPosts]);
+  }, [initialPosts, limit]);
 
   if (!posts || posts.length === 0) {
     return null;
