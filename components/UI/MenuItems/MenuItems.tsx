@@ -70,8 +70,9 @@ const MenuItems: React.FC<Props> = (props) => {
         const hasSubMenu =
           Array.isArray(item.productsGroup) && item.productsGroup.length > 0;
 
+        const isActive = index === activeMenuItemIndex;
         const rowClassName = `flex items-center mt-3 px-5 cursor-pointer text-sm ${
-          index === activeMenuItemIndex ? "md:text-palette-primary" : ""
+          isActive ? "md:text-palette-primary" : ""
         }`;
 
         const rowContent = (
@@ -83,7 +84,11 @@ const MenuItems: React.FC<Props> = (props) => {
             />
             <div
               className={`mx-4 grow ${
-                !hasSubMenu ? "text-gray-500 font-medium" : ""
+                isActive
+                  ? "font-semibold md:text-palette-primary"
+                  : !hasSubMenu
+                  ? "text-palette-mute font-medium"
+                  : ""
               }`}
             >
               {categoryName}
