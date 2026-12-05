@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useSelector } from "react-redux";
 import CategorySmBox from "./CategorySmBox";
@@ -124,29 +123,18 @@ const Category = () => {
       <div className="hidden lg:grid gap-6 grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 w-full xl:max-w-[2100px] mx-auto px-4">
         {rootCategories.map((cat) => {
           const slug = cat.slug?.current || cat.title.toLowerCase();
-          const { imgSrc } = getIconAndBgcBySlug(slug);
           const displayTitle = t[slug] || cat.title;
           const href = resolveCategoryHref(cat.link, `/${slug}`);
           const external = isExternalLink(href);
 
           const cardInner = (
             <>
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center mb-4">
                 <div className="w-14 h-14 rounded-xl flex items-center justify-center bg-palette-primary/10 text-palette-primary group-hover:bg-palette-primary group-hover:text-palette-side transition-colors duration-300">
                   <CategoryIcon
                     icon={typeof cat.icon === "string" ? cat.icon : undefined}
                     fallbackKey={slug || cat.title}
                     className="w-7 h-7 shrink-0"
-                  />
-                </div>
-                <div className="w-16 h-16 relative">
-                  <Image
-                    src={`/images/category-img/${imgSrc}`}
-                    alt={cat.title}
-                    width={64}
-                    height={64}
-                    objectFit="contain"
-                    className="drop-shadow-md group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
               </div>
