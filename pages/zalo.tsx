@@ -2,8 +2,8 @@ import { IoLocationOutline } from "react-icons/io5";
 
 const ZaloOfficialCard = () => {
   return (
-    <div className="min-h-screen bg-[#e9edf1] p-4 md:p-6">
-      <div className="mx-auto max-w-[1140px] rounded-xl bg-white px-6 py-10 shadow-sm md:px-12 md:py-12">
+    <div className="min-h-screen bg-[#e9edf1] dark:bg-palette-fill p-4 md:p-6">
+      <div className="mx-auto max-w-[1140px] rounded-xl bg-white dark:bg-palette-card px-6 py-10 shadow-sm border border-transparent dark:border-slate-700/80 md:px-12 md:py-12">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-[1fr_300px]">
           {/* LEFT CONTENT */}
           <div>
@@ -20,7 +20,7 @@ const ZaloOfficialCard = () => {
               {/* Account information */}
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-2xl font-semibold text-[#071c38] md:text-[30px]">
+                  <h1 className="text-2xl font-semibold text-[#071c38] dark:text-slate-100 md:text-[30px]">
                     Zalo Official Account
                   </h1>
 
@@ -30,11 +30,11 @@ const ZaloOfficialCard = () => {
                   /> */}
                 </div>
 
-                <p className="mt-2 text-[17px] text-[#183653]">BanMacBook</p>
+                <p className="mt-2 text-[17px] text-[#183653] dark:text-slate-300">BanMacBook</p>
 
                 <button
                   type="button"
-                  className="mt-4 flex h-[66px] w-full max-w-[310px] items-center justify-center gap-3 rounded-xl border-[5px] border-[#b5d0ff] bg-[#0866ff] text-lg font-semibold text-white transition hover:bg-blue-700"
+                  className="mt-4 flex h-[66px] w-full max-w-[310px] items-center justify-center gap-3 rounded-xl border-[5px] border-[#b5d0ff] dark:border-blue-500/40 bg-[#0866ff] text-lg font-semibold text-white transition hover:bg-blue-700"
                 >
                   Nhắn tin
                 </button>
@@ -43,7 +43,7 @@ const ZaloOfficialCard = () => {
 
             {/* Detail information */}
             <div className="mt-11">
-              <h2 className="mb-5 text-2xl font-medium text-[#071c38]">
+              <h2 className="mb-5 text-2xl font-medium text-[#071c38] dark:text-slate-100">
                 Thông tin chi tiết
               </h2>
 
@@ -52,7 +52,7 @@ const ZaloOfficialCard = () => {
                 <IoLocationOutline
                   size={24}
                   strokeWidth={1.5}
-                  className="mt-0.5 shrink-0 text-slate-500"
+                  className="mt-0.5 shrink-0 text-slate-500 dark:text-slate-400"
                 />
 
                 {/* <MapPin
@@ -61,7 +61,7 @@ const ZaloOfficialCard = () => {
                   className="mt-0.5 shrink-0 text-slate-500"
                 /> */}
 
-                <p className="text-[18px] leading-7 text-[#34516f]">
+                <p className="text-[18px] leading-7 text-[#34516f] dark:text-slate-300">
                   Số 8, 355/82 Xuân Đỉnh,Quận Bắc Từ Liêm, Thành phố Hà Nội
                 </p>
               </div>
@@ -73,7 +73,7 @@ const ZaloOfficialCard = () => {
                   className="shrink-0 text-slate-500"
                 /> */}
 
-                <p className="text-[18px] text-[#34516f]">
+                <p className="text-[18px] text-[#34516f] dark:text-slate-300">
                   <span className="font-medium text-[#21c78b]">
                     Đang mở cửa
                   </span>
@@ -84,8 +84,8 @@ const ZaloOfficialCard = () => {
             </div>
 
             {/* Description */}
-            <div className="mt-8 border-t border-slate-200 pt-7">
-              <p className="text-[17px] leading-[30px] text-[#34516f]">
+            <div className="mt-8 border-t border-slate-200 dark:border-slate-700 pt-7">
+              <p className="text-[17px] leading-[30px] text-[#34516f] dark:text-slate-300">
                 Zalo Official Account (Zalo OA) là tài khoản chính thức của
                 Doanh Nghiệp, Media và Cơ quan nhà nước với mục đích kết nối và
                 mang lại giá trị với người dùng Zalo.
@@ -102,7 +102,7 @@ const ZaloOfficialCard = () => {
               />
             </div>
 
-            <p className="mt-3 max-w-[260px] text-center text-[15px] leading-6 text-[#34516f]">
+            <p className="mt-3 max-w-[260px] text-center text-[15px] leading-6 text-[#34516f] dark:text-slate-300">
               Mở Zalo, bấm quét QR để quét và xem trên điện thoại
             </p>
           </div>
