@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { Provider, useDispatch } from "react-redux";
 import Head from "next/head";
-import { ThemeProvider } from "next-themes";
+import { ThemeProvider, useTheme } from "next-themes";
 import Header from "../header";
 import store from "../../store/index";
 import Footer from "../footer";
@@ -29,6 +29,19 @@ const AppInit = () => {
   return null;
 };
 
+const ThemedToastContainer = () => {
+  const { resolvedTheme } = useTheme();
+  return (
+    <ToastContainer
+      autoClose={2000}
+      hideProgressBar={true}
+      rtl={false}
+      position={"top-right"}
+      theme={resolvedTheme === "dark" ? "dark" : "light"}
+    />
+  );
+};
+
 const Layout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
   const { locale } = useLanguage();
   return (
@@ -44,12 +57,7 @@ const Layout: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
           <main className="flex-grow md:mt-32">{children}</main>
           <Footer />
         </div>
-        <ToastContainer
-          autoClose={2000}
-          hideProgressBar={true}
-          rtl={false}
-          position={"top-right"}
-        />
+        <ThemedToastContainer />
       </ThemeProvider>
     </Provider>
   );
