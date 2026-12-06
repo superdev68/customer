@@ -24,16 +24,34 @@ const UserAccountBtn = () => {
       return;
     }
     let active = true;
-    walletService
-      .getBalance(userId)
-      .then((res) => {
-        if (active) setWalletBalance(res.balance ?? 0);
-      })
-      .catch(() => {
-        if (active) setWalletBalance(0);
-      });
+    const loadBalance = () => {
+      walletService
+        .getBalance(userId)
+        .then((res) => {
+          if (active) setWalletBalance(res.balance ?? 0);
+        })
+        .catch(() => {
+          if (active) setWalletBalance((prev) => (prev !== null ? prev : 0));
+        });
+    };
+
+    loadBalance();
+
+    const handleBalanceUpdated = (event: Event) => {
+      const custom = event as CustomEvent<{ balance?: number }>;
+      if (typeof custom?.detail?.balance === "number") {
+        setWalletBalance(custom.detail.balance);
+      } else {
+        loadBalance();
+      }
+    };
+
+    window.addEventListener("wallet:balance-updated", handleBalanceUpdated);
+    window.addEventListener("focus", loadBalance);
     return () => {
       active = false;
+      window.removeEventListener("wallet:balance-updated", handleBalanceUpdated);
+      window.removeEventListener("focus", loadBalance);
     };
   }, [userId]);
 

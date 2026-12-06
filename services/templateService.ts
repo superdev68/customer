@@ -99,12 +99,15 @@ export const recordTemplateUse = async (
   return response.data;
 };
 
+export type TemplatePaymentMethod = "WALLET" | "CONTACT";
+
 export interface ITemplateOrderPayload {
   userId: number;
-  phone: string;
+  phone?: string;
   customerName?: string;
   email?: string;
   note?: string;
+  paymentMethod?: TemplatePaymentMethod;
 }
 
 export interface ITemplateOrderResponse {
@@ -114,6 +117,10 @@ export interface ITemplateOrderResponse {
   phone: string;
   useCount?: number;
   status: string;
+  paymentMethod?: TemplatePaymentMethod;
+  paidAmountVnd?: number;
+  balanceAfter?: number;
+  sourceUrl?: string;
   message: string;
 }
 
