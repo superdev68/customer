@@ -31,7 +31,7 @@ import { walletService } from "../services/walletService";
 const MIN_TOPUP_AMOUNT = 2000;
 const QUICK_AMOUNTS = [10000, 20000, 30000, 50000];
 const TOPUP_PAGE_SIZE = 5;
-const TX_PAGE_SIZE = 10;
+const TX_PAGE_SIZE = 5;
 
 const BRAND_GRADIENT_STYLE: React.CSSProperties = {
   background: "linear-gradient(135deg, #2563eb 0%, #06b6d4 100%)",
@@ -161,12 +161,12 @@ const TOPUP_STATUS_META: Record<
   pending: {
     label: "Chờ thanh toán",
     className:
-      "bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60",
+      "bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-700/60",
   },
   paid: {
     label: "Đã thanh toán",
     className:
-      "bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60",
+      "bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-700/60",
   },
   cancelled: {
     label: "Đã hủy",
@@ -176,7 +176,7 @@ const TOPUP_STATUS_META: Record<
   expired: {
     label: "Hết hạn",
     className:
-      "bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/60",
+      "bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-900/30 dark:text-rose-300 dark:border-rose-700/60",
   },
 };
 
@@ -187,27 +187,27 @@ const TX_TYPE_META: Record<
   topup: {
     label: "Nạp tiền",
     className:
-      "bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60",
+      "bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-700/60",
   },
   purchase: {
     label: "Thanh toán",
     className:
-      "bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800/60",
+      "bg-blue-50 text-blue-700 border border-blue-200 dark:bg-blue-900/30 dark:text-blue-300 dark:border-blue-700/60",
   },
   refund: {
     label: "Hoàn tiền",
     className:
-      "bg-cyan-50 text-cyan-700 border border-cyan-200 dark:bg-cyan-950/50 dark:text-cyan-300 dark:border-cyan-800/60",
+      "bg-cyan-50 text-cyan-700 border border-cyan-200 dark:bg-cyan-900/30 dark:text-cyan-300 dark:border-cyan-700/60",
   },
   withdraw: {
     label: "Rút tiền",
     className:
-      "bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60",
+      "bg-amber-50 text-amber-700 border border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-700/60",
   },
   withdraw_refund: {
     label: "Hoàn rút tiền",
     className:
-      "bg-teal-50 text-teal-700 border border-teal-200 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800/60",
+      "bg-teal-50 text-teal-700 border border-teal-200 dark:bg-teal-900/30 dark:text-teal-300 dark:border-teal-700/60",
   },
   adjust: {
     label: "Điều chỉnh",
@@ -260,6 +260,7 @@ const WalletPage: NextPage = () => {
   );
   const [txPage, setTxPage] = useState<number>(0);
   const [txTotalPages, setTxTotalPages] = useState<number>(0);
+  const [txTotalElements, setTxTotalElements] = useState<number>(0);
   const [loadingTx, setLoadingTx] = useState<boolean>(false);
 
   const reloadingRef = useRef<boolean>(false);
@@ -304,7 +305,15 @@ const WalletPage: NextPage = () => {
     setLoadingBalance(true);
     try {
       const res = await walletService.getBalance(userId);
-      setBalance(res.balance ?? 0);
+      const nextBalance = res.balance ?? 0;
+      setBalance(nextBalance);
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(
+          new CustomEvent("wallet:balance-updated", {
+            detail: { balance: nextBalance },
+          })
+        );
+      }
     } catch (err: any) {
       console.error("Failed to fetch wallet balance:", err);
     } finally {
@@ -360,6 +369,7 @@ const WalletPage: NextPage = () => {
         );
         setTransactions(res.content || []);
         setTxTotalPages(res.totalPages || 0);
+        setTxTotalElements(res.totalElements || 0);
       } catch (err: any) {
         console.error("Failed to fetch wallet transactions:", err);
       } finally {
@@ -666,7 +676,7 @@ const WalletPage: NextPage = () => {
                   </p>
 
                   {/* Amber VAT Notice Banner */}
-                  <div className="mt-3 rounded-xl border border-amber-300 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/40 px-3.5 py-2.5 text-sm leading-relaxed text-amber-800 dark:text-amber-200">
+                  <div className="mt-3 rounded-xl border border-amber-300 dark:border-amber-500/40 bg-amber-50 dark:bg-amber-900/25 px-3.5 py-2.5 text-sm leading-relaxed text-amber-800 dark:text-amber-200">
                     {hasCustomInvoice ? (
                       <p>
                         <HiOutlineCheckCircle className="mr-1 inline h-4 w-4 text-emerald-600 dark:text-emerald-400 align-text-bottom" />
@@ -688,7 +698,7 @@ const WalletPage: NextPage = () => {
                         <button
                           type="button"
                           onClick={() => setShowInvoiceConfig((v) => !v)}
-                          className="font-semibold underline hover:text-amber-950 dark:hover:text-amber-100"
+                          className="font-semibold underline hover:text-amber-900 dark:hover:text-amber-100"
                         >
                           {showInvoiceConfig ? "Thu gọn" : "Chỉnh sửa"}
                         </button>
@@ -706,7 +716,7 @@ const WalletPage: NextPage = () => {
                         <button
                           type="button"
                           onClick={() => setShowInvoiceConfig((v) => !v)}
-                          className="font-semibold underline hover:text-amber-950 dark:hover:text-amber-100"
+                          className="font-semibold underline hover:text-amber-900 dark:hover:text-amber-100"
                         >
                           Cấu hình thông tin hóa đơn
                         </button>{" "}
@@ -1080,7 +1090,7 @@ const WalletPage: NextPage = () => {
                           </div>
 
                           {/* Dashed Transfer Content Box */}
-                          <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border-2 border-dashed border-[#2563eb]/45 dark:border-blue-500/50 bg-blue-50/40 dark:bg-blue-950/30 px-4 py-3.5">
+                          <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border-2 border-dashed border-[#2563eb]/45 dark:border-blue-500/50 bg-blue-50/40 dark:bg-blue-900/25 px-4 py-3.5">
                             <div className="min-w-0">
                               <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                                 NỘI DUNG CHUYỂN KHOẢN (BẮT BUỘC)
@@ -1134,7 +1144,7 @@ const WalletPage: NextPage = () => {
                           href={activeTopup.checkoutUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-900/50 px-4 py-3.5 transition-colors hover:border-[#2563eb]/40 dark:hover:border-blue-500/50 hover:bg-blue-50/30 dark:hover:bg-blue-950/30"
+                          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-900/50 px-4 py-3.5 transition-colors hover:border-[#2563eb]/40 dark:hover:border-blue-500/50 hover:bg-blue-50/30 dark:hover:bg-blue-900/25"
                         >
                           <div>
                             <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -1159,7 +1169,12 @@ const WalletPage: NextPage = () => {
               {/* Bottom Section — Biến động số dư */}
               <section className="mt-8">
                 <h2 className="text-sm font-semibold text-slate-700 dark:text-slate-200">
-                  Biến động số dư
+                  Biến động số dư{" "}
+                  {txTotalElements > 0 && (
+                    <span className="font-normal text-slate-400 dark:text-slate-500">
+                      ({txTotalElements})
+                    </span>
+                  )}
                 </h2>
 
                 <div className="mt-3 overflow-hidden rounded-2xl border border-slate-200/90 dark:border-slate-700/80 bg-white dark:bg-slate-800 shadow-[0_1px_3px_rgba(13,27,52,.05),0_1px_2px_rgba(13,27,52,.04)]">
@@ -1452,7 +1467,7 @@ const WalletPage: NextPage = () => {
             </p>
 
             {/* Amber VAT Info Box */}
-            <div className="mt-3 rounded-xl border border-amber-200 dark:border-amber-700/60 bg-amber-50/80 dark:bg-amber-950/40 p-3.5 text-sm">
+            <div className="mt-3 rounded-xl border border-amber-200 dark:border-amber-500/40 bg-amber-50/80 dark:bg-amber-900/25 p-3.5 text-sm">
               <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
                 <HiOutlineDocumentText className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />
                 HÓA ĐƠN GTGT SẼ TỰ PHÁT HÀNH THEO

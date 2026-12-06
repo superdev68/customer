@@ -229,6 +229,35 @@ a {
   border-radius: 100vw;
 }
 
+/* Modal sleek scrollbar: ẩn mặc định, chỉ hiện mảnh gọn khi đang cuộn */
+.modal-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.modal-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.modal-scrollbar::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+.modal-scrollbar::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 9999px;
+}
+.modal-scrollbar.is-scrolling {
+  scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
+}
+.modal-scrollbar.is-scrolling::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.45);
+}
+.dark .modal-scrollbar.is-scrolling {
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+.dark .modal-scrollbar.is-scrolling::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.35);
+}
+
 /* input */
 
 input,
