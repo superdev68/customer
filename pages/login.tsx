@@ -45,6 +45,7 @@ const Login: NextPage = () => {
         email: data.email,
         role: data.role,
         isAdmin: data.isAdmin ?? (data.role === "ADMIN"),
+        token: data.token,
       };
 
       dispatch(userInfoActions.userLogin(formattedUser));
