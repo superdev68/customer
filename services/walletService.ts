@@ -1,5 +1,4 @@
-import axios from "axios";
-import { API_BASE_URL } from "./api";
+import api from "./api";
 import {
   ICreateWalletTopupPayload,
   ICreateWalletTopupResponse,
@@ -11,42 +10,32 @@ import {
   WalletTransactionType,
 } from "../lib/types/wallet";
 
-const buildHeaders = (userId: number | string) => ({
-  "X-User-Id": String(userId),
-});
-
 export const walletService = {
-  async getBalance(userId: number | string): Promise<IWalletBalance> {
-    const res = await axios.get<IWalletBalance>(`${API_BASE_URL}/wallet`, {
-      headers: buildHeaders(userId),
-    });
+  async getBalance(_userId?: number | string): Promise<IWalletBalance> {
+    const res = await api.get<IWalletBalance>("/wallet");
     return res.data;
   },
 
   async createTopup(
-    userId: number | string,
+    _userId: number | string | undefined,
     payload: ICreateWalletTopupPayload
   ): Promise<ICreateWalletTopupResponse> {
-    const res = await axios.post<ICreateWalletTopupResponse>(
-      `${API_BASE_URL}/wallet/topups`,
-      payload,
-      {
-        headers: buildHeaders(userId),
-      }
+    const res = await api.post<ICreateWalletTopupResponse>(
+      "/wallet/topups",
+      payload
     );
     return res.data;
   },
 
   async getTopups(
-    userId: number | string,
+    _userId?: number | string,
     page = 0,
     size = 10,
     status?: WalletTopupStatus
   ): Promise<IPaginatedWalletResponse<IWalletTopupItem>> {
-    const res = await axios.get<IPaginatedWalletResponse<IWalletTopupItem>>(
-      `${API_BASE_URL}/wallet/topups`,
+    const res = await api.get<IPaginatedWalletResponse<IWalletTopupItem>>(
+      "/wallet/topups",
       {
-        headers: buildHeaders(userId),
         params: {
           page,
           size,
@@ -58,15 +47,14 @@ export const walletService = {
   },
 
   async getTransactions(
-    userId: number | string,
+    _userId?: number | string,
     page = 0,
     size = 20,
     type?: WalletTransactionType
   ): Promise<IPaginatedWalletResponse<IWalletTransactionItem>> {
-    const res = await axios.get<IPaginatedWalletResponse<IWalletTransactionItem>>(
-      `${API_BASE_URL}/wallet/transactions`,
+    const res = await api.get<IPaginatedWalletResponse<IWalletTransactionItem>>(
+      "/wallet/transactions",
       {
-        headers: buildHeaders(userId),
         params: {
           page,
           size,
@@ -78,29 +66,23 @@ export const walletService = {
   },
 
   async cancelTopup(
-    userId: number | string,
+    _userId: number | string | undefined,
     topupId: number
   ): Promise<IWalletTopupItem> {
-    const res = await axios.post<IWalletTopupItem>(
-      `${API_BASE_URL}/wallet/topups/${topupId}/cancel`,
-      {},
-      {
-        headers: buildHeaders(userId),
-      }
+    const res = await api.post<IWalletTopupItem>(
+      `/wallet/topups/${topupId}/cancel`,
+      {}
     );
     return res.data;
   },
 
   async syncTopup(
-    userId: number | string,
+    _userId: number | string | undefined,
     topupId: number
   ): Promise<IWalletTopupItem> {
-    const res = await axios.post<IWalletTopupItem>(
-      `${API_BASE_URL}/wallet/topups/${topupId}/sync`,
-      {},
-      {
-        headers: buildHeaders(userId),
-      }
+    const res = await api.post<IWalletTopupItem>(
+      `/wallet/topups/${topupId}/sync`,
+      {}
     );
     return res.data;
   },

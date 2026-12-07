@@ -4,11 +4,13 @@ import { AiOutlineUser } from "react-icons/ai";
 import { HiChevronDown, HiOutlineCreditCard } from "react-icons/hi";
 import { Transition } from "react-transition-group";
 import UserAccountBox from "./UserAccountBox";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { IUserInfoRootState } from "../../../lib/types/user";
+import { userInfoActions } from "../../../store/user-slice";
 import { walletService } from "../../../services/walletService";
 
 const UserAccountBtn = () => {
+  const dispatch = useDispatch();
   const [isUserBoxOpen, setIsUserBoxOpen] = useState(false);
   const [walletBalance, setWalletBalance] = useState<number | null>(null);
   const nodeRef = useRef<HTMLDivElement>(null);
@@ -46,14 +48,21 @@ const UserAccountBtn = () => {
       }
     };
 
+    const handleUnauthorized = () => {
+      dispatch(userInfoActions.userLogout());
+      setWalletBalance(null);
+    };
+
     window.addEventListener("wallet:balance-updated", handleBalanceUpdated);
+    window.addEventListener("auth:unauthorized", handleUnauthorized);
     window.addEventListener("focus", loadBalance);
     return () => {
       active = false;
       window.removeEventListener("wallet:balance-updated", handleBalanceUpdated);
+      window.removeEventListener("auth:unauthorized", handleUnauthorized);
       window.removeEventListener("focus", loadBalance);
     };
-  }, [userId]);
+  }, [userId, dispatch]);
 
   function onClose() {
     setIsUserBoxOpen(false);
